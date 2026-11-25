@@ -108,8 +108,8 @@ a:hover { color: var(--primary-hover); }
 
 /* ---------- Navigation ---------- */
 .site-nav {
-  background: rgba(250, 250, 248, 0.92);
-  backdrop-filter: blur(8px);
+  /* Solid background: a blur (backdrop-filter) here would trap the phone side menu inside the bar */
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
 .site-nav .navbar-brand {
@@ -164,8 +164,8 @@ a:hover { color: var(--primary-hover); }
 }
 .z-card--soft { background: var(--primary-soft); border-color: var(--main-100); }
 
-/* ---------- Placeholder blocks (delete each one once it is filled in) ---------- */
-.placeholder {
+/* ---------- Slots: stand-in boxes (delete each one once it is filled in) ---------- */
+.slot {
   border: 1.5px dashed var(--line-strong);
   border-radius: var(--radius-lg);
   padding: var(--space-6);
@@ -174,7 +174,7 @@ a:hover { color: var(--primary-hover); }
   font-size: 14px;
   line-height: 22px;
 }
-.placeholder strong {
+.slot strong {
   display: block;
   font: 500 12px/16px var(--font-mono);
   letter-spacing: 0.06em;
@@ -243,3 +243,148 @@ a:hover { color: var(--primary-hover); }
   .box-lid { transform: translate(-6px, -26px) rotate(-7deg); }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* =========================================================
+   Layout shell pieces (added for the full site structure)
+   ========================================================= */
+
+/* Slot sizes */
+.slot { display: block; height: 100%; }
+.ph-sm { min-height: 120px; }
+.ph-md { min-height: 200px; }
+.ph-lg { min-height: 320px; }
+.ph-xl { min-height: 440px; }
+
+/* Section heading row: title on the left, "See more" link on the right */
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+.section-head h2 { margin-bottom: 0; }
+.see-more { font-weight: 500; text-decoration: none; white-space: nowrap; }
+.see-more::after { content: " \2192"; }
+
+/* Badges */
+.z-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font: 500 12px/16px var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.z-badge--pop { background: var(--pop); color: var(--on-pop); }
+.z-badge--outline { border: 1px solid var(--primary); color: var(--primary); }
+.z-badge--soft { background: var(--primary-soft); color: var(--primary); }
+
+/* Segmented control (plan length, city tabs). Outer radius = inner radius + padding */
+.z-tray {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background: var(--surface-sunken);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius-md) + var(--space-1));
+}
+.z-tray .btn-check + label {
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  font: 500 14px/20px var(--font-sans);
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: background-color 140ms ease-out, color 140ms ease-out;
+}
+.z-tray .btn-check:checked + label { background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--line-strong); }
+.z-tray .btn-check:focus-visible + label { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* Plan cards */
+.plan-card { display: flex; flex-direction: column; gap: var(--space-3); }
+.plan-card--featured { border: 2px solid var(--primary); }
+.plan-price { font: 500 40px/1 var(--font-serif); color: var(--ink); }
+.plan-price small { font: 400 15px/1 var(--font-sans); color: var(--ink-muted); }
+.plan-card .z-btn { margin-top: auto; justify-content: center; }
+
+/* Comparison table */
+.compare { --bs-table-bg: transparent; margin-bottom: 0; }
+.compare th, .compare td { padding: 12px 16px; border-color: var(--line); vertical-align: middle; }
+.compare thead th { font: 600 15px/22px var(--font-sans); }
+.compare td:not(:first-child), .compare th:not(:first-child) { text-align: center; }
+.compare .yes { color: var(--primary); font-weight: 600; }
+.compare .no { color: var(--ink-faint); }
+
+/* Cities map */
+.map-stage { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-4); }
+.map-canvas {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface-sunken);
+}
+.map-canvas .map-note { position: absolute; left: var(--space-6); bottom: var(--space-4); font-size: 14px; color: var(--ink-muted); }
+.map-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 4px 10px 4px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  font: 500 13px/18px var(--font-sans);
+  color: var(--ink);
+}
+.map-pin .pin-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--pop); }
+.map-pin.is-active { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 20px;
+  transition: border-color 140ms ease-out;
+}
+.icon-btn:hover { border-color: var(--ink); }
+
+/* Small numbers (About impact, Shop) */
+.stat-num { font: 500 40px/1 var(--font-serif); color: var(--pop-ink); }
+
+/* Subscribe: step progress and sticky order summary */
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-2); list-style: none; padding: 0; margin: 0; }
+.steps li { padding-top: var(--space-2); border-top: 3px solid var(--line); font: 500 13px/18px var(--font-sans); color: var(--ink-faint); }
+.steps li.is-current { border-color: var(--primary); color: var(--ink); }
+.sticky-side { position: sticky; top: 96px; }
+
+/* Policies: side list of jump links */
+.jump-list a { display: block; padding: 6px 0; color: var(--ink-muted); text-decoration: none; }
+.jump-list a:hover { color: var(--ink); }
+.policy-section { scroll-margin-top: 96px; }
+.policy-section + .policy-section { margin-top: var(--space-12); }
+
+/* Forms */
+.form-select, .form-control { border-color: var(--line-strong); border-radius: var(--radius-md); }
+
+/* Info strip */
+.info-strip { display: flex; flex-wrap: wrap; gap: var(--space-6); justify-content: center; padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); font-size: 14px; color: var(--ink-muted); }
+
+/* Side menu on phones and iPads */
+.offcanvas { background: var(--bg); }
+@media (min-width: 992px) {
+  .site-nav .offcanvas { background: transparent; }
+}
+
+/* Footer columns */
+.footer-head { font: 500 12px/16px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--main-300); margin-bottom: var(--space-3); }
+.footer-links li + li { margin-top: var(--space-2); }
+.footer-bottom { border-top: 1px solid var(--main-800); margin-top: var(--space-8); padding-top: var(--space-4); }
+.footer-pending { color: var(--main-300); font-size: 14px; }

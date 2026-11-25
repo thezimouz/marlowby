@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop | Marlowby</title>
+  <meta name="description" content="The Marlowby maker shop: products from independent makers, for members.">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <!-- Bootstrap (layout grid, side menu, accordion) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Our own styles: always loaded last so they win -->
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#main">Skip to content</a>
+
+  <!-- ===== NAV BAR: identical on every page. Change it on all pages at once. =====
+       Computers: links across the top. Phones and iPads: the menu button opens a side panel. -->
+  <nav class="navbar navbar-expand-lg sticky-top site-nav" aria-label="Main">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Marlowby</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#siteMenu" aria-controls="siteMenu" aria-label="Open menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="offcanvas offcanvas-end" tabindex="-1" id="siteMenu" aria-labelledby="siteMenuLabel">
+        <div class="offcanvas-header">
+          <span class="offcanvas-title navbar-brand" id="siteMenuLabel">Marlowby</span>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close menu"></button>
+        </div>
+        <div class="offcanvas-body">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+            <li class="nav-item"><a class="nav-link" href="cities.html">Cities</a></li>
+            <li class="nav-item"><a class="nav-link" href="makers.html">Makers</a></li>
+            <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+            <li class="nav-item"><a class="nav-link" href="plans.html">Plans</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+            <li class="nav-item ms-lg-2 mt-3 mt-lg-0"><a class="z-btn z-btn--primary" href="subscribe.html">Subscribe</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <p class="eyebrow mb-2">Shop</p>
+      <h1 class="mb-2">The maker shop</h1>
+      <p class="lede mb-0">[Short intro. Local members save 10%, Insiders save 15%.]</p>
+      <button class="z-btn z-btn--secondary mt-4" type="button" data-bs-toggle="offcanvas" data-bs-target="#cart" aria-controls="cart">Cart (0)</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+
+        <!-- MEMBER SIGN-IN: anyone can browse; adding to cart needs a membership (JavaScript later) -->
+        <div class="z-card z-card--soft d-flex flex-wrap align-items-center justify-content-between gap-3 mb-5">
+          <div><h3 class="mb-1">Members only</h3><p class="mb-0">[Sign in with your subscription to add items to your cart.]</p></div>
+          <div class="d-flex gap-2"><button class="z-btn z-btn--primary" type="button">Sign in</button><a class="z-btn z-btn--secondary" href="subscribe.html">Become a member</a></div>
+        </div>
+
+        <!-- SEASONAL (bonus feature): holiday calendar with 24 doors; swap for a spring collection before nationals -->
+                <div class="section-head">
+          <div><p class="eyebrow mb-2">Seasonal</p><h2>Holiday calendar</h2></div>
+          
+        </div>
+        <div class="slot ph-lg"><strong>Holiday calendar</strong>24 clickable doors, each a treat from a different maker.</div>
+
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+
+        <!-- FILTERS (JavaScript later) -->
+        <div class="row g-3 mb-4">
+          <div class="col-md-4"><label class="form-label small" for="fCity">City</label><select class="form-select" id="fCity"><option>All cities</option><option>Ann Arbor</option><option>Seattle</option><option>Portland</option><option>Austin</option><option>Santa Fe</option></select></div>
+          <div class="col-md-4"><label class="form-label small" for="fCat">Category</label><select class="form-select" id="fCat"><option>All categories</option><option>Food</option><option>Drinks</option><option>Handmade</option><option>Art</option><option>Home</option></select></div>
+          <div class="col-md-4"><label class="form-label small" for="fSort">Sort</label><select class="form-select" id="fSort"><option>Featured</option><option>Price: low to high</option><option>Price: high to low</option></select></div>
+        </div>
+        <!-- PRODUCT GRID: clicking a card opens a quick view with the maker's story (JavaScript later) -->
+        <div class="row g-4">
+          <div class="col-sm-6 col-lg-3"><div class="z-card d-flex flex-column gap-2"><div class="slot ph-sm"><strong>Product</strong>Picture</div><p class="mb-0"><strong>[Product name]</strong></p><p class="mb-0 small">[Maker · City]</p><p class="mb-0">[$price]</p><button class="z-btn z-btn--secondary justify-content-center" type="button">Add to cart</button></div></div>
+          <div class="col-sm-6 col-lg-3"><div class="z-card d-flex flex-column gap-2"><div class="slot ph-sm"><strong>Product</strong>Picture</div><p class="mb-0"><strong>[Product name]</strong></p><p class="mb-0 small">[Maker · City]</p><p class="mb-0">[$price]</p><button class="z-btn z-btn--secondary justify-content-center" type="button">Add to cart</button></div></div>
+          <div class="col-sm-6 col-lg-3"><div class="z-card d-flex flex-column gap-2"><div class="slot ph-sm"><strong>Product</strong>Picture</div><p class="mb-0"><strong>[Product name]</strong></p><p class="mb-0 small">[Maker · City]</p><p class="mb-0">[$price]</p><button class="z-btn z-btn--secondary justify-content-center" type="button">Add to cart</button></div></div>
+          <div class="col-sm-6 col-lg-3"><div class="z-card d-flex flex-column gap-2"><div class="slot ph-sm"><strong>Product</strong>Picture</div><p class="mb-0"><strong>[Product name]</strong></p><p class="mb-0 small">[Maker · City]</p><p class="mb-0">[$price]</p><button class="z-btn z-btn--secondary justify-content-center" type="button">Add to cart</button></div></div>
+          <div class="col-sm-6 col-lg-3"><div class="z-card d-flex flex-column gap-2"><div class="slot ph-sm"><strong>Product</strong>Picture</div><p class="mb-0"><strong>[Product name]</strong></p><p class="mb-0 small">[Maker · City]</p><p class="mb-0">[$price]</p><button class="z-btn z-btn--secondary justify-content-center" type="button">Add to cart</button></div></div>
+          <div class="col-sm-6 col-lg-3"><div class="z-card d-flex flex-column gap-2"><div class="slot ph-sm"><strong>Product</strong>Picture</div><p class="mb-0"><strong>[Product name]</strong></p><p class="mb-0 small">[Maker · City]</p><p class="mb-0">[$price]</p><button class="z-btn z-btn--secondary justify-content-center" type="button">Add to cart</button></div></div>
+          <div class="col-sm-6 col-lg-3"><div class="z-card d-flex flex-column gap-2"><div class="slot ph-sm"><strong>Product</strong>Picture</div><p class="mb-0"><strong>[Product name]</strong></p><p class="mb-0 small">[Maker · City]</p><p class="mb-0">[$price]</p><button class="z-btn z-btn--secondary justify-content-center" type="button">Add to cart</button></div></div>
+          <div class="col-sm-6 col-lg-3"><div class="z-card d-flex flex-column gap-2"><div class="slot ph-sm"><strong>Product</strong>Picture</div><p class="mb-0"><strong>[Product name]</strong></p><p class="mb-0 small">[Maker · City]</p><p class="mb-0">[$price]</p><button class="z-btn z-btn--secondary justify-content-center" type="button">Add to cart</button></div></div>
+        </div>
+        <div class="info-strip mt-5"><span>Free shipping</span><span>Member discounts applied at checkout</span><a href="policies.html#shipping">Shipping and returns</a></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CART: slides in from the side -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cart" aria-labelledby="cartLabel">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title h3 mb-0" id="cartLabel">Your cart</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close cart"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column gap-3">
+      <div class="slot ph-md"><strong>Cart items</strong>Each item with quantity and price.</div>
+      <div class="slot ph-sm"><strong>Totals</strong>Subtotal, member discount from your plan, total.</div>
+      <button class="z-btn z-btn--primary justify-content-center" type="button">Checkout</button>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER: identical on every page ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <p class="footer-brand mb-2">Marlowby</p>
+          <p class="mb-3">Explore your city, one box at a time.</p>
+          <!-- Email and social links: add real ones once the accounts exist -->
+          <p class="footer-pending mb-1">Email address (to add)</p>
+          <p class="footer-pending mb-0">Instagram &middot; LinkedIn (link only if the accounts exist)</p>
+        </div>
+        <div class="col-6 col-lg-2 offset-lg-2">
+          <p class="footer-head">Explore</p>
+          <ul class="list-unstyled footer-links mb-0"><li><a href="cities.html">Cities</a></li><li><a href="makers.html">Makers</a></li><li><a href="shop.html">Shop</a></li><li><a href="plans.html">Plans</a></li><li><a href="about.html">About</a></li></ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <p class="footer-head">Help</p>
+          <ul class="list-unstyled footer-links mb-0"><li><a href="policies.html#faq">FAQ</a></li><li><a href="policies.html#shipping">Shipping and returns</a></li><li><a href="about.html#contact">Contact</a></li></ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <p class="footer-head">Legal</p>
+          <ul class="list-unstyled footer-links mb-0"><li><a href="policies.html#privacy">Privacy policy</a></li><li><a href="policies.html#terms">Terms of service</a></li><li><a href="policies.html#credits">Credits</a></li></ul>
+        </div>
+      </div>
+      <p class="footer-small footer-bottom mb-0">&copy; <span id="year">2026</span> Marlowby &middot; A BPA Website Design &amp; Development Team project</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

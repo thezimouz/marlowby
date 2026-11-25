@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Policies | Marlowby</title>
+  <meta name="description" content="Marlowby FAQ, shipping and returns, privacy policy, terms of service and credits.">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <!-- Bootstrap (layout grid, side menu, accordion) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Our own styles: always loaded last so they win -->
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#main">Skip to content</a>
+
+  <!-- ===== NAV BAR: identical on every page. Change it on all pages at once. =====
+       Computers: links across the top. Phones and iPads: the menu button opens a side panel. -->
+  <nav class="navbar navbar-expand-lg sticky-top site-nav" aria-label="Main">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Marlowby</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#siteMenu" aria-controls="siteMenu" aria-label="Open menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="offcanvas offcanvas-end" tabindex="-1" id="siteMenu" aria-labelledby="siteMenuLabel">
+        <div class="offcanvas-header">
+          <span class="offcanvas-title navbar-brand" id="siteMenuLabel">Marlowby</span>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close menu"></button>
+        </div>
+        <div class="offcanvas-body">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+            <li class="nav-item"><a class="nav-link" href="cities.html">Cities</a></li>
+            <li class="nav-item"><a class="nav-link" href="makers.html">Makers</a></li>
+            <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+            <li class="nav-item"><a class="nav-link" href="plans.html">Plans</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+            <li class="nav-item ms-lg-2 mt-3 mt-lg-0"><a class="z-btn z-btn--primary" href="subscribe.html">Subscribe</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <p class="eyebrow mb-2">Help</p>
+      <h1 class="mb-2">Policies</h1>
+      <p class="lede mb-0">[One line about what's on this page.]</p>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+
+        <div class="row g-5">
+          <div class="col-lg-3">
+            <nav class="jump-list sticky-side" aria-label="On this page"><a href="#faq">FAQ</a><a href="#shipping">Shipping and returns</a><a href="#privacy">Privacy policy</a><a href="#terms">Terms of service</a><a href="#credits">Credits</a></nav>
+          </div>
+          <div class="col-lg-9">
+            <section class="policy-section" id="faq">
+              <h2 class="mb-3">FAQ</h2>
+              <div class="accordion" id="faqList">
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q1" aria-expanded="false" aria-controls="q1">[Question 1]</button></h3>
+                <div id="q1" class="accordion-collapse collapse" data-bs-parent="#faqList"><div class="accordion-body">[Answer 1]</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2" aria-expanded="false" aria-controls="q2">[Question 2]</button></h3>
+                <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faqList"><div class="accordion-body">[Answer 2]</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q3" aria-expanded="false" aria-controls="q3">[Question 3]</button></h3>
+                <div id="q3" class="accordion-collapse collapse" data-bs-parent="#faqList"><div class="accordion-body">[Answer 3]</div></div>
+              </div>
+              </div>
+            </section>
+            <section class="policy-section" id="shipping"><h2 class="mb-3">Shipping and returns</h2><div class="slot ph-sm"><strong>Shipping and returns</strong>When boxes ship, free shipping, damaged items replaced.</div></section>
+            <section class="policy-section" id="privacy"><h2 class="mb-3">Privacy policy</h2><div class="slot ph-sm"><strong>Privacy</strong>What the forms ask for. Honest note: this is a student project and form data isn't stored or sent anywhere.</div></section>
+            <section class="policy-section" id="terms"><h2 class="mb-3">Terms of service</h2><div class="slot ph-sm"><strong>Terms</strong>Commitment rules, skipping and canceling, value guarantee, members-only shop.</div></section>
+            <section class="policy-section" id="credits"><h2 class="mb-3">Credits</h2><div class="slot ph-sm"><strong>Works Cited</strong>Fonts, Bootstrap, images, AI tools. Must match the Works Cited in the BPA PDF.</div></section>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER: identical on every page ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <p class="footer-brand mb-2">Marlowby</p>
+          <p class="mb-3">Explore your city, one box at a time.</p>
+          <!-- Email and social links: add real ones once the accounts exist -->
+          <p class="footer-pending mb-1">Email address (to add)</p>
+          <p class="footer-pending mb-0">Instagram &middot; LinkedIn (link only if the accounts exist)</p>
+        </div>
+        <div class="col-6 col-lg-2 offset-lg-2">
+          <p class="footer-head">Explore</p>
+          <ul class="list-unstyled footer-links mb-0"><li><a href="cities.html">Cities</a></li><li><a href="makers.html">Makers</a></li><li><a href="shop.html">Shop</a></li><li><a href="plans.html">Plans</a></li><li><a href="about.html">About</a></li></ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <p class="footer-head">Help</p>
+          <ul class="list-unstyled footer-links mb-0"><li><a href="policies.html#faq">FAQ</a></li><li><a href="policies.html#shipping">Shipping and returns</a></li><li><a href="about.html#contact">Contact</a></li></ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <p class="footer-head">Legal</p>
+          <ul class="list-unstyled footer-links mb-0"><li><a href="policies.html#privacy">Privacy policy</a></li><li><a href="policies.html#terms">Terms of service</a></li><li><a href="policies.html#credits">Credits</a></li></ul>
+        </div>
+      </div>
+      <p class="footer-small footer-bottom mb-0">&copy; <span id="year">2026</span> Marlowby &middot; A BPA Website Design &amp; Development Team project</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

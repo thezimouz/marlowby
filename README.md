@@ -1,27 +1,29 @@
 # Marlowby
 
-BPA Website Design & Development Team project.
+BPA Website Design & Development Team project. Live site (when the repository is public): https://thezimouz.github.io/marlowby/
 
-Live site: https://thezimouz.github.io/marlowby/
-
-## Files
+## Pages
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Homepage (with the opening box animation) |
-| `plans.html` | Subscription plans and pricing |
-| `cities.html` | Featured cities and example boxes |
-| `makers.html` | Local businesses and products |
-| `subscribe.html` | Sign-up form |
-| `about.html` | Company mission |
+| `index.html` | Homepage: hero animation, then a preview of every part of the site |
+| `cities.html` | Interactive U.S. map; click a city or use the arrows to open it |
+| `makers.html` | The independent makers behind each box, filtered by city |
+| `shop.html` | Members-only maker shop: seasonal calendar, filters, products, slide-out cart |
+| `plans.html` | Plan length selector, three plan cards, full comparison table |
+| `about.html` | Story, mission, team, contact |
+| `subscribe.html` | Step-by-step sign-up form with a live order summary |
+| `policies.html` | FAQ, shipping and returns, privacy, terms, credits |
 | `css/style.css` | All styling. Colors, fonts and spacing are at the top. |
 | `js/main.js` | Shared JavaScript: active nav link, scroll fade-ins |
 
 ## How to edit
 
-- Dashed gray boxes are placeholders. Replace each one with real content, then delete it.
-- The nav bar and footer are copied on every page. If you change one, change all six.
-- Save, commit and push. The live site updates in about a minute.
+- Dashed gray boxes (class `slot`) are stand-ins. Replace each with real content, then delete it.
+- Text in [square brackets] is a note about what to write there.
+- Comments marked "JavaScript later" show where interactive features still need to be built.
+- The nav bar and footer are copied on every page. If you change one, change all eight.
+- Full decisions (plans, cities, voice, layout) are in the BPA project doc `marlowby-decisions.md`.
 
 ## Credits (add to Works Cited)
 
