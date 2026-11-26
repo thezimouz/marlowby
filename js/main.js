@@ -10,24 +10,122 @@ document.querySelectorAll(".site-nav .nav-link").forEach((link) => {
   }
 });
 
-// 2. Fade sections in as they scroll into view (add class="reveal" to use it).
-if ("IntersectionObserver" in window) {
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15 });
-  document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+// 2. Scroll reveals. Elements rise into place as they come into view.
+//    class="reveal": one element. data-stagger: its children, one after another.
+const revealTargets = [
+  ...document.querySelectorAll(".reveal"),
+  ...document.querySelectorAll("[data-stagger] > *")
+];
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (reduceMotion || !("IntersectionObserver" in window)) {
+  revealTargets.forEach((el) => el.classList.add("is-visible"));
 } else {
-  document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
+  const revealObserver = new IntersectionObserver((entries) => {
+    // Items that come into view together rise one after another, 90ms apart
+    const showing = entries.filter((e) => e.isIntersecting).map((e) => e.target);
+    showing.forEach((el, i) => {
+      el.style.transitionDelay = Math.min(i, 6) * 90 + "ms";
+      el.classList.add("is-visible");
+      revealObserver.unobserve(el);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  revealTargets.forEach((el) => revealObserver.observe(el));
 }
 
 // 3. Keep the footer year current.
 const yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+// 5. Shop: search, filter by city and category, sort by price.
+const grid = document.getElementById("productGrid");
+if (grid) {
+  const search = document.getElementById("fSearch");
+  const city = document.getElementById("fCity");
+  const cat = document.getElementById("fCat");
+  const sort = document.getElementById("fSort");
+  const count = document.getElementById("shopCount");
+  const empty = document.getElementById("shopEmpty");
+  const products = [...grid.querySelectorAll(".product")];
+  products.forEach((el, i) => (el.dataset.order = i));   // remember "Featured" order
+
+  function applyFilters() {
+    const q = search.value.trim().toLowerCase();
+    let shown = 0;
+    products.forEach((el) => {
+      const match = (!city.value || el.dataset.city === city.value) &&
+                    (!cat.value || el.dataset.cat === cat.value) &&
+                    (!q || el.textContent.toLowerCase().includes(q));
+      el.hidden = !match;
+      if (match) { shown++; el.classList.add("is-visible"); }
+    });
+    const by = sort.value;
+    [...products]
+      .sort((a, b) => by === "low" ? a.dataset.price - b.dataset.price
+                    : by === "high" ? b.dataset.price - a.dataset.price
+                    : a.dataset.order - b.dataset.order)
+      .forEach((el) => grid.appendChild(el));
+    count.textContent = shown + (shown === 1 ? " product" : " products");
+    empty.hidden = shown !== 0;
+  }
+  [search, city, cat, sort].forEach((el) => el.addEventListener("input", applyFilters));
+  document.getElementById("shopFilters").addEventListener("submit", (e) => e.preventDefault());
+  document.getElementById("shopClear").addEventListener("click", () => {
+    search.value = ""; city.value = ""; cat.value = ""; sort.value = "featured"; applyFilters();
+  });
+  applyFilters();
+}
+
+// 6. Cities: click a pin or use the arrows to switch the open city, with a slide.
+const cityPanel = document.getElementById("cityPanel");
+if (cityPanel) {
+  const CITIES = [   // same order as the pins on the map
+    { name: "Ann Arbor", state: "Michigan", when: "This month" },
+    { name: "Seattle", state: "Washington", when: "Coming next" },
+    { name: "Portland", state: "Maine", when: "Last month" },
+    { name: "Austin", state: "Texas", when: "Earlier box" },
+    { name: "Santa Fe", state: "New Mexico", when: "Earlier box" }
+  ];
+  const pins = [...document.querySelectorAll(".map-pin")];
+  let current = 0;
+
+  function fill(i) {
+    const c = CITIES[i];
+    document.getElementById("cityTag").textContent = c.when;
+    document.getElementById("cityName").textContent = c.name + ", " + c.state;
+    document.getElementById("cityDesc").textContent = "[Description of " + c.name + ".]";
+    pins.forEach((p, j) => { p.classList.toggle("is-active", j === i); p.setAttribute("aria-pressed", String(j === i)); });
+    document.getElementById("itemTrack").scrollLeft = 0;
+  }
+  function show(i, dir) {
+    i = (i + CITIES.length) % CITIES.length;
+    if (i === current) return;
+    current = i;
+    if (reduceMotion) { fill(i); return; }
+    cityPanel.style.setProperty("--leave-x", dir > 0 ? "-24px" : "24px");
+    cityPanel.style.setProperty("--enter-x", dir > 0 ? "24px" : "-24px");
+    cityPanel.classList.add("is-leaving");
+    setTimeout(() => {
+      fill(i);
+      cityPanel.classList.remove("is-leaving");
+      cityPanel.classList.add("is-entering");
+      requestAnimationFrame(() => requestAnimationFrame(() => cityPanel.classList.remove("is-entering")));
+    }, 220);
+  }
+  pins.forEach((p) => p.addEventListener("click", () => {
+    const i = Number(p.dataset.cityIndex);
+    show(i, i > current ? 1 : -1);
+  }));
+  document.getElementById("cityPrev").addEventListener("click", () => show(current - 1, -1));
+  document.getElementById("cityNext").addEventListener("click", () => show(current + 1, 1));
+}
+
+// 7. Item carousel arrows: move by most of a screen of items.
+document.querySelectorAll("[data-track]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const track = document.getElementById("itemTrack");
+    track.scrollBy({ left: Number(btn.dataset.track) * track.clientWidth * 0.8, behavior: reduceMotion ? "auto" : "smooth" });
+  });
+});
 
 // 4. Homepage intro: the box opens as you scroll (uses the GSAP library, loaded on index.html only).
 const intro = document.querySelector(".intro");

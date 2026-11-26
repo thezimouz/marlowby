@@ -197,6 +197,44 @@ a:hover { color: var(--ink); }
 .form-label { color: var(--muted); }
 .info-line { display: flex; flex-wrap: wrap; gap: var(--space-8); padding-top: var(--space-6); border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
 
+/* Product cards: photo zooms, "Add to cart" slides up on hover or keyboard focus */
+.product-media { position: relative; overflow: hidden; border-radius: var(--radius-lg); margin-bottom: var(--space-3); }
+.product-media .slot { margin: 0; transition: transform 400ms cubic-bezier(.2, .7, .2, 1); }
+.product:hover .product-media .slot { transform: scale(1.04); }
+.add-btn { position: absolute; left: var(--space-3); right: var(--space-3); bottom: var(--space-3); opacity: 0; transform: translateY(calc(100% + var(--space-4)));
+  transition: transform 260ms cubic-bezier(.2, .7, .2, 1), opacity 200ms ease-out, background-color 140ms ease-out; }
+.product:hover .add-btn, .product:focus-within .add-btn { opacity: 1; transform: none; }
+@media (hover: none) {   /* phones and iPads: no hover, so the button is always shown */
+  .add-btn { position: static; opacity: 1; transform: none; width: 100%; margin-top: var(--space-3); }
+}
+.shop-empty { padding-block: var(--space-12); text-align: center; }
+
+/* City item carousel */
+.track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 44%); gap: var(--space-4); overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-bottom: var(--space-3); scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+.track:focus-visible { outline: 2px solid var(--pop); outline-offset: 4px; }
+.track-item { scroll-snap-align: start; display: flex; flex-direction: column; gap: 2px; }
+.track-item .slot { margin-bottom: var(--space-3); }
+.track-item > strong { color: var(--ink); font-weight: 600; }
+.track-item > span { color: var(--faint); font-size: 14px; }
+.icon-btn--sm { width: 40px; height: 40px; font-size: 16px; }
+
+/* City panel switching animation */
+.city-panel { transition: opacity 220ms ease-out, transform 220ms ease-out; }
+.city-panel.is-leaving { opacity: 0; transform: translateX(var(--leave-x, -24px)); }
+.city-panel.is-entering { opacity: 0; transform: translateX(var(--enter-x, 24px)); transition: none; }
+.map-pin { cursor: pointer; transition: background-color 160ms ease-out, color 160ms ease-out, border-color 160ms ease-out; }
+.map-pin:hover { border-color: var(--pop); }
+
+/* Small interactions */
+.see-more::after { display: inline-block; transition: transform 160ms ease-out; }
+.see-more:hover::after { transform: translateX(4px); }
+.board .city { transition: transform 200ms ease-out, color 140ms ease-out; display: inline-block; }
+.board a:hover .city { transform: translateX(8px); }
+.plan { transition: border-color 160ms ease-out; }
+.plan:not(.plan--featured):hover { border-color: var(--ink); }
+.choice { transition: border-color 140ms ease-out; }
+.choice:hover { border-color: var(--ink); }
+
 /* ---------- Subscribe ---------- */
 .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-2); list-style: none; padding: 0; margin: 0; }
 .steps li { padding-top: var(--space-2); border-top: 3px solid var(--line); font: 600 13px/18px var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }
@@ -236,9 +274,14 @@ a:hover { color: var(--ink); }
 .footer-small { font-size: 13px; color: var(--faint); border-top: 1px solid var(--line); margin-top: var(--space-8); padding-top: var(--space-4); }
 .footer-pending { color: var(--faint); font-size: 14px; }
 
-/* ---------- Scroll fade-ins (js/main.js): visible by default, only animated when JS adds .js ---------- */
-.js .reveal { opacity: 0; transform: translateY(12px); transition: opacity 500ms ease-out, transform 500ms ease-out; }
-.js .reveal.is-visible { opacity: 1; transform: none; }
+/* ---------- Scroll reveals (js/main.js) ----------
+   .reveal: one element rises into place. [data-stagger]: its children rise one after another.
+   Everything is visible by default; it only animates once JavaScript adds the "js" class. */
+.js .reveal, .js [data-stagger] > * {
+  opacity: 0; transform: translateY(32px);
+  transition: opacity 700ms cubic-bezier(.2, .7, .2, 1), transform 700ms cubic-bezier(.2, .7, .2, 1);
+}
+.js .reveal.is-visible, .js [data-stagger] > .is-visible { opacity: 1; transform: none; }
 
 /* =========================================================
    Homepage intro: a huge box that opens as you scroll
@@ -310,5 +353,7 @@ a:hover { color: var(--ink); }
 /* Respect people who turn off motion in their device settings */
 @media (prefers-reduced-motion: reduce) {
   .flame { animation: none; }
-  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .track { scroll-behavior: auto; }
+  .city-panel, .product-media .slot, .add-btn, .board .city, .see-more::after { transition: none; }
+  .js .reveal, .js [data-stagger] > * { opacity: 1; transform: none; transition: none; }
 }

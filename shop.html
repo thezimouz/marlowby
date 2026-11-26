@@ -69,7 +69,7 @@
       <div class="container">
 
         <!-- SEASONAL (bonus feature): holiday calendar with 24 doors; swap for a spring collection before nationals -->
-                <div class="section-head">
+                <div class="section-head reveal">
           <h2>Holiday calendar</h2>
           
         </div>
@@ -80,23 +80,26 @@
     <section class="section--tight">
       <div class="container">
 
-        <!-- FILTERS (JavaScript later) -->
-        <div class="row g-3 mb-5">
-          <div class="col-md-4"><label class="form-label small" for="fCity">City</label><select class="form-select" id="fCity"><option>All cities</option><option>Ann Arbor</option><option>Seattle</option><option>Portland</option><option>Austin</option><option>Santa Fe</option></select></div>
-          <div class="col-md-4"><label class="form-label small" for="fCat">Category</label><select class="form-select" id="fCat"><option>All categories</option><option>Food</option><option>Drinks</option><option>Handmade</option><option>Art</option><option>Home</option></select></div>
-          <div class="col-md-4"><label class="form-label small" for="fSort">Sort</label><select class="form-select" id="fSort"><option>Featured</option><option>Price: low to high</option><option>Price: high to low</option></select></div>
-        </div>
+        <!-- SEARCH AND FILTERS (js/main.js) -->
+        <form class="row g-3 mb-5 shop-filters" id="shopFilters" role="search" aria-label="Filter products">
+          <div class="col-lg-3 col-md-6"><label class="form-label small" for="fSearch">Search</label><input class="form-control" type="search" id="fSearch" placeholder="Product, maker or city" autocomplete="off"></div>
+          <div class="col-lg-3 col-md-6"><label class="form-label small" for="fCity">City</label><select class="form-select" id="fCity"><option value="">All cities</option><option>Ann Arbor</option><option>Seattle</option><option>Portland</option><option>Austin</option><option>Santa Fe</option></select></div>
+          <div class="col-lg-3 col-md-6"><label class="form-label small" for="fCat">Category</label><select class="form-select" id="fCat"><option value="">All categories</option><option>Food</option><option>Drinks</option><option>Handmade</option><option>Art</option><option>Home</option></select></div>
+          <div class="col-lg-3 col-md-6"><label class="form-label small" for="fSort">Sort</label><select class="form-select" id="fSort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+        </form>
+        <p class="note mb-4" id="shopCount" aria-live="polite"></p>
         <!-- PRODUCT GRID: no card boxes around products, just photo, name and price -->
-        <div class="row g-5">
-          <div class="col-sm-6 col-lg-3 product"><div class="slot ph-md"><strong>Product photo</strong>Click opens a quick view with the maker&#39;s story.</div><h3>[Product name]</h3><p class="meta">[Maker] &middot; [City]</p><p class="price">[$00]</p><button class="z-btn z-btn--secondary w-100" type="button">Add to cart</button></div>
-          <div class="col-sm-6 col-lg-3 product"><div class="slot ph-md"><strong>Product photo</strong>Click opens a quick view with the maker&#39;s story.</div><h3>[Product name]</h3><p class="meta">[Maker] &middot; [City]</p><p class="price">[$00]</p><button class="z-btn z-btn--secondary w-100" type="button">Add to cart</button></div>
-          <div class="col-sm-6 col-lg-3 product"><div class="slot ph-md"><strong>Product photo</strong>Click opens a quick view with the maker&#39;s story.</div><h3>[Product name]</h3><p class="meta">[Maker] &middot; [City]</p><p class="price">[$00]</p><button class="z-btn z-btn--secondary w-100" type="button">Add to cart</button></div>
-          <div class="col-sm-6 col-lg-3 product"><div class="slot ph-md"><strong>Product photo</strong>Click opens a quick view with the maker&#39;s story.</div><h3>[Product name]</h3><p class="meta">[Maker] &middot; [City]</p><p class="price">[$00]</p><button class="z-btn z-btn--secondary w-100" type="button">Add to cart</button></div>
-          <div class="col-sm-6 col-lg-3 product"><div class="slot ph-md"><strong>Product photo</strong>Click opens a quick view with the maker&#39;s story.</div><h3>[Product name]</h3><p class="meta">[Maker] &middot; [City]</p><p class="price">[$00]</p><button class="z-btn z-btn--secondary w-100" type="button">Add to cart</button></div>
-          <div class="col-sm-6 col-lg-3 product"><div class="slot ph-md"><strong>Product photo</strong>Click opens a quick view with the maker&#39;s story.</div><h3>[Product name]</h3><p class="meta">[Maker] &middot; [City]</p><p class="price">[$00]</p><button class="z-btn z-btn--secondary w-100" type="button">Add to cart</button></div>
-          <div class="col-sm-6 col-lg-3 product"><div class="slot ph-md"><strong>Product photo</strong>Click opens a quick view with the maker&#39;s story.</div><h3>[Product name]</h3><p class="meta">[Maker] &middot; [City]</p><p class="price">[$00]</p><button class="z-btn z-btn--secondary w-100" type="button">Add to cart</button></div>
-          <div class="col-sm-6 col-lg-3 product"><div class="slot ph-md"><strong>Product photo</strong>Click opens a quick view with the maker&#39;s story.</div><h3>[Product name]</h3><p class="meta">[Maker] &middot; [City]</p><p class="price">[$00]</p><button class="z-btn z-btn--secondary w-100" type="button">Add to cart</button></div>
+        <div class="row g-5" id="productGrid" data-stagger>
+          <div class="col-sm-6 col-lg-3 product" data-city="Ann Arbor" data-cat="Food" data-price="12"><div class="product-media"><div class="slot ph-md"><strong>Product photo</strong>Click opens a quick view with the maker&#39;s story.</div><button class="z-btn z-btn--primary add-btn" type="button">Add to cart</button></div><h3>[Product name]</h3><p class="meta">[Maker] &middot; Ann Arbor &middot; Food</p><p class="price">[$12]</p></div>
+          <div class="col-sm-6 col-lg-3 product" data-city="Seattle" data-cat="Drinks" data-price="18"><div class="product-media"><div class="slot ph-md"><strong>Product photo</strong>Click opens a quick view with the maker&#39;s story.</div><button class="z-btn z-btn--primary add-btn" type="button">Add to cart</button></div><h3>[Product name]</h3><p class="meta">[Maker] &middot; Seattle &middot; Drinks</p><p class="price">[$18]</p></div>
+          <div class="col-sm-6 col-lg-3 product" data-city="Portland" data-cat="Handmade" data-price="34"><div class="product-media"><div class="slot ph-md"><strong>Product photo</strong>Click opens a quick view with the maker&#39;s story.</div><button class="z-btn z-btn--primary add-btn" type="button">Add to cart</button></div><h3>[Product name]</h3><p class="meta">[Maker] &middot; Portland &middot; Handmade</p><p class="price">[$34]</p></div>
+          <div class="col-sm-6 col-lg-3 product" data-city="Austin" data-cat="Art" data-price="24"><div class="product-media"><div class="slot ph-md"><strong>Product photo</strong>Click opens a quick view with the maker&#39;s story.</div><button class="z-btn z-btn--primary add-btn" type="button">Add to cart</button></div><h3>[Product name]</h3><p class="meta">[Maker] &middot; Austin &middot; Art</p><p class="price">[$24]</p></div>
+          <div class="col-sm-6 col-lg-3 product" data-city="Santa Fe" data-cat="Home" data-price="16"><div class="product-media"><div class="slot ph-md"><strong>Product photo</strong>Click opens a quick view with the maker&#39;s story.</div><button class="z-btn z-btn--primary add-btn" type="button">Add to cart</button></div><h3>[Product name]</h3><p class="meta">[Maker] &middot; Santa Fe &middot; Home</p><p class="price">[$16]</p></div>
+          <div class="col-sm-6 col-lg-3 product" data-city="Ann Arbor" data-cat="Drinks" data-price="14"><div class="product-media"><div class="slot ph-md"><strong>Product photo</strong>Click opens a quick view with the maker&#39;s story.</div><button class="z-btn z-btn--primary add-btn" type="button">Add to cart</button></div><h3>[Product name]</h3><p class="meta">[Maker] &middot; Ann Arbor &middot; Drinks</p><p class="price">[$14]</p></div>
+          <div class="col-sm-6 col-lg-3 product" data-city="Seattle" data-cat="Handmade" data-price="42"><div class="product-media"><div class="slot ph-md"><strong>Product photo</strong>Click opens a quick view with the maker&#39;s story.</div><button class="z-btn z-btn--primary add-btn" type="button">Add to cart</button></div><h3>[Product name]</h3><p class="meta">[Maker] &middot; Seattle &middot; Handmade</p><p class="price">[$42]</p></div>
+          <div class="col-sm-6 col-lg-3 product" data-city="Austin" data-cat="Food" data-price="9"><div class="product-media"><div class="slot ph-md"><strong>Product photo</strong>Click opens a quick view with the maker&#39;s story.</div><button class="z-btn z-btn--primary add-btn" type="button">Add to cart</button></div><h3>[Product name]</h3><p class="meta">[Maker] &middot; Austin &middot; Food</p><p class="price">[$9]</p></div>
         </div>
+        <div class="shop-empty" id="shopEmpty" hidden><p class="mb-3">No products match those filters.</p><button class="z-btn z-btn--secondary" type="button" id="shopClear">Clear filters</button></div>
         <div class="info-line mt-5"><span>Free shipping</span><span>Member discounts applied at checkout</span><a href="policies.html#shipping">Shipping and returns</a></div>
       </div>
     </section>

@@ -56,18 +56,18 @@
     <section class="section--tight">
       <div class="container">
 
-        <!-- INTERACTIVE MAP: click a pin to open a city; arrows switch cities with an animation (JavaScript later) -->
+        <!-- INTERACTIVE MAP: click a pin or use the arrows to switch cities (js/main.js) -->
         <div class="map-stage">
-          <button class="icon-btn" type="button" aria-label="Previous city">&larr;</button>
+          <button class="icon-btn" type="button" id="cityPrev" aria-label="Previous city">&larr;</button>
           <div class="map-canvas" role="group" aria-label="Map of Marlowby cities">
-            <button class="map-pin" type="button" style="left:13%;top:16%"><span class="pin-dot" aria-hidden="true"></span>Seattle</button>
-            <button class="map-pin" type="button" style="left:91%;top:22%"><span class="pin-dot" aria-hidden="true"></span>Portland</button>
-            <button class="map-pin is-active" type="button" style="left:70%;top:36%"><span class="pin-dot" aria-hidden="true"></span>Ann Arbor</button>
-            <button class="map-pin" type="button" style="left:33%;top:56%"><span class="pin-dot" aria-hidden="true"></span>Santa Fe</button>
-            <button class="map-pin" type="button" style="left:48%;top:78%"><span class="pin-dot" aria-hidden="true"></span>Austin</button>
+            <button class="map-pin is-active" type="button" data-city-index="0" aria-pressed="true" style="left:70%;top:36%"><span class="pin-dot" aria-hidden="true"></span>Ann Arbor</button>
+            <button class="map-pin" type="button" data-city-index="1" aria-pressed="false" style="left:13%;top:16%"><span class="pin-dot" aria-hidden="true"></span>Seattle</button>
+            <button class="map-pin" type="button" data-city-index="2" aria-pressed="false" style="left:91%;top:22%"><span class="pin-dot" aria-hidden="true"></span>Portland</button>
+            <button class="map-pin" type="button" data-city-index="3" aria-pressed="false" style="left:48%;top:78%"><span class="pin-dot" aria-hidden="true"></span>Austin</button>
+            <button class="map-pin" type="button" data-city-index="4" aria-pressed="false" style="left:33%;top:56%"><span class="pin-dot" aria-hidden="true"></span>Santa Fe</button>
             <p class="map-note note">U.S. map illustration goes here</p>
           </div>
-          <button class="icon-btn" type="button" aria-label="Next city">&rarr;</button>
+          <button class="icon-btn" type="button" id="cityNext" aria-label="Next city">&rarr;</button>
         </div>
       </div>
     </section>
@@ -75,20 +75,25 @@
     <section class="section band">
       <div class="container">
 
-        <!-- OPEN CITY: filled in for whichever city is selected -->
-        <div class="row g-5">
+        <!-- OPEN CITY: switches when a pin or arrow is clicked -->
+        <div class="row g-5 city-panel" id="cityPanel" aria-live="polite">
           <div class="col-lg-5"><div class="slot ph-xl"><strong>City illustration</strong>Picture of the selected city.</div></div>
-          <div class="col-lg-7">
-            <p class="tag mb-2">This month</p>
-            <h2 class="mb-3">Ann Arbor, Michigan</h2>
-            <p class="lede">[City description.]</p>
-            <h3 class="mt-5 mb-3">In the box</h3>
-            <ul class="item-list">
-              <li><span class="thumb"></span><div><strong>[Item name]</strong><span>[Maker] &middot; [one line]</span></div></li>
-              <li><span class="thumb"></span><div><strong>[Item name]</strong><span>[Maker] &middot; [one line]</span></div></li>
-              <li><span class="thumb"></span><div><strong>[Item name]</strong><span>[Maker] &middot; [one line]</span></div></li>
-              <li><span class="thumb"></span><div><strong>[Item name]</strong><span>[Maker] &middot; [one line]</span></div></li>
-            </ul>
+          <div class="col-lg-7" style="min-width:0">
+            <p class="tag mb-2" id="cityTag">This month</p>
+            <h2 class="mb-3" id="cityName">Ann Arbor, Michigan</h2>
+            <p class="lede" id="cityDesc">[Description of Ann Arbor.]</p>
+            <!-- ITEM CAROUSEL: swipe, scroll, or use the arrows -->
+            <div class="d-flex justify-content-between align-items-center mt-5 mb-3">
+              <h3 class="mb-0">In the box</h3>
+              <div class="d-flex gap-2"><button class="icon-btn icon-btn--sm" type="button" data-track="-1" aria-label="Previous items">&larr;</button><button class="icon-btn icon-btn--sm" type="button" data-track="1" aria-label="Next items">&rarr;</button></div>
+            </div>
+            <div class="track" id="itemTrack" tabindex="0" role="region" aria-label="Items in this box">
+              <div class="track-item"><div class="slot ph-md"><strong>Item photo</strong></div><strong>[Item name]</strong><span>[Maker] &middot; [one line]</span></div>
+              <div class="track-item"><div class="slot ph-md"><strong>Item photo</strong></div><strong>[Item name]</strong><span>[Maker] &middot; [one line]</span></div>
+              <div class="track-item"><div class="slot ph-md"><strong>Item photo</strong></div><strong>[Item name]</strong><span>[Maker] &middot; [one line]</span></div>
+              <div class="track-item"><div class="slot ph-md"><strong>Item photo</strong></div><strong>[Item name]</strong><span>[Maker] &middot; [one line]</span></div>
+              <div class="track-item"><div class="slot ph-md"><strong>Item photo</strong></div><strong>[Item name]</strong><span>[Maker] &middot; [one line]</span></div>
+            </div>
             <div class="d-flex flex-wrap gap-2 mt-4"><a class="z-btn z-btn--primary" href="subscribe.html">Subscribe for this box</a><a class="z-btn z-btn--secondary" href="makers.html">Meet the makers</a></div>
           </div>
         </div>
