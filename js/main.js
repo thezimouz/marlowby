@@ -146,6 +146,76 @@ if (mapLayer) {
   fillPanel(0);
 }
 
+// 8. Reviews: average rating, plus a form that adds a review to the top of the list.
+const reviewList = document.getElementById("reviewList");
+if (reviewList) {
+  const KEY = "marlowby-reviews";
+  const stars = (n) => "★".repeat(n) + "☆".repeat(5 - n);
+
+  function addReview(r, isNew) {
+    const li = document.createElement("li");
+    li.className = "review is-visible" + (isNew ? " is-new" : "");
+    li.dataset.rating = r.rating;
+    const st = document.createElement("p"); st.className = "stars"; st.textContent = stars(r.rating);
+    st.setAttribute("aria-label", r.rating + " out of 5 stars");
+    const bq = document.createElement("blockquote"); bq.className = "mb-3";
+    const q = document.createElement("p"); q.className = "mb-0"; q.textContent = r.text; bq.appendChild(q);
+    const who = document.createElement("p"); who.className = "who mb-0";
+    const nm = document.createElement("strong"); nm.textContent = r.name;
+    const meta = document.createElement("span"); meta.textContent = r.plan + " · " + r.city + " box · " + r.date;
+    who.append(nm, meta);
+    li.append(st, bq, who);
+    reviewList.prepend(li);
+  }
+
+  function updateSummary() {
+    const rated = [...reviewList.querySelectorAll("[data-rating]")].map((li) => Number(li.dataset.rating));
+    const out = document.getElementById("reviewSummary");
+    if (!rated.length) { out.textContent = "No reviews yet. Be the first."; return; }
+    const avg = rated.reduce((a, b) => a + b, 0) / rated.length;
+    out.innerHTML = "";
+    const st = document.createElement("span"); st.className = "stars-inline"; st.textContent = stars(Math.round(avg)) + " ";
+    out.append(st, document.createTextNode(avg.toFixed(1) + " out of 5 from " + rated.length + (rated.length === 1 ? " review" : " reviews")));
+  }
+
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { saved = []; }
+  saved.forEach((r) => addReview(r, false));
+  updateSummary();
+
+  const form = document.getElementById("reviewForm");
+  const name = document.getElementById("rvName"), text = document.getElementById("rvText");
+  const count = document.getElementById("rvCount");
+  text.addEventListener("input", () => (count.textContent = text.value.length + " / 500"));
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const rating = form.querySelector("input[name=rating]:checked");
+    const errs = {
+      rvNameErr: name.value.trim() ? "" : "Enter your name.",
+      rvRatingErr: rating ? "" : "Choose a star rating.",
+      rvTextErr: text.value.trim().length >= 20 ? "" : "Write at least 20 characters."
+    };
+    for (const [id, msg] of Object.entries(errs)) document.getElementById(id).textContent = msg;
+    name.classList.toggle("is-bad", !!errs.rvNameErr);
+    text.classList.toggle("is-bad", !!errs.rvTextErr);
+    if (Object.values(errs).some(Boolean)) return;
+
+    const r = {
+      name: name.value.trim(), rating: Number(rating.value), text: text.value.trim(),
+      plan: document.getElementById("rvPlan").value, city: document.getElementById("rvCity").value,
+      date: new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" })
+    };
+    addReview(r, true);
+    saved.unshift(r);
+    try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (err) { /* still shown on the page */ }
+    updateSummary();
+    form.reset(); count.textContent = "0 / 500";
+    document.getElementById("rvDone").textContent = "Thanks. Your review is at the top of the list.";
+    reviewList.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  });
+}
+
 // 7. Item carousel arrows: move by most of a screen of items.
 document.querySelectorAll("[data-track]").forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -153,6 +223,18 @@ document.querySelectorAll("[data-track]").forEach((btn) => {
     track.scrollBy({ left: Number(btn.dataset.track) * track.clientWidth * 0.8, behavior: reduceMotion ? "auto" : "smooth" });
   });
 });
+
+// 3b. Homepage: show the nav only once the box intro has scrolled out of view.
+if (document.body.classList.contains("nav-overlay")) {
+  const introEl = document.querySelector(".intro");
+  if (introEl && "IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      document.body.classList.toggle("nav-shown", !entry.isIntersecting);
+    }, { rootMargin: "-64px 0px 0px 0px" }).observe(introEl);
+  } else {
+    document.body.classList.add("nav-shown");
+  }
+}
 
 // 4. Homepage intro: the box opens as you scroll (uses the GSAP library, loaded on index.html only).
 const intro = document.querySelector(".intro");
@@ -184,7 +266,7 @@ if (intro && lid) {
         const r = inner.parentNode.getBoundingClientRect(), m = mouth();
         return axis === "x" ? m.x - (r.left + r.width / 2) : m.y - (r.top + r.height / 2);
       };
-      const navH = () => (document.querySelector(".site-nav") || { offsetHeight: 0 }).offsetHeight;
+      const navH = () => document.body.classList.contains("nav-overlay") ? 0 : (document.querySelector(".site-nav") || { offsetHeight: 0 }).offsetHeight;
       const CLOSED_SCALE = phone ? 2.6 : tablet ? 2.5 : 2.1;   // how big the box starts
 
       gsap.set(".t-closed", { autoAlpha: 1 });

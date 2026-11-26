@@ -97,6 +97,12 @@ a:hover { color: var(--ink); }
 .site-nav .nav-link.active { color: var(--pop-ink); }
 .offcanvas { --bs-offcanvas-bg: var(--bg); }
 
+/* Homepage: the nav hides while the box intro plays and slides down once you scroll past it.
+   Only with JavaScript on, so the nav can never get stuck hidden. */
+.js .nav-overlay .site-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1030; transform: translateY(-100%); transition: transform 350ms cubic-bezier(.2, .7, .2, 1); }
+.js .nav-overlay.nav-shown .site-nav, .js .nav-overlay .site-nav:focus-within { transform: none; }
+.js .nav-overlay .intro { height: 100vh; height: 100svh; }
+
 /* ---------- Page header (inner pages) ---------- */
 .page-header { padding-block: var(--space-16) var(--space-12); }
 .page-header h1 { margin-bottom: var(--space-4); }
@@ -280,6 +286,26 @@ a:hover { color: var(--ink); }
 .team-list strong { color: var(--ink); font-weight: 600; }
 .team-list span { color: var(--faint); }
 
+/* ---------- Reviews ---------- */
+.review-summary { font: 800 clamp(26px, 3vw, 36px)/1.1 var(--font-head); text-transform: uppercase; color: var(--ink); }
+.review-summary .stars-inline { color: var(--pop); letter-spacing: .08em; }
+.review-list { list-style: none; padding: 0; margin: 0; columns: 2 320px; column-gap: var(--space-12); scroll-margin-top: calc(var(--nav-h) + 24px); }
+.review { break-inside: avoid; padding-block: var(--space-6); border-top: 1px solid var(--line); }
+.review .stars { color: var(--pop); letter-spacing: .12em; margin-bottom: var(--space-2); font-size: 18px; }
+.review blockquote p { font-size: 18px; line-height: 1.6; color: var(--ink); }
+.review .who { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); align-items: baseline; }
+.review .who strong { color: var(--ink); font-weight: 600; }
+.review .who span { color: var(--faint); font-size: 14px; }
+.review.is-new { border-top-color: var(--pop); }
+/* Star picker: stars light up to the one you hover or choose */
+.star-input { display: inline-flex; flex-direction: row-reverse; gap: var(--space-1); }
+.star-input label { font-size: 32px; line-height: 1; color: var(--line-strong); cursor: pointer; padding: 2px; transition: color 120ms ease-out; }
+.star-input input:checked ~ label, .star-input label:hover, .star-input label:hover ~ label { color: var(--pop); }
+.star-input input:focus-visible + label { outline: 2px solid var(--pop); outline-offset: 2px; }
+.field-error { color: #ff9a8f; font-size: 14px; min-height: 22px; margin-top: 4px; }
+.form-control.is-bad, .form-select.is-bad { border-color: #ff9a8f; }
+.form-success { color: var(--pop-ink); font-weight: 600; }
+
 /* ---------- Footer ---------- */
 .site-footer { background: var(--dark); color: var(--muted); padding-block: var(--space-12) var(--space-8); }
 .site-footer a { color: var(--muted); text-decoration: none; }
@@ -373,3 +399,5 @@ a:hover { color: var(--ink); }
   .city-panel, .product-media .slot, .add-btn, .board .city, .see-more::after, .map-layer, .map-pin, .map-card { transition: none; }
   .js .reveal, .js [data-stagger] > * { opacity: 1; transform: none; transition: none; }
 }
+
+.review-form legend { font-size: 1rem; float: none; margin-bottom: var(--space-2); }
