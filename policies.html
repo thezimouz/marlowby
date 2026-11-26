@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Policies | Marlowby</title>
   <meta name="description" content="Marlowby FAQ, shipping and returns, privacy policy, terms of service and credits.">
-  <!-- Fonts -->
+  <!-- Fonts: Big Shoulders Display (headings), DM Sans (text), IBM Plex Mono (small labels) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
   <!-- Bootstrap (layout grid, side menu, accordion) -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <!-- Our own styles: always loaded last so they win -->
@@ -31,7 +32,7 @@
           <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close menu"></button>
         </div>
         <div class="offcanvas-body">
-          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
             <li class="nav-item"><a class="nav-link" href="cities.html">Cities</a></li>
             <li class="nav-item"><a class="nav-link" href="makers.html">Makers</a></li>
             <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
@@ -46,14 +47,13 @@
 
   <header class="page-header">
     <div class="container">
-      <p class="eyebrow mb-2">Help</p>
-      <h1 class="mb-2">Policies</h1>
+      <h1>Policies</h1>
       <p class="lede mb-0">[One line about what's on this page.]</p>
     </div>
   </header>
 
   <main id="main">
-    <section class="section">
+    <section class="section--tight">
       <div class="container">
 
         <div class="row g-5">
@@ -62,7 +62,7 @@
           </div>
           <div class="col-lg-9">
             <section class="policy-section" id="faq">
-              <h2 class="mb-3">FAQ</h2>
+              <h2 class="mb-4">FAQ</h2>
               <div class="accordion" id="faqList">
               <div class="accordion-item">
                 <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q1" aria-expanded="false" aria-controls="q1">[Question 1]</button></h3>
@@ -78,10 +78,10 @@
               </div>
               </div>
             </section>
-            <section class="policy-section" id="shipping"><h2 class="mb-3">Shipping and returns</h2><div class="slot ph-sm"><strong>Shipping and returns</strong>When boxes ship, free shipping, damaged items replaced.</div></section>
-            <section class="policy-section" id="privacy"><h2 class="mb-3">Privacy policy</h2><div class="slot ph-sm"><strong>Privacy</strong>What the forms ask for. Honest note: this is a student project and form data isn't stored or sent anywhere.</div></section>
-            <section class="policy-section" id="terms"><h2 class="mb-3">Terms of service</h2><div class="slot ph-sm"><strong>Terms</strong>Commitment rules, skipping and canceling, value guarantee, members-only shop.</div></section>
-            <section class="policy-section" id="credits"><h2 class="mb-3">Credits</h2><div class="slot ph-sm"><strong>Works Cited</strong>Fonts, Bootstrap, images, AI tools. Must match the Works Cited in the BPA PDF.</div></section>
+            <section class="policy-section" id="shipping"><h2 class="mb-3">Shipping and returns</h2><p>[When boxes ship, free shipping, damaged items replaced.]</p></section>
+            <section class="policy-section" id="privacy"><h2 class="mb-3">Privacy policy</h2><p>[What the forms ask for. Honest note: this is a student project and form data isn't stored or sent anywhere.]</p></section>
+            <section class="policy-section" id="terms"><h2 class="mb-3">Terms of service</h2><p>[Commitment rules, skipping and canceling, value guarantee, members-only shop.]</p></section>
+            <section class="policy-section" id="credits"><h2 class="mb-3">Credits</h2><p>[Works Cited: fonts, Bootstrap, GSAP, images, AI tools. Must match the Works Cited in the BPA PDF.]</p></section>
           </div>
         </div>
       </div>
@@ -93,7 +93,7 @@
     <div class="container">
       <div class="row g-4">
         <div class="col-lg-4">
-          <p class="footer-brand mb-2">Marlowby</p>
+          <p class="footer-brand mb-3">Marlowby</p>
           <p class="mb-3">Explore your city, one box at a time.</p>
           <!-- Email and social links: add real ones once the accounts exist -->
           <p class="footer-pending mb-1">Email address (to add)</p>
@@ -112,7 +112,7 @@
           <ul class="list-unstyled footer-links mb-0"><li><a href="policies.html#privacy">Privacy policy</a></li><li><a href="policies.html#terms">Terms of service</a></li><li><a href="policies.html#credits">Credits</a></li></ul>
         </div>
       </div>
-      <p class="footer-small footer-bottom mb-0">&copy; <span id="year">2026</span> Marlowby &middot; A BPA Website Design &amp; Development Team project</p>
+      <p class="footer-small mb-0">&copy; <span id="year">2026</span> Marlowby &middot; A BPA Website Design &amp; Development Team project</p>
     </div>
   </footer>
 

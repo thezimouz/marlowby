@@ -6,7 +6,7 @@ BPA Website Design & Development Team project. Live site (when the repository is
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Homepage: hero animation, then a preview of every part of the site |
+| `index.html` | Homepage: scroll intro (the box opens as you scroll), then a preview of every part of the site |
 | `cities.html` | Interactive U.S. map; click a city or use the arrows to open it |
 | `makers.html` | The independent makers behind each box, filtered by city |
 | `shop.html` | Members-only maker shop: seasonal calendar, filters, products, slide-out cart |
@@ -15,7 +15,13 @@ BPA Website Design & Development Team project. Live site (when the repository is
 | `subscribe.html` | Step-by-step sign-up form with a live order summary |
 | `policies.html` | FAQ, shipping and returns, privacy, terms, credits |
 | `css/style.css` | All styling. Colors, fonts and spacing are at the top. |
-| `js/main.js` | Shared JavaScript: active nav link, scroll fade-ins |
+| `js/main.js` | Shared JavaScript: active nav link, scroll fade-ins, homepage box animation |
+
+## Look
+
+- Navy base with cream text and brass accents; colors are tokens at the top of `css/style.css`.
+- Headings: Big Shoulders Display, uppercase. Text: DM Sans. Small labels: IBM Plex Mono.
+- Sharp corners (1–3px), signage-style uppercase buttons, no shadows except the box illustration.
 
 ## How to edit
 
@@ -28,4 +34,5 @@ BPA Website Design & Development Team project. Live site (when the repository is
 ## Credits (add to Works Cited)
 
 - Bootstrap 5.3 (MIT License), https://getbootstrap.com
-- Fonts: Newsreader, IBM Plex Sans, IBM Plex Mono, from Google Fonts (SIL Open Font License)
+- GSAP 3.12 and ScrollTrigger (GreenSock standard license, free), https://gsap.com
+- Fonts: Big Shoulders Display, DM Sans, IBM Plex Mono, from Google Fonts (SIL Open Font License)
