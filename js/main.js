@@ -75,9 +75,10 @@ if (grid) {
   applyFilters();
 }
 
-// 6. Cities: click a pin or use the arrows to switch the open city, with a slide.
-const cityPanel = document.getElementById("cityPanel");
-if (cityPanel) {
+// 6. Cities map: choose a city and the map zooms into it with an info card on top;
+//    "See the full box" goes to the details below; arrows glide between cities; x or Escape zooms out.
+const mapLayer = document.getElementById("mapLayer");
+if (mapLayer) {
   const CITIES = [   // same order as the pins on the map
     { name: "Ann Arbor", state: "Michigan", when: "This month" },
     { name: "Seattle", state: "Washington", when: "Coming next" },
@@ -85,38 +86,64 @@ if (cityPanel) {
     { name: "Austin", state: "Texas", when: "Earlier box" },
     { name: "Santa Fe", state: "New Mexico", when: "Earlier box" }
   ];
+  const ZOOM = 2.4;
   const pins = [...document.querySelectorAll(".map-pin")];
-  let current = 0;
+  const card = document.getElementById("mapCard");
+  const panel = document.getElementById("cityPanel");
+  let current = -1;   // -1 means zoomed out, showing every city
 
-  function fill(i) {
+  // Fill the full-details panel below the map
+  function fillPanel(i) {
     const c = CITIES[i];
     document.getElementById("cityTag").textContent = c.when;
     document.getElementById("cityName").textContent = c.name + ", " + c.state;
     document.getElementById("cityDesc").textContent = "[Description of " + c.name + ".]";
-    pins.forEach((p, j) => { p.classList.toggle("is-active", j === i); p.setAttribute("aria-pressed", String(j === i)); });
     document.getElementById("itemTrack").scrollLeft = 0;
   }
-  function show(i, dir) {
+
+  function zoomTo(i) {
     i = (i + CITIES.length) % CITIES.length;
-    if (i === current) return;
     current = i;
-    if (reduceMotion) { fill(i); return; }
-    cityPanel.style.setProperty("--leave-x", dir > 0 ? "-24px" : "24px");
-    cityPanel.style.setProperty("--enter-x", dir > 0 ? "24px" : "-24px");
-    cityPanel.classList.add("is-leaving");
-    setTimeout(() => {
-      fill(i);
-      cityPanel.classList.remove("is-leaving");
-      cityPanel.classList.add("is-entering");
-      requestAnimationFrame(() => requestAnimationFrame(() => cityPanel.classList.remove("is-entering")));
-    }, 220);
+    const pin = pins[i];
+    const x = parseFloat(pin.style.left), y = parseFloat(pin.style.top);
+    // Scale up, then shift so the chosen city lands in the middle of the map
+    mapLayer.style.transform = `translate(${50 - x * ZOOM}%, ${50 - y * ZOOM}%) scale(${ZOOM})`;
+    mapLayer.style.setProperty("--pin-scale", String(1 / ZOOM));
+    mapLayer.classList.add("is-zoomed");
+    pins.forEach((p, j) => { p.classList.toggle("is-active", j === i); p.setAttribute("aria-pressed", String(j === i)); });
+
+    const c = CITIES[i];
+    document.getElementById("mapTag").textContent = c.when;
+    document.getElementById("mapName").textContent = c.name;
+    document.getElementById("mapDesc").textContent = "[One-line description of " + c.name + "'s box.]";
+    card.hidden = false;
+    card.classList.add("is-hidden-anim");
+    requestAnimationFrame(() => requestAnimationFrame(() => card.classList.remove("is-hidden-anim")));
+    fillPanel(i);
   }
-  pins.forEach((p) => p.addEventListener("click", () => {
-    const i = Number(p.dataset.cityIndex);
-    show(i, i > current ? 1 : -1);
-  }));
-  document.getElementById("cityPrev").addEventListener("click", () => show(current - 1, -1));
-  document.getElementById("cityNext").addEventListener("click", () => show(current + 1, 1));
+
+  function zoomOut() {
+    current = -1;
+    mapLayer.style.transform = "";
+    mapLayer.style.removeProperty("--pin-scale");
+    mapLayer.classList.remove("is-zoomed");
+    pins.forEach((p) => { p.classList.remove("is-active"); p.setAttribute("aria-pressed", "false"); });
+    card.hidden = true;
+  }
+
+  pins.forEach((p) => p.addEventListener("click", () => zoomTo(Number(p.dataset.cityIndex))));
+  document.getElementById("cityPrev").addEventListener("click", () => zoomTo(current < 0 ? CITIES.length - 1 : current - 1));
+  document.getElementById("cityNext").addEventListener("click", () => zoomTo(current < 0 ? 0 : current + 1));
+  document.getElementById("mapClose").addEventListener("click", zoomOut);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && current >= 0) zoomOut(); });
+  document.getElementById("mapMore").addEventListener("click", (e) => {
+    e.preventDefault();
+    panel.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  });
+
+  // Start zoomed out; the panel below shows this month's city
+  pins.forEach((p) => { p.classList.remove("is-active"); p.setAttribute("aria-pressed", "false"); });
+  fillPanel(0);
 }
 
 // 7. Item carousel arrows: move by most of a screen of items.

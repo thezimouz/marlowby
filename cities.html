@@ -56,18 +56,28 @@
     <section class="section--tight">
       <div class="container">
 
-        <!-- INTERACTIVE MAP: click a pin or use the arrows to switch cities (js/main.js) -->
-        <div class="map-stage">
-          <button class="icon-btn" type="button" id="cityPrev" aria-label="Previous city">&larr;</button>
-          <div class="map-canvas" role="group" aria-label="Map of Marlowby cities">
+        <!-- INTERACTIVE MAP (js/main.js): click a pin to zoom into that city and show its card;
+             arrows inside the map glide between cities; x or Escape zooms back out -->
+        <div class="map-canvas" id="map" role="group" aria-label="Map of Marlowby cities">
+          <div class="map-layer" id="mapLayer">
+            <p class="map-note note">U.S. map illustration goes here</p>
             <button class="map-pin is-active" type="button" data-city-index="0" aria-pressed="true" style="left:70%;top:36%"><span class="pin-dot" aria-hidden="true"></span>Ann Arbor</button>
             <button class="map-pin" type="button" data-city-index="1" aria-pressed="false" style="left:13%;top:16%"><span class="pin-dot" aria-hidden="true"></span>Seattle</button>
             <button class="map-pin" type="button" data-city-index="2" aria-pressed="false" style="left:91%;top:22%"><span class="pin-dot" aria-hidden="true"></span>Portland</button>
             <button class="map-pin" type="button" data-city-index="3" aria-pressed="false" style="left:48%;top:78%"><span class="pin-dot" aria-hidden="true"></span>Austin</button>
             <button class="map-pin" type="button" data-city-index="4" aria-pressed="false" style="left:33%;top:56%"><span class="pin-dot" aria-hidden="true"></span>Santa Fe</button>
-            <p class="map-note note">U.S. map illustration goes here</p>
           </div>
-          <button class="icon-btn" type="button" id="cityNext" aria-label="Next city">&rarr;</button>
+          <button class="icon-btn map-arrow map-arrow--prev" type="button" id="cityPrev" aria-label="Previous city">&larr;</button>
+          <button class="icon-btn map-arrow map-arrow--next" type="button" id="cityNext" aria-label="Next city">&rarr;</button>
+          <div class="map-card" id="mapCard" hidden>
+            <button class="map-close" type="button" id="mapClose" aria-label="Zoom out to all cities">&times;</button>
+            <p class="tag mb-2" id="mapTag"></p>
+            <h2 class="map-card-title" id="mapName"></h2>
+            <p class="mb-3" id="mapDesc"></p>
+            <a class="z-btn z-btn--primary" href="#cityPanel" id="mapMore">See the full box</a>
+          </div>
+        </div>
+        <p class="note mt-3 mb-0">Choose a city on the map, or use the arrows.</p>
         </div>
       </div>
     </section>
