@@ -224,6 +224,12 @@ document.querySelectorAll("[data-track]").forEach((btn) => {
   });
 });
 
+// 3a. Logo: the name expands out of the seal once the page has drawn, tucks away after
+//     you scroll 120px down, and comes back near the top (hover or focus also opens it).
+function setLogo() { document.body.classList.toggle("logo-open", window.scrollY < 120); }
+requestAnimationFrame(() => requestAnimationFrame(setLogo));   // wait one frame so the expand plays
+window.addEventListener("scroll", setLogo, { passive: true });
+
 // 3b. Homepage: show the nav only once the box intro has scrolled out of view.
 if (document.body.classList.contains("nav-overlay")) {
   const introEl = document.querySelector(".intro");

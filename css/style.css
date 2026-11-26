@@ -89,9 +89,27 @@ a:hover { color: var(--ink); }
 
 /* ---------- Navigation ---------- */
 .site-nav { min-height: var(--nav-h); background: var(--bg); border-bottom: 1px solid var(--line); }
-.site-nav .navbar-brand { font: 800 26px/1 var(--font-head); letter-spacing: .04em; text-transform: uppercase; color: var(--ink); display: flex; align-items: center; gap: var(--space-2); }
-.brand-mark { width: 18px; height: 18px; background: var(--box); position: relative; }
-.brand-mark::after { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 4px; background: var(--pop); }
+.site-nav .navbar-brand { font: 800 26px/1 var(--font-head); letter-spacing: .04em; text-transform: uppercase; color: var(--ink); display: flex; align-items: center; gap: var(--space-3); }
+.logo-seal { flex: none; display: block; }
+
+/* ---------- Logo: the seal, with the name expanding out of it ----------
+   Open at the top of the page (plays once on load), tucked into just the seal once you scroll,
+   and open again on hover or keyboard focus. Without JavaScript the full name simply shows. */
+.brand-word { display: inline-flex; overflow: hidden; white-space: nowrap; max-width: 9em; transition: max-width 500ms cubic-bezier(.2, .7, .2, 1); }
+.brand-rest { display: inline-flex; }
+.brand-word .brand-m, .brand-rest span { display: inline-block; transition: opacity 260ms ease-out, transform 300ms cubic-bezier(.2, .7, .2, 1); }
+.brand-rest span { transition-delay: calc(80ms + var(--i) * 35ms); }
+.js body:not(.logo-open) .brand-word { max-width: 0; }
+.js body:not(.logo-open) .brand-word .brand-m,
+.js body:not(.logo-open) .brand-rest span { opacity: 0; transform: translateX(-12px); transition-delay: 0ms; }
+.js body:not(.logo-open) .brand:hover .brand-word,
+.js body:not(.logo-open) .brand:focus-visible .brand-word { max-width: 9em; }
+.js body:not(.logo-open) .brand:hover .brand-word .brand-m, .js body:not(.logo-open) .brand:hover .brand-rest span,
+.js body:not(.logo-open) .brand:focus-visible .brand-word .brand-m, .js body:not(.logo-open) .brand:focus-visible .brand-rest span { opacity: 1; transform: none; }
+.js body:not(.logo-open) .brand:hover .brand-rest span,
+.js body:not(.logo-open) .brand:focus-visible .brand-rest span { transition-delay: calc(80ms + var(--i) * 35ms); }
+.offcanvas-title.navbar-brand { gap: var(--space-3); }
+
 .site-nav .nav-link { color: var(--muted); font-weight: 500; font-size: 15px; }
 .site-nav .nav-link:hover { color: var(--ink); }
 .site-nav .nav-link.active { color: var(--pop-ink); }
@@ -310,7 +328,7 @@ a:hover { color: var(--ink); }
 .site-footer { background: var(--dark); color: var(--muted); padding-block: var(--space-12) var(--space-8); }
 .site-footer a { color: var(--muted); text-decoration: none; }
 .site-footer a:hover { color: var(--ink); }
-.footer-brand { font: 800 30px/1 var(--font-head); text-transform: uppercase; color: var(--ink); letter-spacing: .04em; }
+.footer-brand { font: 800 30px/1 var(--font-head); text-transform: uppercase; color: var(--ink); letter-spacing: .04em; display: flex; align-items: center; gap: var(--space-3); }
 .footer-head { font: 500 12px/16px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--pop-ink); margin-bottom: var(--space-3); }
 .footer-links li + li { margin-top: var(--space-2); }
 .footer-small { font-size: 13px; color: var(--faint); border-top: 1px solid var(--line); margin-top: var(--space-8); padding-top: var(--space-4); }
@@ -395,6 +413,7 @@ a:hover { color: var(--ink); }
 /* Respect people who turn off motion in their device settings */
 @media (prefers-reduced-motion: reduce) {
   .flame { animation: none; }
+  .brand-word, .brand-word .brand-m, .brand-rest span { transition: none !important; }
   .track { scroll-behavior: auto; }
   .city-panel, .product-media .slot, .add-btn, .board .city, .see-more::after, .map-layer, .map-pin, .map-card { transition: none; }
   .js .reveal, .js [data-stagger] > * { opacity: 1; transform: none; transition: none; }
