@@ -273,7 +273,8 @@ if (intro && lid) {
         return axis === "x" ? m.x - (r.left + r.width / 2) : m.y - (r.top + r.height / 2);
       };
       const navH = () => document.body.classList.contains("nav-overlay") ? 0 : (document.querySelector(".site-nav") || { offsetHeight: 0 }).offsetHeight;
-      const CLOSED_SCALE = phone ? 2.6 : tablet ? 2.5 : 2.1;   // how big the box starts
+      const CLOSED_SCALE = phone ? 2.6 : tablet ? 1.5 : 2.1;   // how big the box starts
+      const CLOSED_X = phone || tablet ? 0 : "22vw";             // computers: box starts on the right, beside the text
 
       gsap.set(".t-closed", { autoAlpha: 1 });
 
@@ -288,7 +289,7 @@ if (intro && lid) {
         }
       });
       tl.fromTo(".t-closed", { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -24, duration: 0.15 }, 0.02)
-        .fromTo(".box", { scale: CLOSED_SCALE, transformOrigin: "50% 100%" }, { scale: 1, duration: 0.3, ease: "power1.inOut" }, 0.04)
+        .fromTo(".box", { scale: CLOSED_SCALE, x: CLOSED_X, transformOrigin: "50% 100%" }, { scale: 1, x: 0, duration: 0.3, ease: "power1.inOut" }, 0.04)
         .fromTo(lid, { x: 0, y: 0, rotation: 0, transformOrigin: "0% 100%" },
                      { x: -8, y: -48, rotation: -9, transformOrigin: "0% 100%", duration: 0.22, ease: "power2.out" }, 0.22)
         .fromTo(".intro .item-inner",
