@@ -5,24 +5,24 @@
    ========================================================= */
 
 :root {
-  /* Colored base: the main color (navy) is the page itself */
-  --bg: #13213f;          /* page background */
-  --surface: #1a2b50;     /* raised areas, cards, inputs */
-  --band: #0f1b35;        /* darker band to group a section */
-  --line: #2c4070;        /* dividers */
-  --line-strong: #5a6f9e; /* borders of things you click or type in */
-  --ink: #f3efe6;         /* main text (cream) */
-  --muted: #b6c0d6;       /* secondary text */
-  --faint: #8e9aba;       /* captions, notes */
+  /* Light base: warm off-white page, navy text. Navy bands (.band) and the footer flip to dark. */
+  --bg: #f6f5f1;          /* page background */
+  --surface: #ffffff;     /* raised areas, cards, inputs */
+  --line: #dcd9d0;        /* dividers */
+  --line-strong: #8a8f9c; /* borders of things you click or type in */
+  --ink: #13213f;         /* main text (navy) */
+  --muted: #4a5368;       /* secondary text */
+  --faint: #646c7e;       /* captions, notes */
 
-  --primary: #dfe6f5;     /* primary buttons (light on navy) */
-  --on-primary: #13213f;
+  --primary: #1c2b4a;     /* primary buttons (navy) */
+  --on-primary: #ffffff;
   --dark: #0b1430;        /* footer */
   --box: #2d4a86;         /* the gift box and illustrations */
+  --danger: #b42318;      /* form errors */
 
   /* Pop color: brass (about 5-10% of a page) */
   --pop: #d1a64a;
-  --pop-ink: #e2bd6b;     /* brass as text on navy */
+  --pop-ink: #8a6417;     /* brass as text on the light page */
   --on-pop: #13213f;
 
   /* Fonts */
@@ -40,12 +40,20 @@
   --bs-body-bg: var(--bg);
   --bs-body-color: var(--ink);
   --bs-emphasis-color: var(--ink);
-  --bs-heading-color: var(--ink);
+  --bs-heading-color: inherit;
   --bs-secondary-color: var(--muted);
   --bs-border-color: var(--line);
   --bs-link-color: var(--pop-ink);
   --bs-link-hover-color: var(--ink);
   --bs-body-font-family: var(--font-body);
+}
+
+/* Navy sections: the same tokens, flipped. Everything inside follows automatically. */
+.band, .site-footer {
+  --bg: #13213f; --surface: #1a2b50; --line: #2c4070; --line-strong: #5a6f9e;
+  --ink: #f3efe6; --muted: #b6c0d6; --faint: #9aa5c2;
+  --primary: #dfe6f5; --on-primary: #13213f; --pop-ink: #e2bd6b; --danger: #ff9a8f;
+  background: var(--bg); color: var(--ink);
 }
 
 /* ---------- Base ---------- */
@@ -66,7 +74,6 @@ a:hover { color: var(--ink); }
 /* ---------- Sections: spacing groups by topic, bands instead of identical dividers ---------- */
 .section { padding-block: var(--space-24); }
 .section--tight { padding-block: var(--space-12); }
-.band { background: var(--band); }
 .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-4); margin-bottom: var(--space-8); }
 .section-head h2 { margin: 0; }
 .see-more { font-weight: 600; text-decoration: none; white-space: nowrap; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
@@ -133,7 +140,7 @@ a:hover { color: var(--ink); }
   display: block; height: 100%;
   border: 1.5px dashed var(--line-strong); border-radius: var(--radius-lg);
   padding: var(--space-4) var(--space-6);
-  background: rgba(255, 255, 255, .03);
+  background: color-mix(in srgb, var(--ink) 3%, transparent);
   color: var(--faint); font-size: 14px; line-height: 22px;
 }
 .slot strong { display: block; font: 500 12px/16px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--pop-ink); margin-bottom: var(--space-1); }
@@ -178,13 +185,13 @@ a:hover { color: var(--ink); }
 /* Featured plan: filled, not outlined */
 .plan--featured { background: var(--primary); border-color: var(--primary); }
 .plan--featured h3, .plan--featured .plan-price { color: var(--on-primary); }
-.plan--featured p, .plan--featured .plan-price small, .plan--featured ul { color: #3a4a6b; }
-.plan--featured li { border-color: #c3cde3; }
+.plan--featured p, .plan--featured .plan-price small, .plan--featured ul { color: color-mix(in srgb, var(--on-primary) 78%, var(--primary)); }
+.plan--featured li { border-color: color-mix(in srgb, var(--on-primary) 25%, var(--primary)); }
 .plan--featured .z-btn--primary { background: var(--on-primary); color: var(--primary); }
 .plan--featured .z-btn--primary:hover { background: var(--pop); color: var(--on-pop); }
 
 /* Plan length selector. Outer radius = inner radius + padding */
-.z-tray { display: inline-flex; flex-wrap: wrap; gap: var(--space-1); padding: var(--space-1); background: var(--band); border: 1px solid var(--line); border-radius: calc(var(--radius-md) + var(--space-1)); }
+.z-tray { display: inline-flex; flex-wrap: wrap; gap: var(--space-1); padding: var(--space-1); background: color-mix(in srgb, var(--ink) 5%, transparent); border: 1px solid var(--line); border-radius: calc(var(--radius-md) + var(--space-1)); }
 .z-tray .btn-check + label { margin: 0; padding: 9px 16px; border-radius: var(--radius-md); font: 600 13px/18px var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); cursor: pointer; transition: background-color 140ms ease-out, color 140ms ease-out; }
 .z-tray .btn-check:checked + label { background: var(--primary); color: var(--on-primary); }
 .z-tray .btn-check:focus-visible + label { outline: 2px solid var(--pop); outline-offset: 2px; }
@@ -200,7 +207,7 @@ a:hover { color: var(--ink); }
 .table-wrap { overflow-x: auto; border-top: 2px solid var(--ink); }
 
 /* ---------- Cities page map: zooms into the chosen city ---------- */
-.map-canvas { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1.5px dashed var(--line-strong); border-radius: var(--radius-lg); background: rgba(255, 255, 255, .03); }
+.map-canvas { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1.5px dashed var(--line-strong); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--ink) 3%, transparent); }
 .map-layer { position: absolute; inset: 0; transform-origin: 0 0; transition: transform 800ms cubic-bezier(.65, 0, .35, 1); }
 .map-layer .map-note { position: absolute; left: var(--space-6); bottom: var(--space-4); margin: 0; }
 .map-pin { position: absolute; transform: translate(-50%, -50%) scale(var(--pin-scale, 1)); display: flex; align-items: center; gap: var(--space-2); padding: 5px 10px 5px 7px;
@@ -320,8 +327,8 @@ a:hover { color: var(--ink); }
 .star-input label { font-size: 32px; line-height: 1; color: var(--line-strong); cursor: pointer; padding: 2px; transition: color 120ms ease-out; }
 .star-input input:checked ~ label, .star-input label:hover, .star-input label:hover ~ label { color: var(--pop); }
 .star-input input:focus-visible + label { outline: 2px solid var(--pop); outline-offset: 2px; }
-.field-error { color: #ff9a8f; font-size: 14px; min-height: 22px; margin-top: 4px; }
-.form-control.is-bad, .form-select.is-bad { border-color: #ff9a8f; }
+.field-error { color: var(--danger); font-size: 14px; min-height: 22px; margin-top: 4px; }
+.form-control.is-bad, .form-select.is-bad { border-color: var(--danger); }
 .form-success { color: var(--pop-ink); font-weight: 600; }
 
 /* ---------- Footer ---------- */
@@ -353,7 +360,7 @@ a:hover { color: var(--ink); }
 .intro .texts > * { grid-area: 1 / 1; min-width: 0; max-width: 100%; }
 .intro-title { font: 800 clamp(64px, 17vw, 290px)/.8 var(--font-head); letter-spacing: .01em; text-transform: uppercase; margin: 0 0 18px; color: var(--ink); }
 .intro-lede { font-size: clamp(17px, 1.6vw, 22px); line-height: 1.5; color: var(--ink); max-width: 32em; margin: 0 0 12px; }
-.intro-facts { font: 500 12px/1.5 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--pop-ink); margin: 0 0 22px; }
+.intro-facts { font: 500 12px/1.5 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--pop-ink); margin: 0 0 22px; max-width: 34em; }
 .intro-sub { font: 500 12px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--pop-ink); margin: 0 0 10px; }
 .intro-headline { font: 800 clamp(34px, 5vw, 72px)/.92 var(--font-head); text-transform: uppercase; margin: 0 0 18px; max-width: min(20ch, 100%); text-wrap: balance; overflow-wrap: break-word; }
 .intro-headline em { font-style: normal; color: var(--pop-ink); }
