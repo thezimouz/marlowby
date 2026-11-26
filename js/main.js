@@ -285,7 +285,10 @@ if (intro && lid) {
         scrollTrigger: {
           trigger: intro, start: () => "top " + navH() + "px",
           end: phone ? "+=150%" : tablet ? "+=200%" : "+=260%",
-          pin: true, scrub: 0.6, invalidateOnRefresh: true
+          pin: true, scrub: 0.6, invalidateOnRefresh: true,
+          // When you stop scrolling inside the intro, finish the motion in the direction you were
+          // going, so the box never rests half open
+          snap: { snapTo: [0, 1], directional: true, delay: 0.15, duration: { min: 0.3, max: 0.9 }, ease: "power1.inOut" }
         }
       });
       tl.fromTo(".t-closed", { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -24, duration: 0.15 }, 0.02)

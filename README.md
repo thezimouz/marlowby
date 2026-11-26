@@ -36,3 +36,7 @@ BPA Website Design & Development Team project. Live site (when the repository is
 - Bootstrap 5.3 (MIT License), https://getbootstrap.com
 - GSAP 3.12 and ScrollTrigger (GreenSock standard license, free), https://gsap.com
 - Fonts: Big Shoulders Display, DM Sans, IBM Plex Mono, from Google Fonts (SIL Open Font License)
+- Photos (check each source and license before submitting, and cite the photographer):
+  - `images/photos/map-flatlay-wide`: Freepik, "globe-tourist-supplies-map" (author name needed; Freepik requires credit)
+  - `images/photos/globe-flatlay`: Freepik, "globe-travel-set" (author name needed; Freepik requires credit)
+  - `images/photos/scratch-map-flatlay`: source needed

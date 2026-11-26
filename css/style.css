@@ -132,6 +132,18 @@ a:hover { color: var(--ink); }
 .page-header { padding-block: var(--space-16) var(--space-12); }
 .page-header h1 { margin-bottom: var(--space-4); }
 
+/* ---------- Photos ----------
+   One shared color treatment, so photos from different sources look like one set. */
+.photo img, .photo-bg img { display: block; width: 100%; height: auto; filter: saturate(.88) contrast(1.04) sepia(.06); }
+.photo { display: block; overflow: hidden; border-radius: var(--radius-lg); }
+.photo--square img { aspect-ratio: 1 / 1; object-fit: cover; }
+/* A page header sitting on a full-width photo, darkened with navy so the text reads */
+.photo-header { position: relative; overflow: hidden; padding-block: clamp(96px, 14vw, 180px) clamp(56px, 7vw, 96px); }
+.photo-header .photo-bg { position: absolute; inset: 0; }
+.photo-header .photo-bg img { height: 100%; object-fit: cover; }
+.photo-header::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11, 20, 48, .9) 0%, rgba(11, 20, 48, .65) 45%, rgba(11, 20, 48, .2) 100%); }
+.photo-header .container { position: relative; z-index: 1; }
+
 /* ---------- Cards (used by role, not everywhere) ---------- */
 .z-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-6); }
 
