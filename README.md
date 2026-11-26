@@ -19,7 +19,8 @@ BPA Website Design & Development Team project. Live site (when the repository is
 
 ## Look
 
-- Navy base with cream text and brass accents; colors are tokens at the top of `css/style.css`.
+- Light base with navy text, navy bands, brass accents; colors are tokens at the top of `css/style.css`.
+- Photo-led layout: split sections with edge-to-edge photos, photo cards with frosted labels, a city ticker, full-width photo bands.
 - Headings: Big Shoulders Display, uppercase. Text: DM Sans. Small labels: IBM Plex Mono.
 - Sharp corners (1–3px), signage-style uppercase buttons, no shadows except the box illustration.
 
@@ -40,3 +41,31 @@ BPA Website Design & Development Team project. Live site (when the repository is
   - `images/photos/map-flatlay-wide`: Freepik, "globe-tourist-supplies-map" (author name needed; Freepik requires credit)
   - `images/photos/globe-flatlay`: Freepik, "globe-travel-set" (author name needed; Freepik requires credit)
   - `images/photos/scratch-map-flatlay`: source needed
+- Unsplash photos (Unsplash License; linked from Unsplash, not stored here). The list lives in the generator and on policies.html#credits:
+  - aa-campus: photo by Peggy Paulson, https://unsplash.com/photos/1WHrO4LbFLE
+  - aa-tower: photo by Peggy Paulson, https://unsplash.com/photos/1ZpjYnLymEE
+  - aa-river: photo by Justin Hu, https://unsplash.com/photos/HdagxAUpJzQ
+  - sea-skyline: photo by Thom Milkovic, https://unsplash.com/photos/skUTVJi8-jc
+  - sea-dusk: photo by Stephen Plopper, https://unsplash.com/photos/UmEYn_GYqFo
+  - pdx-light: photo by Michael Denning, https://unsplash.com/photos/LXomcUwf4vQ
+  - pdx-buoys: photo by Kristina Delp, https://unsplash.com/photos/61tsK1EyH7o
+  - pdx-harbor: photo by Gary Deetz, https://unsplash.com/photos/-mPRU36AD4E
+  - atx-river: photo by MJ Tangonan, https://unsplash.com/photos/wKfTNWaDYgs
+  - atx-flowers: photo by Roberta Guillen, https://unsplash.com/photos/YPLx5eOy49M
+  - sf-adobe: photo by Dan Dennis, https://unsplash.com/photos/CDH00ePmQ2M
+  - sf-window: photo by Imitat, https://unsplash.com/photos/4ZKGdy6Zv5U
+  - honey: photo by Art Rachen, https://unsplash.com/photos/Asj5DFw8UAw
+  - coffee: photo by Tina Guina, https://unsplash.com/photos/obV_LM0KjxY
+  - coffee-bag: photo by With Mahdy, https://unsplash.com/photos/wizWrRZJXSg
+  - candle: photo by Olga Serjantu, https://unsplash.com/photos/v8EYM-SERfc
+  - mugs: photo by Mona Jain, https://unsplash.com/photos/bYhDRxDBlSM
+  - chocolate: photo by D. Stoyanova, https://unsplash.com/photos/h9C9GLb_gyU
+  - cocoa: photo by Ilya Mashkov, https://unsplash.com/photos/PgMvZm1IoGM
+  - potter: photo by Quino Al, https://unsplash.com/photos/xEy9QNUCdRI
+  - clay-bowl: photo by Anne Nygård, https://unsplash.com/photos/G4IB-r6nsJI
+  - carving: photo by Dominik Scythe, https://unsplash.com/photos/3cIvvzjE6Lk
+  - tools: photo by Dominik Scythe, https://unsplash.com/photos/v8vz-Roj8zo
+  - parcel: photo by Raymond Petrik, https://unsplash.com/photos/gQeug9a4eUA
+  - parcels: photo by Raymond Petrik, https://unsplash.com/photos/gjI05nnZgrQ
+  - market-crate: photo by Shelley Pauls, https://unsplash.com/photos/kuR1Kwo4my4
+  - market-veg: photo by Shelley Pauls, https://unsplash.com/photos/Zaiuy5dKeCk

@@ -87,6 +87,9 @@ if (mapLayer) {
     { name: "Santa Fe", state: "New Mexico", when: "Earlier box" }
   ];
   const ZOOM = 2.4;
+  // Unsplash photo addresses at a given width
+  const unsplash = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=70&w=${w}`;
+  const unsplashSet = (id) => [480, 800, 1200, 1800].map((w) => `${unsplash(id, w)} ${w}w`).join(", ");
   const pins = [...document.querySelectorAll(".map-pin")];
   const card = document.getElementById("mapCard");
   const panel = document.getElementById("cityPanel");
@@ -98,6 +101,17 @@ if (mapLayer) {
     document.getElementById("cityTag").textContent = c.when;
     document.getElementById("cityName").textContent = c.name + ", " + c.state;
     document.getElementById("cityDesc").textContent = "[Description of " + c.name + ".]";
+    // Swap the big city photo (fade out, change, fade back in)
+    const photo = document.getElementById("cityPhoto");
+    if (photo && pins[i].dataset.photo) {
+      photo.classList.add("is-swapping");
+      setTimeout(() => {
+        photo.srcset = unsplashSet(pins[i].dataset.photo);
+        photo.src = unsplash(pins[i].dataset.photo, 1200);
+        photo.alt = pins[i].dataset.alt;
+        photo.classList.remove("is-swapping");
+      }, 200);
+    }
     document.getElementById("itemTrack").scrollLeft = 0;
   }
 
@@ -115,6 +129,9 @@ if (mapLayer) {
     const c = CITIES[i];
     document.getElementById("mapTag").textContent = c.when;
     document.getElementById("mapName").textContent = c.name;
+    const mp = document.getElementById("mapPhoto");
+    mp.src = unsplash(pin.dataset.photo, 640);
+    mp.alt = pin.dataset.alt;
     document.getElementById("mapDesc").textContent = "[One-line description of " + c.name + "'s box.]";
     card.hidden = false;
     card.classList.add("is-hidden-anim");

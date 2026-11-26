@@ -67,16 +67,17 @@
         <div class="map-canvas" id="map" role="group" aria-label="Map of Marlowby cities">
           <div class="map-layer" id="mapLayer">
             <p class="map-note note">U.S. map illustration goes here</p>
-            <button class="map-pin is-active" type="button" data-city-index="0" aria-pressed="true" style="left:70%;top:36%"><span class="pin-dot" aria-hidden="true"></span>Ann Arbor</button>
-            <button class="map-pin" type="button" data-city-index="1" aria-pressed="false" style="left:13%;top:16%"><span class="pin-dot" aria-hidden="true"></span>Seattle</button>
-            <button class="map-pin" type="button" data-city-index="2" aria-pressed="false" style="left:91%;top:22%"><span class="pin-dot" aria-hidden="true"></span>Portland</button>
-            <button class="map-pin" type="button" data-city-index="3" aria-pressed="false" style="left:48%;top:78%"><span class="pin-dot" aria-hidden="true"></span>Austin</button>
-            <button class="map-pin" type="button" data-city-index="4" aria-pressed="false" style="left:33%;top:56%"><span class="pin-dot" aria-hidden="true"></span>Santa Fe</button>
+            <button class="map-pin is-active" type="button" data-city-index="0" data-photo="1780104959608-c2a441a9cf0d" data-alt="A stone university building framed by bare trees" aria-pressed="true" style="left:70%;top:36%"><span class="pin-dot" aria-hidden="true"></span>Ann Arbor</button>
+            <button class="map-pin" type="button" data-city-index="1" data-photo="1502175353174-a7a70e73b362" data-alt="The Seattle skyline with Mount Rainier behind it" aria-pressed="false" style="left:13%;top:16%"><span class="pin-dot" aria-hidden="true"></span>Seattle</button>
+            <button class="map-pin" type="button" data-city-index="2" data-photo="1582488719899-a2a54cb479fe" data-alt="Portland Head Light on a rocky point above the ocean" aria-pressed="false" style="left:91%;top:22%"><span class="pin-dot" aria-hidden="true"></span>Portland</button>
+            <button class="map-pin" type="button" data-city-index="3" data-photo="1557335200-a65f7f032602" data-alt="The Austin skyline above the Colorado River" aria-pressed="false" style="left:48%;top:78%"><span class="pin-dot" aria-hidden="true"></span>Austin</button>
+            <button class="map-pin" type="button" data-city-index="4" data-photo="1777931407549-86d4771c9063" data-alt="An adobe building under a clear blue sky" aria-pressed="false" style="left:33%;top:56%"><span class="pin-dot" aria-hidden="true"></span>Santa Fe</button>
           </div>
           <button class="icon-btn map-arrow map-arrow--prev" type="button" id="cityPrev" aria-label="Previous city">&larr;</button>
           <button class="icon-btn map-arrow map-arrow--next" type="button" id="cityNext" aria-label="Next city">&rarr;</button>
           <div class="map-card" id="mapCard" hidden>
             <button class="map-close" type="button" id="mapClose" aria-label="Zoom out to all cities">&times;</button>
+            <img class="map-card-photo" id="mapPhoto" alt="" width="320" height="180">
             <p class="tag mb-2" id="mapTag"></p>
             <h2 class="map-card-title" id="mapName"></h2>
             <p class="mb-3" id="mapDesc"></p>
@@ -93,7 +94,7 @@
 
         <!-- OPEN CITY: switches when a pin or arrow is clicked -->
         <div class="row g-5 city-panel" id="cityPanel" aria-live="polite">
-          <div class="col-lg-5"><div class="slot ph-xl"><strong>City illustration</strong>Picture of the selected city.</div></div>
+          <div class="col-lg-5"><figure class="photo photo--tall mb-0"><img id="cityPhoto" src="https://images.unsplash.com/photo-1780104959608-c2a441a9cf0d?auto=format&fit=crop&q=70&w=1200" srcset="https://images.unsplash.com/photo-1780104959608-c2a441a9cf0d?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1780104959608-c2a441a9cf0d?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1780104959608-c2a441a9cf0d?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1780104959608-c2a441a9cf0d?auto=format&fit=crop&q=70&w=1800 1800w" sizes="(max-width: 768px) 100vw, 50vw" alt="A stone university building framed by bare trees" loading="lazy" decoding="async"></figure></div>
           <div class="col-lg-7" style="min-width:0">
             <p class="tag mb-2" id="cityTag">This month</p>
             <h2 class="mb-3" id="cityName">Ann Arbor, Michigan</h2>
@@ -104,11 +105,11 @@
               <div class="d-flex gap-2"><button class="icon-btn icon-btn--sm" type="button" data-track="-1" aria-label="Previous items">&larr;</button><button class="icon-btn icon-btn--sm" type="button" data-track="1" aria-label="Next items">&rarr;</button></div>
             </div>
             <div class="track" id="itemTrack" tabindex="0" role="region" aria-label="Items in this box">
-              <div class="track-item"><div class="slot ph-md"><strong>Item photo</strong></div><strong>[Item name]</strong><span>[Maker] &middot; [one line]</span></div>
-              <div class="track-item"><div class="slot ph-md"><strong>Item photo</strong></div><strong>[Item name]</strong><span>[Maker] &middot; [one line]</span></div>
-              <div class="track-item"><div class="slot ph-md"><strong>Item photo</strong></div><strong>[Item name]</strong><span>[Maker] &middot; [one line]</span></div>
-              <div class="track-item"><div class="slot ph-md"><strong>Item photo</strong></div><strong>[Item name]</strong><span>[Maker] &middot; [one line]</span></div>
-              <div class="track-item"><div class="slot ph-md"><strong>Item photo</strong></div><strong>[Item name]</strong><span>[Maker] &middot; [one line]</span></div>
+              <div class="track-item"><span class="track-media"><img src="https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&q=70&w=600" srcset="https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&q=70&w=800 800w" sizes="(max-width: 768px) 100vw, 50vw" alt="A glass jar of golden honey" loading="lazy" decoding="async"></span><strong>[Item name]</strong><span>[Maker] &middot; [one line]</span></div>
+              <div class="track-item"><span class="track-media"><img src="https://images.unsplash.com/photo-1695245503558-5cdb37f49092?auto=format&fit=crop&q=70&w=600" srcset="https://images.unsplash.com/photo-1695245503558-5cdb37f49092?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1695245503558-5cdb37f49092?auto=format&fit=crop&q=70&w=800 800w" sizes="(max-width: 768px) 100vw, 50vw" alt="A plain brown paper coffee bag" loading="lazy" decoding="async"></span><strong>[Item name]</strong><span>[Maker] &middot; [one line]</span></div>
+              <div class="track-item"><span class="track-media"><img src="https://images.unsplash.com/photo-1766848482243-4379ac576b1d?auto=format&fit=crop&q=70&w=600" srcset="https://images.unsplash.com/photo-1766848482243-4379ac576b1d?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1766848482243-4379ac576b1d?auto=format&fit=crop&q=70&w=800 800w" sizes="(max-width: 768px) 100vw, 50vw" alt="Two unglazed handmade ceramic mugs" loading="lazy" decoding="async"></span><strong>[Item name]</strong><span>[Maker] &middot; [one line]</span></div>
+              <div class="track-item"><span class="track-media"><img src="https://images.unsplash.com/photo-1604249180474-3ebaf8747373?auto=format&fit=crop&q=70&w=600" srcset="https://images.unsplash.com/photo-1604249180474-3ebaf8747373?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1604249180474-3ebaf8747373?auto=format&fit=crop&q=70&w=800 800w" sizes="(max-width: 768px) 100vw, 50vw" alt="Handmade ceramic bowls on a wooden table" loading="lazy" decoding="async"></span><strong>[Item name]</strong><span>[Maker] &middot; [one line]</span></div>
+              <div class="track-item"><span class="track-media"><img src="https://images.unsplash.com/photo-1720029106261-0d0396bb270d?auto=format&fit=crop&q=70&w=600" srcset="https://images.unsplash.com/photo-1720029106261-0d0396bb270d?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1720029106261-0d0396bb270d?auto=format&fit=crop&q=70&w=800 800w" sizes="(max-width: 768px) 100vw, 50vw" alt="A pile of dark chocolate pieces with nuts" loading="lazy" decoding="async"></span><strong>[Item name]</strong><span>[Maker] &middot; [one line]</span></div>
             </div>
             <div class="d-flex flex-wrap gap-2 mt-4"><a class="z-btn z-btn--primary" href="subscribe.html">Subscribe for this box</a><a class="z-btn z-btn--secondary" href="makers.html">Meet the makers</a></div>
           </div>
