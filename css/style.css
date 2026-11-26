@@ -348,14 +348,15 @@ a:hover { color: var(--ink); }
    ========================================================= */
 .intro { position: relative; height: calc(100vh - var(--nav-h)); height: calc(100svh - var(--nav-h)); min-height: 520px; overflow: hidden; }
 .intro .stage { position: relative; height: 100%; }
-.intro .texts { position: absolute; left: 0; right: 0; top: 4%; display: grid; justify-items: center; text-align: center; z-index: 3; }
+/* Text lines up with the left edge of the rest of the page (the same container), not centered */
+.intro .texts { position: absolute; left: 0; right: 0; top: 5%; margin-inline: auto; display: grid; justify-items: start; text-align: left; z-index: 3; }
 .intro .texts > * { grid-area: 1 / 1; min-width: 0; max-width: 100%; }
 .intro-tagline { font: 500 clamp(16px, 2.4vw, 32px)/1 var(--font-mono); letter-spacing: .22em; text-transform: uppercase; color: var(--pop-ink); margin: 0 0 16px; }
-.intro-title { font: 800 clamp(72px, 20vw, 330px)/.8 var(--font-head); letter-spacing: .01em; text-transform: uppercase; margin: 0 0 22px; color: var(--ink); }
+.intro-title { font: 800 clamp(64px, 17vw, 290px)/.8 var(--font-head); letter-spacing: .01em; text-transform: uppercase; margin: 0 0 22px; color: var(--ink); }
 .intro-sub { font: 500 12px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--pop-ink); margin: 0 0 10px; }
 .intro-headline { font: 800 clamp(34px, 5vw, 72px)/.92 var(--font-head); text-transform: uppercase; margin: 0 0 18px; max-width: min(20ch, 100%); text-wrap: balance; overflow-wrap: break-word; }
 .intro-headline em { font-style: normal; color: var(--pop-ink); }
-.intro .row-btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.intro .row-btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-start; }
 /* Finished (open) state is the default, so reduced motion and no-script both get it */
 .t-closed { visibility: hidden; opacity: 0; }
 
