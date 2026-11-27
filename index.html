@@ -53,6 +53,7 @@
   <main id="main">
     <!-- 1. INTRO: a huge closed box; scrolling opens it and the items rise out (js/main.js) -->
     <section class="intro" aria-label="Marlowby introduction">
+      <picture class="intro-bg"><source srcset="images/photos/map-flatlay-wide.webp" type="image/webp"><img src="images/photos/map-flatlay-wide.jpg" alt="" width="2000" height="1333" fetchpriority="high"></picture>
       <div class="stage container-fluid">
         <div class="texts container">
           <div class="t-closed">
@@ -191,23 +192,22 @@
       </div>
     </section>
 
-    <!-- 2. THIS MONTH: text on the left, one big photo on the right -->
-    <section class="split band" aria-labelledby="nowTitle">
-      <div class="split-text">
-        <p class="tag mb-3">This month</p>
-        <h2 class="split-title" id="nowTitle">Ann Arbor, Michigan</h2>
-        <p class="lede">[Two or three sentences about Ann Arbor and this box.]</p>
-        <ul class="item-list my-4" data-stagger>
+    <!-- 2. THIS MONTH: the whole screen is one photo, text sits on top of it -->
+    <section class="bleed band" aria-labelledby="nowTitle">
+      <div class="photo-bg"><img src="https://images.unsplash.com/photo-1780104966799-c6d946ad5791?auto=format&fit=crop&q=70&w=2400" srcset="https://images.unsplash.com/photo-1780104966799-c6d946ad5791?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1780104966799-c6d946ad5791?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1780104966799-c6d946ad5791?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1780104966799-c6d946ad5791?auto=format&fit=crop&q=70&w=1800 1800w" sizes="(max-width: 768px) 100vw, 50vw" alt="" loading="lazy" decoding="async"></div>
+      <div class="container bleed-inner">
+        <div class="bleed-text">
+          <p class="tag mb-3">This month</p>
+          <h2 class="bleed-title" id="nowTitle">Ann Arbor, Michigan</h2>
+          <p class="lede">[Two or three sentences about Ann Arbor and this box.]</p>
+          <div class="row-btns mt-4"><a class="z-btn z-btn--light" href="cities.html">See this box</a><a class="z-btn z-btn--ghost-light" href="subscribe.html">Subscribe</a></div>
+        </div>
+        <ul class="glass-tray" data-stagger aria-label="Some of what is in the box">
           <li><img class="thumb" src="https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&q=70&w=240" srcset="" sizes="(max-width: 768px) 100vw, 50vw" alt="" loading="lazy" decoding="async"><div><strong>[Item name]</strong><span>[Maker]</span></div></li>
           <li><img class="thumb" src="https://images.unsplash.com/photo-1695245503558-5cdb37f49092?auto=format&fit=crop&q=70&w=240" srcset="" sizes="(max-width: 768px) 100vw, 50vw" alt="" loading="lazy" decoding="async"><div><strong>[Item name]</strong><span>[Maker]</span></div></li>
           <li><img class="thumb" src="https://images.unsplash.com/photo-1766848482243-4379ac576b1d?auto=format&fit=crop&q=70&w=240" srcset="" sizes="(max-width: 768px) 100vw, 50vw" alt="" loading="lazy" decoding="async"><div><strong>[Item name]</strong><span>[Maker]</span></div></li>
         </ul>
-        <div class="row-btns"><a class="z-btn z-btn--primary" href="cities.html">See this box</a><a class="z-btn z-btn--secondary" href="subscribe.html">Subscribe</a></div>
       </div>
-      <figure class="split-media">
-        <img src="https://images.unsplash.com/photo-1780104959608-c2a441a9cf0d?auto=format&fit=crop&q=70&w=1800" srcset="https://images.unsplash.com/photo-1780104959608-c2a441a9cf0d?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1780104959608-c2a441a9cf0d?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1780104959608-c2a441a9cf0d?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1780104959608-c2a441a9cf0d?auto=format&fit=crop&q=70&w=1800 1800w" sizes="(max-width: 768px) 100vw, 50vw" alt="A stone university building framed by bare trees in Ann Arbor" loading="lazy" decoding="async">
-        <figcaption class="glass-tag"><span class="tag">Coming next</span><strong>Seattle, Washington</strong></figcaption>
-      </figure>
     </section>
 
     <!-- 3. TICKER: city names sliding across (decorative) -->
@@ -229,90 +229,139 @@
       </div>
     </section>
 
-    <section class="section band">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2>Where the boxes come from</h2>
-          <a class="see-more" href="cities.html">Explore the map</a>
-        </div>
-        <!-- 5. CITIES: tall photo cards with the name on a frosted label -->
-        <div class="city-cards" data-stagger>
-          <a class="photo-card photo-card--city" href="cities.html"><img src="https://images.unsplash.com/photo-1780104959608-c2a441a9cf0d?auto=format&fit=crop&q=70&w=900" srcset="https://images.unsplash.com/photo-1780104959608-c2a441a9cf0d?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1780104959608-c2a441a9cf0d?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1780104959608-c2a441a9cf0d?auto=format&fit=crop&q=70&w=1200 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="A stone university building framed by bare trees" loading="lazy" decoding="async"><span class="photo-card-label"><span class="tag">01 &middot; This month</span><strong>Ann Arbor</strong><span>Michigan</span></span></a>
-          <a class="photo-card photo-card--city" href="cities.html"><img src="https://images.unsplash.com/photo-1502175353174-a7a70e73b362?auto=format&fit=crop&q=70&w=900" srcset="https://images.unsplash.com/photo-1502175353174-a7a70e73b362?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1502175353174-a7a70e73b362?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1502175353174-a7a70e73b362?auto=format&fit=crop&q=70&w=1200 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="The Seattle skyline with Mount Rainier behind it" loading="lazy" decoding="async"><span class="photo-card-label"><span class="tag">02 &middot; Coming next</span><strong>Seattle</strong><span>Washington</span></span></a>
-          <a class="photo-card photo-card--city" href="cities.html"><img src="https://images.unsplash.com/photo-1582488719899-a2a54cb479fe?auto=format&fit=crop&q=70&w=900" srcset="https://images.unsplash.com/photo-1582488719899-a2a54cb479fe?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1582488719899-a2a54cb479fe?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1582488719899-a2a54cb479fe?auto=format&fit=crop&q=70&w=1200 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="Portland Head Light on a rocky point above the ocean" loading="lazy" decoding="async"><span class="photo-card-label"><span class="tag">03 &middot; Last month</span><strong>Portland</strong><span>Maine</span></span></a>
-          <a class="photo-card photo-card--city" href="cities.html"><img src="https://images.unsplash.com/photo-1557335200-a65f7f032602?auto=format&fit=crop&q=70&w=900" srcset="https://images.unsplash.com/photo-1557335200-a65f7f032602?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1557335200-a65f7f032602?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1557335200-a65f7f032602?auto=format&fit=crop&q=70&w=1200 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="The Austin skyline above the Colorado River" loading="lazy" decoding="async"><span class="photo-card-label"><span class="tag">04 &middot; Earlier box</span><strong>Austin</strong><span>Texas</span></span></a>
-          <a class="photo-card photo-card--city" href="cities.html"><img src="https://images.unsplash.com/photo-1777931407549-86d4771c9063?auto=format&fit=crop&q=70&w=900" srcset="https://images.unsplash.com/photo-1777931407549-86d4771c9063?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1777931407549-86d4771c9063?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1777931407549-86d4771c9063?auto=format&fit=crop&q=70&w=1200 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="An adobe building under a clear blue sky" loading="lazy" decoding="async"><span class="photo-card-label"><span class="tag">05 &middot; Earlier box</span><strong>Santa Fe</strong><span>New Mexico</span></span></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. HOW IT WORKS: photo on one side, the three steps on the other -->
-    <section class="split split--flip" aria-labelledby="howTitle">
-      <figure class="split-media"><img src="https://images.unsplash.com/photo-1764764138654-9f29a11eed95?auto=format&fit=crop&q=70&w=1800" srcset="https://images.unsplash.com/photo-1764764138654-9f29a11eed95?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1764764138654-9f29a11eed95?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1764764138654-9f29a11eed95?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1764764138654-9f29a11eed95?auto=format&fit=crop&q=70&w=1800 1800w" sizes="(max-width: 768px) 100vw, 50vw" alt="A brown paper parcel tied with white string and a red wax seal" loading="lazy" decoding="async"></figure>
-      <div class="split-text">
-        <h2 class="mb-3" id="howTitle">How it works</h2>
-        <p class="mb-4">Each month, Marlowby sends you a box of food, handmade goods and stories from the small businesses of one American city.</p>
-        <ol class="steps-list" data-stagger>
-          <li><span class="step-num">1</span><div><h3>Pick a plan</h3><p class="mb-0">[One line.]</p></div></li>
-          <li><span class="step-num">2</span><div><h3>We visit a city</h3><p class="mb-0">[One line.]</p></div></li>
-          <li><span class="step-num">3</span><div><h3>Open it at home</h3><p class="mb-0">[One line.]</p></div></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section band">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2>Plans</h2>
-          <a class="see-more" href="plans.html">Compare plans</a>
-        </div>
-        <!-- 7. PLANS PREVIEW -->
-        <div class="row g-4" data-stagger>
-          <div class="col-md-4"><div class="plan"><span class="plan-badge plan-badge--ghost" aria-hidden="true">x</span><h3>Explorer</h3><p class="plan-price mb-0">$35<small> /month</small></p><p class="mb-0">About 4 items</p></div></div>
-          <div class="col-md-4"><div class="plan plan--featured"><span class="plan-badge plan-badge--pop">Most popular</span><h3>Local</h3><p class="plan-price mb-0">$55<small> /month</small></p><p class="mb-0">About 7 items</p></div></div>
-          <div class="col-md-4"><div class="plan"><span class="plan-badge plan-badge--outline">Best value</span><h3>Insider</h3><p class="plan-price mb-0">$79<small> /month</small></p><p class="mb-0">About 11 items</p></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2>The people behind the box</h2>
-          <a class="see-more" href="makers.html">Meet the makers</a>
-        </div>
-        <!-- 8. MAKERS: one large photo card and two smaller ones -->
-        <div class="maker-grid" data-stagger>
-          <a class="photo-card photo-card--tall" href="makers.html"><img src="https://images.unsplash.com/photo-1468322638156-074863f9362e?auto=format&fit=crop&q=70&w=1200" srcset="https://images.unsplash.com/photo-1468322638156-074863f9362e?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1468322638156-074863f9362e?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1468322638156-074863f9362e?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1468322638156-074863f9362e?auto=format&fit=crop&q=70&w=1800 1800w" sizes="(max-width: 768px) 100vw, 50vw" alt="Clay-covered hands shaping a pot on a spinning wheel" loading="lazy" decoding="async"><span class="photo-card-label"><span class="tag">[City]</span><strong>[Maker name]</strong><span>[What they make, one line.]</span></span></a>
-          <a class="photo-card" href="makers.html"><img src="https://images.unsplash.com/photo-1497219055242-93359eeed651?auto=format&fit=crop&q=70&w=900" srcset="https://images.unsplash.com/photo-1497219055242-93359eeed651?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1497219055242-93359eeed651?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1497219055242-93359eeed651?auto=format&fit=crop&q=70&w=1200 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="A hand guiding a chisel through a block of wood" loading="lazy" decoding="async"><span class="photo-card-label"><span class="tag">[City]</span><strong>[Maker name]</strong></span></a>
-          <a class="photo-card" href="makers.html"><img src="https://images.unsplash.com/photo-1571091799989-e88304d6aed3?auto=format&fit=crop&q=70&w=900" srcset="https://images.unsplash.com/photo-1571091799989-e88304d6aed3?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1571091799989-e88304d6aed3?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1571091799989-e88304d6aed3?auto=format&fit=crop&q=70&w=1200 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="Squares of dark chocolate beside cocoa powder" loading="lazy" decoding="async"><span class="photo-card-label"><span class="tag">[City]</span><strong>[Maker name]</strong></span></a>
-        </div>
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mt-5 pt-4 border-top">
-          <p class="mb-0"><span class="tag me-2">Members only</span> [One line about the maker shop and the holiday calendar.]</p>
-          <a class="z-btn z-btn--pop" href="shop.html">Visit the shop</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 9. MISSION: full-width photo with one sentence over it -->
-    <section class="photo-band band" aria-label="Our mission">
-      <div class="photo-bg"><img src="https://images.unsplash.com/photo-1567306295427-94503f8300d7?auto=format&fit=crop&q=70&w=1800" srcset="https://images.unsplash.com/photo-1567306295427-94503f8300d7?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1567306295427-94503f8300d7?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1567306295427-94503f8300d7?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1567306295427-94503f8300d7?auto=format&fit=crop&q=70&w=1800 1800w" sizes="(max-width: 768px) 100vw, 50vw" alt="" loading="lazy" decoding="async"></div>
-      <div class="container">
-        <p class="big-sentence mb-4 reveal">[Mission sentence with real numbers in it: <span class="num">[N]</span> makers in <span class="num">5</span> cities so far.]</p>
-        <a class="see-more" href="about.html">Our story</a>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <!-- 10. FINAL CALL TO SUBSCRIBE: photo beside the button -->
-        <div class="row g-5 align-items-center">
-          <div class="col-lg-6 order-lg-2"><figure class="photo photo--wide mb-0"><img src="https://images.unsplash.com/photo-1609599234553-1c573c30525b?auto=format&fit=crop&q=70&w=1200" srcset="https://images.unsplash.com/photo-1609599234553-1c573c30525b?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1609599234553-1c573c30525b?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1609599234553-1c573c30525b?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1609599234553-1c573c30525b?auto=format&fit=crop&q=70&w=1800 1800w" sizes="(max-width: 768px) 100vw, 50vw" alt="Painted lobster buoys hanging on a wooden wall in Portland, Maine" loading="lazy" decoding="async"></figure></div>
-          <div class="col-lg-6">
-            <h2 class="mb-4">Ready for your first city?</h2>
-            <p class="lede mb-4">Plans from $35 a month, with free shipping.</p>
-            <a class="z-btn z-btn--primary" href="subscribe.html">Subscribe</a>
+    <!-- 5. CITIES: one full-screen photo per city. Each one slides up over the last as you scroll. -->
+    <div class="city-stack" aria-label="Where the boxes come from">
+      <section class="bleed band city-panel-full" aria-label="Ann Arbor, Michigan">
+        <div class="photo-bg"><img src="https://images.unsplash.com/photo-1780104959608-c2a441a9cf0d?auto=format&fit=crop&q=70&w=2400" srcset="https://images.unsplash.com/photo-1780104959608-c2a441a9cf0d?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1780104959608-c2a441a9cf0d?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1780104959608-c2a441a9cf0d?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1780104959608-c2a441a9cf0d?auto=format&fit=crop&q=70&w=1800 1800w" sizes="(max-width: 768px) 100vw, 50vw" alt="" loading="lazy" decoding="async"></div>
+        <div class="container bleed-inner">
+          <div class="bleed-text">
+            <p class="tag mb-2">01 / 05 &middot; This month</p>
+            <p class="bleed-title mb-2">Ann Arbor</p>
+            <p class="lede mb-3">Michigan</p>
+            <a class="see-more" href="cities.html">See this city</a>
           </div>
+        </div>
+      </section>
+      <section class="bleed band city-panel-full" aria-label="Seattle, Washington">
+        <div class="photo-bg"><img src="https://images.unsplash.com/photo-1502175353174-a7a70e73b362?auto=format&fit=crop&q=70&w=2400" srcset="https://images.unsplash.com/photo-1502175353174-a7a70e73b362?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1502175353174-a7a70e73b362?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1502175353174-a7a70e73b362?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1502175353174-a7a70e73b362?auto=format&fit=crop&q=70&w=1800 1800w" sizes="(max-width: 768px) 100vw, 50vw" alt="" loading="lazy" decoding="async"></div>
+        <div class="container bleed-inner">
+          <div class="bleed-text">
+            <p class="tag mb-2">02 / 05 &middot; Coming next</p>
+            <p class="bleed-title mb-2">Seattle</p>
+            <p class="lede mb-3">Washington</p>
+            <a class="see-more" href="cities.html">See this city</a>
+          </div>
+        </div>
+      </section>
+      <section class="bleed band city-panel-full" aria-label="Portland, Maine">
+        <div class="photo-bg"><img src="https://images.unsplash.com/photo-1582488719899-a2a54cb479fe?auto=format&fit=crop&q=70&w=2400" srcset="https://images.unsplash.com/photo-1582488719899-a2a54cb479fe?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1582488719899-a2a54cb479fe?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1582488719899-a2a54cb479fe?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1582488719899-a2a54cb479fe?auto=format&fit=crop&q=70&w=1800 1800w" sizes="(max-width: 768px) 100vw, 50vw" alt="" loading="lazy" decoding="async"></div>
+        <div class="container bleed-inner">
+          <div class="bleed-text">
+            <p class="tag mb-2">03 / 05 &middot; Last month</p>
+            <p class="bleed-title mb-2">Portland</p>
+            <p class="lede mb-3">Maine</p>
+            <a class="see-more" href="cities.html">See this city</a>
+          </div>
+        </div>
+      </section>
+      <section class="bleed band city-panel-full" aria-label="Austin, Texas">
+        <div class="photo-bg"><img src="https://images.unsplash.com/photo-1557335200-a65f7f032602?auto=format&fit=crop&q=70&w=2400" srcset="https://images.unsplash.com/photo-1557335200-a65f7f032602?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1557335200-a65f7f032602?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1557335200-a65f7f032602?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1557335200-a65f7f032602?auto=format&fit=crop&q=70&w=1800 1800w" sizes="(max-width: 768px) 100vw, 50vw" alt="" loading="lazy" decoding="async"></div>
+        <div class="container bleed-inner">
+          <div class="bleed-text">
+            <p class="tag mb-2">04 / 05 &middot; Earlier box</p>
+            <p class="bleed-title mb-2">Austin</p>
+            <p class="lede mb-3">Texas</p>
+            <a class="see-more" href="cities.html">See this city</a>
+          </div>
+        </div>
+      </section>
+      <section class="bleed band city-panel-full" aria-label="Santa Fe, New Mexico">
+        <div class="photo-bg"><img src="https://images.unsplash.com/photo-1777931407549-86d4771c9063?auto=format&fit=crop&q=70&w=2400" srcset="https://images.unsplash.com/photo-1777931407549-86d4771c9063?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1777931407549-86d4771c9063?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1777931407549-86d4771c9063?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1777931407549-86d4771c9063?auto=format&fit=crop&q=70&w=1800 1800w" sizes="(max-width: 768px) 100vw, 50vw" alt="" loading="lazy" decoding="async"></div>
+        <div class="container bleed-inner">
+          <div class="bleed-text">
+            <p class="tag mb-2">05 / 05 &middot; Earlier box</p>
+            <p class="bleed-title mb-2">Santa Fe</p>
+            <p class="lede mb-3">New Mexico</p>
+            <a class="see-more" href="cities.html">See this city</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 6. HOW IT WORKS: full-screen parcel photo, the three steps on a frosted panel -->
+    <section class="bleed band bleed--right" aria-labelledby="howTitle">
+      <div class="photo-bg"><img src="https://images.unsplash.com/photo-1764764138654-9f29a11eed95?auto=format&fit=crop&q=70&w=2400" srcset="https://images.unsplash.com/photo-1764764138654-9f29a11eed95?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1764764138654-9f29a11eed95?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1764764138654-9f29a11eed95?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1764764138654-9f29a11eed95?auto=format&fit=crop&q=70&w=1800 1800w" sizes="(max-width: 768px) 100vw, 50vw" alt="" loading="lazy" decoding="async"></div>
+      <div class="container bleed-inner">
+        <div class="glass-panel">
+          <h2 class="mb-3" id="howTitle">How it works</h2>
+          <ol class="steps-list" data-stagger>
+            <li><span class="step-num">1</span><div><h3>Pick a plan</h3><p class="mb-0">[One line.]</p></div></li>
+            <li><span class="step-num">2</span><div><h3>We visit a city</h3><p class="mb-0">[One line.]</p></div></li>
+            <li><span class="step-num">3</span><div><h3>Open it at home</h3><p class="mb-0">[One line.]</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PLANS: plan cards over a full-screen photo -->
+    <section class="bleed bleed--plans band" aria-labelledby="plansTitle">
+      <div class="photo-bg"><img src="https://images.unsplash.com/photo-1766425221306-4d44f4011d4a?auto=format&fit=crop&q=70&w=2400" srcset="https://images.unsplash.com/photo-1766425221306-4d44f4011d4a?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1766425221306-4d44f4011d4a?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1766425221306-4d44f4011d4a?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1766425221306-4d44f4011d4a?auto=format&fit=crop&q=70&w=1800 1800w" sizes="(max-width: 768px) 100vw, 50vw" alt="" loading="lazy" decoding="async"></div>
+      <div class="container bleed-inner d-block">
+        <div class="section-head reveal"><h2 id="plansTitle">Plans</h2><a class="see-more" href="plans.html">Compare plans</a></div>
+        <div class="row g-4" data-stagger>
+          <div class="col-md-4"><div class="plan plan--glass"><span class="plan-badge plan-badge--ghost" aria-hidden="true">x</span><h3>Explorer</h3><p class="plan-price mb-0">$35<small> /month</small></p><p class="mb-0">About 4 items</p></div></div>
+          <div class="col-md-4"><div class="plan plan--featured"><span class="plan-badge plan-badge--pop">Most popular</span><h3>Local</h3><p class="plan-price mb-0">$55<small> /month</small></p><p class="mb-0">About 7 items</p></div></div>
+          <div class="col-md-4"><div class="plan plan--glass"><span class="plan-badge plan-badge--outline">Best value</span><h3>Insider</h3><p class="plan-price mb-0">$79<small> /month</small></p><p class="mb-0">About 11 items</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. MAKERS: full-screen photo of one maker at work, two more beside the shop link -->
+    <section class="bleed band" aria-labelledby="makersTitle">
+      <div class="photo-bg"><img src="https://images.unsplash.com/photo-1468322638156-074863f9362e?auto=format&fit=crop&q=70&w=2400" srcset="https://images.unsplash.com/photo-1468322638156-074863f9362e?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1468322638156-074863f9362e?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1468322638156-074863f9362e?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1468322638156-074863f9362e?auto=format&fit=crop&q=70&w=1800 1800w" sizes="(max-width: 768px) 100vw, 50vw" alt="" loading="lazy" decoding="async"></div>
+      <div class="container bleed-inner">
+        <div class="bleed-text">
+          <p class="tag mb-3">[City] &middot; [What they make]</p>
+          <h2 class="bleed-title" id="makersTitle">The people behind the box</h2>
+          <p class="lede">[One line about this maker.]</p>
+          <a class="z-btn z-btn--light mt-3" href="makers.html">Meet the makers</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="row g-4 align-items-stretch" data-stagger>
+          <div class="col-md-4"><a class="photo-card photo-card--wide h-100" href="makers.html"><img src="https://images.unsplash.com/photo-1497219055242-93359eeed651?auto=format&fit=crop&q=70&w=900" srcset="https://images.unsplash.com/photo-1497219055242-93359eeed651?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1497219055242-93359eeed651?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1497219055242-93359eeed651?auto=format&fit=crop&q=70&w=1200 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="A hand guiding a chisel through a block of wood" loading="lazy" decoding="async"><span class="photo-card-label"><span class="tag">[City]</span><strong>[Maker name]</strong></span></a></div>
+          <div class="col-md-4"><a class="photo-card photo-card--wide h-100" href="makers.html"><img src="https://images.unsplash.com/photo-1571091799989-e88304d6aed3?auto=format&fit=crop&q=70&w=900" srcset="https://images.unsplash.com/photo-1571091799989-e88304d6aed3?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1571091799989-e88304d6aed3?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1571091799989-e88304d6aed3?auto=format&fit=crop&q=70&w=1200 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="Squares of dark chocolate beside cocoa powder" loading="lazy" decoding="async"><span class="photo-card-label"><span class="tag">[City]</span><strong>[Maker name]</strong></span></a></div>
+          <div class="col-md-4 d-flex flex-column justify-content-center">
+            <p class="tag mb-2">Members only</p>
+            <p class="lede">[One line about the maker shop and the holiday calendar.]</p>
+            <a class="z-btn z-btn--pop align-self-start" href="shop.html">Visit the shop</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. MISSION: full-screen photo with one sentence over it -->
+    <section class="bleed band" aria-label="Our mission">
+      <div class="photo-bg"><img src="https://images.unsplash.com/photo-1567306295427-94503f8300d7?auto=format&fit=crop&q=70&w=2400" srcset="https://images.unsplash.com/photo-1567306295427-94503f8300d7?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1567306295427-94503f8300d7?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1567306295427-94503f8300d7?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1567306295427-94503f8300d7?auto=format&fit=crop&q=70&w=1800 1800w" sizes="(max-width: 768px) 100vw, 50vw" alt="" loading="lazy" decoding="async"></div>
+      <div class="container bleed-inner">
+        <div class="bleed-text">
+          <p class="big-sentence mb-4 reveal">[Mission sentence with real numbers in it: <span class="num">[N]</span> makers in <span class="num">5</span> cities so far.]</p>
+          <a class="see-more" href="about.html">Our story</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. FINAL CALL TO SUBSCRIBE: full-screen photo -->
+    <section class="bleed band" aria-labelledby="ctaTitle">
+      <div class="photo-bg"><img src="https://images.unsplash.com/photo-1609599234553-1c573c30525b?auto=format&fit=crop&q=70&w=2400" srcset="https://images.unsplash.com/photo-1609599234553-1c573c30525b?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1609599234553-1c573c30525b?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1609599234553-1c573c30525b?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1609599234553-1c573c30525b?auto=format&fit=crop&q=70&w=1800 1800w" sizes="(max-width: 768px) 100vw, 50vw" alt="" loading="lazy" decoding="async"></div>
+      <div class="container bleed-inner">
+        <div class="bleed-text">
+          <h2 class="bleed-title" id="ctaTitle">Ready for your first city?</h2>
+          <p class="lede mb-4">Plans from $35 a month, with free shipping.</p>
+          <a class="z-btn z-btn--light" href="subscribe.html">Subscribe</a>
         </div>
       </div>
     </section>
