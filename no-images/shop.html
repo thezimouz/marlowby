@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop | Marlowby</title>
+  <meta name="description" content="The Marlowby maker shop: products from independent makers, for members.">
+  <!-- Fonts: Big Shoulders Display (headings), DM Sans (text), IBM Plex Mono (small labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <!-- Bootstrap (layout grid, side menu, accordion) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="icon" href="images/logo-mark.svg" type="image/svg+xml">
+  <!-- Mark that JavaScript is on before the page draws, so the logo and reveals start in the right state -->
+  <script>document.documentElement.classList.add("js")</script>
+  <!-- Our own styles: always loaded last so they win -->
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#main">Skip to content</a>
+
+  <!-- ===== NAV BAR: identical on every page. Change it on all pages at once. =====
+       Computers: links across the top. Phones and iPads: the menu button opens a side panel. -->
+  <nav class="navbar navbar-expand-lg sticky-top site-nav" aria-label="Main">
+    <div class="container">
+      <!-- LOGO: the seal; the rest of the name expands out of it (js/main.js + css "Logo") -->
+      <a class="navbar-brand brand" href="index.html" aria-label="Marlowby home"><img class="logo-seal" src="images/logo-mark.svg" alt="" width="30" height="30"><span class="brand-word" aria-hidden="true"><span class="brand-m">M</span><span class="brand-rest"><span style="--i:0">A</span><span style="--i:1">R</span><span style="--i:2">L</span><span style="--i:3">O</span><span style="--i:4">W</span><span style="--i:5">B</span><span style="--i:6">Y</span></span></span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#siteMenu" aria-controls="siteMenu" aria-label="Open menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="offcanvas offcanvas-end" tabindex="-1" id="siteMenu" aria-labelledby="siteMenuLabel">
+        <div class="offcanvas-header">
+          <span class="offcanvas-title navbar-brand" id="siteMenuLabel"><img class="logo-seal" src="images/logo-mark.svg" alt="" width="30" height="30">Marlowby</span>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close menu"></button>
+        </div>
+        <div class="offcanvas-body">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+            <li class="nav-item"><a class="nav-link" href="cities.html">Cities</a></li>
+            <li class="nav-item"><a class="nav-link" href="makers.html">Makers</a></li>
+            <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+            <li class="nav-item"><a class="nav-link" href="plans.html">Plans</a></li>
+            <li class="nav-item"><a class="nav-link" href="reviews.html">Reviews</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+            <li class="nav-item ms-lg-2 mt-3 mt-lg-0"><a class="z-btn z-btn--primary" href="subscribe.html">Subscribe</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <h1>The maker shop</h1>
+      <p class="lede mb-0">[Short intro. Local members save 10%, Insiders save 15%.]</p>
+      <button class="z-btn z-btn--secondary mt-4" type="button" data-bs-toggle="offcanvas" data-bs-target="#cart" aria-controls="cart">Cart (0)</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section--tight band">
+      <div class="container">
+
+        <!-- MEMBER SIGN-IN: anyone can browse; adding to cart needs a membership (JavaScript later) -->
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+          <p class="mb-0"><span class="tag me-2">Members only</span> [Sign in with your subscription to add items to your cart.]</p>
+          <div class="d-flex gap-2"><button class="z-btn z-btn--primary" type="button">Sign in</button><a class="z-btn z-btn--secondary" href="subscribe.html">Become a member</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--tight">
+      <div class="container">
+
+        <!-- SEASONAL (bonus feature): holiday calendar with 24 doors; swap for a spring collection before nationals -->
+                <div class="section-head reveal">
+          <h2>Holiday calendar</h2>
+          
+        </div>
+        <div class="slot ph-lg"><strong>Holiday calendar</strong>24 clickable doors, each a treat from a different maker.</div>
+      </div>
+    </section>
+
+    <section class="section--tight">
+      <div class="container">
+
+        <!-- SEARCH AND FILTERS (js/main.js) -->
+        <form class="row g-3 mb-5 shop-filters" id="shopFilters" role="search" aria-label="Filter products">
+          <div class="col-lg-3 col-md-6"><label class="form-label small" for="fSearch">Search</label><input class="form-control" type="search" id="fSearch" placeholder="Product, maker or city" autocomplete="off"></div>
+          <div class="col-lg-3 col-md-6"><label class="form-label small" for="fCity">City</label><select class="form-select" id="fCity"><option value="">All cities</option><option>Ann Arbor</option><option>Seattle</option><option>Portland</option><option>Austin</option><option>Santa Fe</option></select></div>
+          <div class="col-lg-3 col-md-6"><label class="form-label small" for="fCat">Category</label><select class="form-select" id="fCat"><option value="">All categories</option><option>Food</option><option>Drinks</option><option>Handmade</option><option>Art</option><option>Home</option></select></div>
+          <div class="col-lg-3 col-md-6"><label class="form-label small" for="fSort">Sort</label><select class="form-select" id="fSort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+        </form>
+        <p class="note mb-4" id="shopCount" aria-live="polite"></p>
+        <!-- PRODUCT GRID: no card boxes around products, just photo, name and price -->
+        <div class="row g-5" id="productGrid" data-stagger>
+          <div class="col-sm-6 col-lg-3 product" data-city="Ann Arbor" data-cat="Food" data-price="12"><div class="product-media"><div class="slot ph-md"><strong>Product photo</strong>Click opens a quick view with the maker&#39;s story.</div><button class="z-btn z-btn--primary add-btn" type="button">Add to cart</button></div><h3>[Product name]</h3><p class="meta">[Maker] &middot; Ann Arbor &middot; Food</p><p class="price">[$12]</p></div>
+          <div class="col-sm-6 col-lg-3 product" data-city="Seattle" data-cat="Drinks" data-price="18"><div class="product-media"><div class="slot ph-md"><strong>Product photo</strong>Click opens a quick view with the maker&#39;s story.</div><button class="z-btn z-btn--primary add-btn" type="button">Add to cart</button></div><h3>[Product name]</h3><p class="meta">[Maker] &middot; Seattle &middot; Drinks</p><p class="price">[$18]</p></div>
+          <div class="col-sm-6 col-lg-3 product" data-city="Portland" data-cat="Handmade" data-price="34"><div class="product-media"><div class="slot ph-md"><strong>Product photo</strong>Click opens a quick view with the maker&#39;s story.</div><button class="z-btn z-btn--primary add-btn" type="button">Add to cart</button></div><h3>[Product name]</h3><p class="meta">[Maker] &middot; Portland &middot; Handmade</p><p class="price">[$34]</p></div>
+          <div class="col-sm-6 col-lg-3 product" data-city="Austin" data-cat="Art" data-price="24"><div class="product-media"><div class="slot ph-md"><strong>Product photo</strong>Click opens a quick view with the maker&#39;s story.</div><button class="z-btn z-btn--primary add-btn" type="button">Add to cart</button></div><h3>[Product name]</h3><p class="meta">[Maker] &middot; Austin &middot; Art</p><p class="price">[$24]</p></div>
+          <div class="col-sm-6 col-lg-3 product" data-city="Santa Fe" data-cat="Home" data-price="16"><div class="product-media"><div class="slot ph-md"><strong>Product photo</strong>Click opens a quick view with the maker&#39;s story.</div><button class="z-btn z-btn--primary add-btn" type="button">Add to cart</button></div><h3>[Product name]</h3><p class="meta">[Maker] &middot; Santa Fe &middot; Home</p><p class="price">[$16]</p></div>
+          <div class="col-sm-6 col-lg-3 product" data-city="Ann Arbor" data-cat="Drinks" data-price="14"><div class="product-media"><div class="slot ph-md"><strong>Product photo</strong>Click opens a quick view with the maker&#39;s story.</div><button class="z-btn z-btn--primary add-btn" type="button">Add to cart</button></div><h3>[Product name]</h3><p class="meta">[Maker] &middot; Ann Arbor &middot; Drinks</p><p class="price">[$14]</p></div>
+          <div class="col-sm-6 col-lg-3 product" data-city="Seattle" data-cat="Handmade" data-price="42"><div class="product-media"><div class="slot ph-md"><strong>Product photo</strong>Click opens a quick view with the maker&#39;s story.</div><button class="z-btn z-btn--primary add-btn" type="button">Add to cart</button></div><h3>[Product name]</h3><p class="meta">[Maker] &middot; Seattle &middot; Handmade</p><p class="price">[$42]</p></div>
+          <div class="col-sm-6 col-lg-3 product" data-city="Austin" data-cat="Food" data-price="9"><div class="product-media"><div class="slot ph-md"><strong>Product photo</strong>Click opens a quick view with the maker&#39;s story.</div><button class="z-btn z-btn--primary add-btn" type="button">Add to cart</button></div><h3>[Product name]</h3><p class="meta">[Maker] &middot; Austin &middot; Food</p><p class="price">[$9]</p></div>
+        </div>
+        <div class="shop-empty" id="shopEmpty" hidden><p class="mb-3">No products match those filters.</p><button class="z-btn z-btn--secondary" type="button" id="shopClear">Clear filters</button></div>
+        <div class="info-line mt-5"><span>Free shipping</span><span>Member discounts applied at checkout</span><a href="policies.html#shipping">Shipping and returns</a></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CART: slides in from the side -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cart" aria-labelledby="cartLabel">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title mb-0" id="cartLabel">Your cart</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close cart"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column gap-3">
+      <div class="slot ph-md"><strong>Cart items</strong>Each item with quantity and price.</div>
+      <div class="slot ph-sm"><strong>Totals</strong>Subtotal, member discount from your plan, total.</div>
+      <button class="z-btn z-btn--primary" type="button">Checkout</button>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER: identical on every page ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <p class="footer-brand mb-3"><img class="logo-seal" src="images/logo-mark.svg" alt="" width="40" height="40">Marlowby</p>
+          <p class="mb-3">Explore your city, one box at a time.</p>
+          <!-- Email and social links: add real ones once the accounts exist -->
+          <p class="footer-pending mb-1">Email address (to add)</p>
+          <p class="footer-pending mb-0">Instagram &middot; LinkedIn (link only if the accounts exist)</p>
+        </div>
+        <div class="col-6 col-lg-2 offset-lg-2">
+          <p class="footer-head">Explore</p>
+          <ul class="list-unstyled footer-links mb-0"><li><a href="cities.html">Cities</a></li><li><a href="makers.html">Makers</a></li><li><a href="shop.html">Shop</a></li><li><a href="plans.html">Plans</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="about.html">About</a></li></ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <p class="footer-head">Help</p>
+          <ul class="list-unstyled footer-links mb-0"><li><a href="policies.html#faq">FAQ</a></li><li><a href="policies.html#shipping">Shipping and returns</a></li><li><a href="about.html#contact">Contact</a></li></ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <p class="footer-head">Legal</p>
+          <ul class="list-unstyled footer-links mb-0"><li><a href="policies.html#privacy">Privacy policy</a></li><li><a href="policies.html#terms">Terms of service</a></li><li><a href="policies.html#credits">Credits</a></li></ul>
+        </div>
+      </div>
+      <p class="footer-small mb-0">&copy; <span id="year">2026</span> Marlowby &middot; A BPA Website Design &amp; Development Team project</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

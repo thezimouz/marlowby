@@ -2,6 +2,12 @@
 
 BPA Website Design & Development Team project. Live site (when the repository is public): https://thezimouz.github.io/marlowby/
 
+## Two versions
+
+- The main folder is the **photo version** (full-screen photos from Unsplash).
+- `no-images/` is the **earlier version** without the Unsplash photos (from before the photo redesign). Open `no-images/index.html`, or online add `no-images/` to the end of the site address.
+- Edit the generator or the files in one version only; changes do not copy across.
+
 ## Pages
 
 | File | What it is |

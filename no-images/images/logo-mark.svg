@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <!-- Marlowby logo mark ("seal knot"): a box tied with a ribbon that crosses at a brass seal stamped with M -->
+  <defs>
+    <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0d28a"/><stop offset=".5" stop-color="#d1a64a"/><stop offset="1" stop-color="#9a7228"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="36" height="36" rx="2" fill="#2d4a86"/>
+  <rect x="17.5" y="2" width="5" height="36" fill="#d1a64a"/>
+  <rect x="2" y="17.5" width="36" height="5" fill="#d1a64a"/>
+  <circle cx="20" cy="20" r="10.5" fill="url(#brass)" stroke="#13213f" stroke-width="1.5"/>
+  <path d="M14.6 25.5 V14.5 L20 21 L25.4 14.5 V25.5" fill="none" stroke="#4f390f" stroke-width="2.6" stroke-linejoin="miter"/>
+</svg>
