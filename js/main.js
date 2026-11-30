@@ -691,12 +691,13 @@ if (planCards) {
     const m = document.querySelector("input[name=planLength]:checked").value;
     planCards.querySelectorAll(".plan-price").forEach((el) => {
       const p = el.dataset.plan, per = PRICES[p][LEN[m]];
-      el.innerHTML = money(per) + "<small> /month</small>";
+      // the total for the whole length, very big; monthly plans show the monthly price
+      el.innerHTML = money(per * Number(m)) + "<small>" + (m === "1" ? " /month" : " for " + m + " months") + "</small>";
       el.classList.remove("is-bump"); void el.offsetWidth; el.classList.add("is-bump");
     });
     planCards.querySelectorAll(".plan-save").forEach((el) => {
       const p = el.dataset.plan, per = PRICES[p][LEN[m]], save = (PRICES[p][0] - per) * Number(m);
-      el.textContent = m === "1" ? "Billed monthly" : money(per * Number(m)) + " every " + m + " months · save " + money(save) + " vs. monthly";
+      el.textContent = m === "1" ? "Billed monthly, cancel anytime" : money(per) + " a month · save " + money(save) + " vs. monthly";
     });
     planCards.querySelectorAll(".plan-choose").forEach((a) => (a.href = "subscribe.html?plan=" + a.dataset.plan + "&months=" + m));
   }

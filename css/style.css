@@ -1003,3 +1003,7 @@ a:hover { color: var(--ink); }
 .svg-pin:hover .svg-pin-ring, .svg-pin.is-active .svg-pin-ring { opacity: 1; }
 .svg-pin.is-active .svg-pin-dot { fill: var(--pop); }
 .map-canvas { aspect-ratio: 975 / 610; min-height: 0; }
+/* Plans: the total price sits at the very top of each card, huge */
+.plan .plan-price { font-size: clamp(84px, 8.5vw, 140px); line-height: .9; margin-top: var(--space-2); }
+.plan .plan-price small { display: block; font-size: 16px; margin-top: 6px; }
+.plan h3 { margin-top: var(--space-4); }
