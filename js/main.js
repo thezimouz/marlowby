@@ -12,7 +12,11 @@ document.querySelectorAll(".site-nav .nav-link").forEach((link) => {
 
 // 2. Scroll reveals. Elements rise into place as they come into view.
 //    class="reveal": one element. data-stagger: its children, one after another.
+// Every heading and paragraph that isn't already animated gets a soft entrance too
+document.querySelectorAll("main h2, main h3, main .lede, main .big-sentence, main .bleed-text > p, main .promo-text > *, main .nearby-head > *")
+  .forEach((el) => { if (!el.closest(".reveal, [data-stagger], .intro, .reel-track, .nearby-results, .map-card")) el.classList.add("soft"); });
 const revealTargets = [
+  ...document.querySelectorAll(".soft"),
   ...document.querySelectorAll(".reveal"),
   ...document.querySelectorAll("[data-stagger] > *")
 ];
@@ -32,6 +36,21 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
   revealTargets.forEach((el) => revealObserver.observe(el));
 }
 
+// 2b. Smooth page changes: in browsers without view transitions, fade the page out before
+//     following a link to another page of the site (the next page then rises in).
+if (!reduceMotion && !("startViewTransition" in document)) {
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[href]");
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target === "_blank") return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || !url.pathname.endsWith(".html") || url.pathname === location.pathname) return;
+    e.preventDefault();
+    document.body.classList.add("is-leaving");
+    setTimeout(() => (location.href = url.href), 220);
+  });
+  window.addEventListener("pageshow", () => document.body.classList.remove("is-leaving"));   // coming back with the Back button
+}
+
 // 3. Keep the footer year current.
 const yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -43,10 +62,10 @@ const mapEl = document.getElementById("leafletMap");
 if (mapEl) {
   const CITIES = [   // same order as the city buttons under the map
     { name: "Ann Arbor", state: "Michigan", when: "This month" },
-    { name: "Seattle", state: "Washington", when: "Coming next" },
-    { name: "Portland", state: "Maine", when: "Last month" },
-    { name: "Austin", state: "Texas", when: "Earlier box" },
-    { name: "Santa Fe", state: "New Mexico", when: "Earlier box" }
+    { name: "Seattle", state: "Washington", when: "Next month" },
+    { name: "Portland", state: "Maine", when: "In two months" },
+    { name: "Austin", state: "Texas", when: "Two months ago" },
+    { name: "Santa Fe", state: "New Mexico", when: "Last month" }
   ];
   const unsplash = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=70&w=${w}`;
   const unsplashSet = (id) => [480, 800, 1200, 1800].map((w) => `${unsplash(id, w)} ${w}w`).join(", ");
@@ -137,25 +156,30 @@ if (mapEl) {
   fillPanel(0);   // start zoomed out; the panel below shows this month's city
 }
 
-// 6a. Homepage city slider: the middle city is full size and the others peek in at the sides.
+// 6a. Homepage city slider: this month's city starts in the middle; earlier cities sit to the left,
+//     upcoming ones to the right, and a "See all cities" card waits at each end.
 //     Swipe, drag with the mouse, use the arrows or tabs; every move glides with an ease.
 const reel = document.getElementById("reelTrack");
 if (reel) {
   const slides = [...reel.children];
   const tabs = [...document.querySelectorAll(".reel-tab")];
-  let at = 0, anim = 0;
+  const start = Math.max(0, slides.findIndex((s) => s.classList.contains("is-now")));
+  let at = start, anim = 0;
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);   // slow, fast, slow
   const targetFor = (i) => slides[i].offsetLeft - (reel.clientWidth - slides[i].offsetWidth) / 2;
+  const clamp = (i) => Math.max(0, Math.min(slides.length - 1, i));
 
-  // Glide to a slide (our own animation, smoother than the browser's default)
+  function mark(i) {
+    at = i;
+    tabs.forEach((t) => { const on = Number(t.dataset.reel) === i; t.classList.toggle("is-active", on); t.setAttribute("aria-selected", String(on)); });
+  }
   function go(i) {
-    at = (i + slides.length) % slides.length;
-    mark(at);
+    at = clamp(i); mark(at);
     const from = reel.scrollLeft, to = targetFor(at);
     cancelAnimationFrame(anim);
     if (reduceMotion) { reel.scrollLeft = to; return; }
-    const dur = 750, t0 = performance.now();
-    reel.classList.add("is-dragging");   // turns snapping off while we glide
+    const dur = 700, t0 = performance.now();
+    reel.classList.add("is-dragging");
     const step = (now) => {
       const t = Math.min((now - t0) / dur, 1);
       reel.scrollLeft = from + (to - from) * ease(t);
@@ -164,23 +188,19 @@ if (reel) {
     };
     anim = requestAnimationFrame(step);
   }
-  function mark(i) {
-    at = i;
-    tabs.forEach((t, j) => { t.classList.toggle("is-active", j === i); t.setAttribute("aria-selected", String(j === i)); });
-  }
 
-  // Side cards shrink and fade a little; the closer to the middle, the bigger
+  // Cards away from the middle shrink a little and fade slightly
   let ticking = false;
   function paint() {
     ticking = false;
     const mid = reel.scrollLeft + reel.clientWidth / 2;
     let best = 0, bestD = Infinity;
     slides.forEach((s, i) => {
-      const d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid) / s.offsetWidth;   // 0 in the middle, 1 one card away
+      const d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid) / s.offsetWidth;
       if (d < bestD) { bestD = d; best = i; }
-      const k = Math.min(d, 1);
-      s.style.setProperty("--s", (1 - 0.08 * k).toFixed(3));
-      s.style.setProperty("--o", (1 - 0.45 * k).toFixed(3));
+      const k = Math.min(d, 1.5) / 1.5;
+      s.style.setProperty("--s", (1 - 0.1 * k).toFixed(3));
+      s.style.setProperty("--o", (1 - 0.3 * k).toFixed(3));
     });
     if (best !== at && !reel.classList.contains("is-dragging")) mark(best);
   }
@@ -191,8 +211,7 @@ if (reel) {
   let down = false, startX = 0, startLeft = 0, moved = 0;
   reel.addEventListener("pointerdown", (e) => {
     if (e.pointerType !== "mouse") return;
-    down = true; moved = 0; startX = e.clientX; startLeft = reel.scrollLeft;
-    cancelAnimationFrame(anim);
+    down = true; moved = 0; startX = e.clientX; startLeft = reel.scrollLeft; cancelAnimationFrame(anim);
   });
   window.addEventListener("pointermove", (e) => {
     if (!down) return;
@@ -204,26 +223,137 @@ if (reel) {
     if (!down) return;
     down = false;
     if (Math.abs(moved) > 4) {
-      // a quick flick moves one city; otherwise settle on the nearest
       const mid = reel.scrollLeft + reel.clientWidth / 2;
       let near = 0, nd = Infinity;
       slides.forEach((s, i) => { const d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid); if (d < nd) { nd = d; near = i; } });
       if (near === at && Math.abs(moved) > 60) near = at + (moved < 0 ? 1 : -1);
-      go(Math.max(0, Math.min(slides.length - 1, near)));
+      go(near);
     } else reel.classList.remove("is-dragging");
   });
-  // A drag should not count as a click on the link inside a card
   reel.addEventListener("click", (e) => { if (Math.abs(moved) > 4) { e.preventDefault(); moved = 0; } }, true);
 
-  tabs.forEach((t, i) => t.addEventListener("click", () => go(i)));
+  tabs.forEach((t) => t.addEventListener("click", () => go(Number(t.dataset.reel))));
   document.getElementById("reelPrev").addEventListener("click", () => go(at - 1));
   document.getElementById("reelNext").addEventListener("click", () => go(at + 1));
   reel.addEventListener("keydown", (e) => {
     if (e.key === "ArrowRight") { e.preventDefault(); go(at + 1); }
     if (e.key === "ArrowLeft") { e.preventDefault(); go(at - 1); }
   });
-  reel.scrollLeft = targetFor(0);
-  paint();
+  // Start on this month's city, in the middle
+  const settle = () => { reel.scrollLeft = targetFor(start); mark(start); paint(); };
+  settle();
+  window.addEventListener("load", settle);
+}
+
+// 5b. "What's near you": historic sites, restaurants and hotels within 40 miles.
+//     Uses the browser's location (or a typed city/ZIP), rounded to about 1 km, and free OpenStreetMap services:
+//     Nominatim to look up a typed place, Overpass to find places. Leaflet draws the map (loaded only when needed).
+const nearby = document.getElementById("nearby");
+if (nearby) {
+  const RADIUS = 64374;   // 40 miles in meters
+  const statusEl = document.getElementById("nearbyStatus");
+  const results = document.getElementById("nearbyResults");
+  const list = document.getElementById("nearbyList");
+  const tabs = [...nearby.querySelectorAll(".nearby-tab")];
+  let places = { history: [], food: [], stay: [] }, kind = "history", map = null, layer = null, here = null;
+
+  const say = (t) => (statusEl.textContent = t);
+  const miles = (a, b) => {   // distance between two points, in miles
+    const R = 3958.8, r = (d) => d * Math.PI / 180;
+    const dLat = r(b.lat - a.lat), dLon = r(b.lon - a.lon);
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLon / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(h));
+  };
+  const loadLeaflet = () => window.L ? Promise.resolve() : new Promise((ok, fail) => {
+    const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"; document.head.appendChild(css);
+    const js = document.createElement("script"); js.src = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"; js.onload = ok; js.onerror = fail; document.head.appendChild(js);
+  });
+
+  async function overpass(filter, limit) {
+    const q = `[out:json][timeout:25];(${filter});out center ${limit};`;
+    const res = await fetch("https://overpass-api.de/api/interpreter", { method: "POST", body: "data=" + encodeURIComponent(q), headers: { "Content-Type": "application/x-www-form-urlencoded" } });
+    if (!res.ok) throw new Error("search failed");
+    return (await res.json()).elements.map((e) => ({
+      name: e.tags && e.tags.name, lat: e.lat ?? e.center?.lat, lon: e.lon ?? e.center?.lon, tags: e.tags || {}
+    })).filter((p) => p.name && p.lat);
+  }
+
+  async function search(lat, lon, label) {
+    here = { lat: Math.round(lat * 100) / 100, lon: Math.round(lon * 100) / 100 };   // about 1 km
+    const at = `(around:${RADIUS},${here.lat},${here.lon})`;
+    say("Searching within 40 miles of " + label + "…");
+    try {
+      const [history, food, stay] = await Promise.all([
+        overpass(`nwr["historic"]["name"]${at};nwr["tourism"~"museum|monument|attraction"]["name"]${at};`, 150),
+        overpass(`nwr["amenity"="restaurant"]["name"]${at};`, 150),
+        overpass(`nwr["tourism"~"hotel|guest_house"]["name"]${at};`, 80)
+      ]);
+      const prep = (arr) => arr.map((p) => ({ ...p, mi: miles(here, p) }))
+        .sort((a, b) => (b.tags.wikipedia || b.tags.wikidata ? 1 : 0) - (a.tags.wikipedia || a.tags.wikidata ? 1 : 0) || a.mi - b.mi)
+        .slice(0, 12);
+      places = { history: prep(history), food: prep(food), stay: prep(stay) };
+      tabs.forEach((t) => (t.querySelector("span").textContent = places[t.dataset.kind].length));
+      say("");
+      results.hidden = false;
+      await loadLeaflet().catch(() => null);
+      show(kind);
+    } catch (e) {
+      say("The place search isn't answering right now. Try again in a minute.");
+    }
+  }
+
+  function show(k) {
+    kind = k;
+    tabs.forEach((t) => { const on = t.dataset.kind === k; t.classList.toggle("is-active", on); t.setAttribute("aria-selected", String(on)); });
+    list.innerHTML = "";
+    const items = places[k];
+    if (!items.length) { list.innerHTML = "<li class='nearby-empty'>Nothing found within 40 miles.</li>"; }
+    items.forEach((p, i) => {
+      const li = document.createElement("li");
+      const story = p.tags.wikipedia || p.tags.wikidata;
+      const type = (p.tags.historic || p.tags.tourism || p.tags.cuisine || p.tags.amenity || "").replace(/_/g, " ").split(";")[0];
+      li.innerHTML = `<button type="button"><span class="n-num">${i + 1}</span><span class="n-body"><strong></strong><span class="n-meta"></span></span>${story ? '<span class="n-story">Has a story</span>' : ""}</button>`;
+      li.querySelector("strong").textContent = p.name;
+      li.querySelector(".n-meta").textContent = (type ? type + " · " : "") + p.mi.toFixed(1) + " mi";
+      li.querySelector("button").addEventListener("click", () => map && map.flyTo([p.lat, p.lon], 15, { duration: reduceMotion ? 0 : 1 }));
+      list.appendChild(li);
+    });
+    if (!window.L) return;
+    if (!map) {
+      map = L.map("nearbyMap", { scrollWheelZoom: false });
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", { maxZoom: 18, subdomains: "abcd",
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>' }).addTo(map);
+    }
+    if (layer) layer.remove();
+    layer = L.layerGroup().addTo(map);
+    L.circleMarker([here.lat, here.lon], { radius: 7, color: "#fff", weight: 2, fillColor: "#c9a86a", fillOpacity: 1 }).addTo(layer).bindTooltip("You");
+    items.forEach((p, i) => L.marker([p.lat, p.lon], { icon: L.divIcon({ className: "n-pin", html: String(i + 1), iconSize: [26, 26] }) }).addTo(layer).bindTooltip(p.name));
+    const pts = items.map((p) => [p.lat, p.lon]).concat([[here.lat, here.lon]]);
+    map.fitBounds(L.latLngBounds(pts).pad(0.15));
+    setTimeout(() => map.invalidateSize(), 50);
+  }
+  tabs.forEach((t) => t.addEventListener("click", () => show(t.dataset.kind)));
+
+  document.getElementById("nearbyGo").addEventListener("click", () => {
+    if (!navigator.geolocation) { say("This browser can't share its location. Type a city or ZIP code instead."); return; }
+    say("Asking your browser for your location…");
+    navigator.geolocation.getCurrentPosition(
+      (pos) => search(pos.coords.latitude, pos.coords.longitude, "you"),
+      () => say("No location shared. Type a city or ZIP code instead."),
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
+  });
+  document.getElementById("nearbyForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const q = document.getElementById("nearbyPlace").value.trim();
+    if (!q) return;
+    say("Looking up " + q + "…");
+    try {
+      const r = await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q=" + encodeURIComponent(q));
+      const [hit] = await r.json();
+      if (!hit) { say("Couldn't find " + q + ". Try a city name or ZIP code."); return; }
+      search(Number(hit.lat), Number(hit.lon), hit.display_name.split(",").slice(0, 2).join(","));
+    } catch (err) { say("The place search isn't answering right now. Try again in a minute."); }
+  });
 }
 
 // 5. Promotions: copy a deal code with one click.
@@ -385,35 +515,37 @@ if (intro && box3d) {
       const { motion, phone, tablet } = ctx.conditions;
       if (!motion) return;   // reduced motion: the CSS already shows the open box, nothing moves
 
-      const CLOSED = phone ? { scale: 1.25, x: 0, y: 0 }
-                   : tablet ? { scale: 1.35, x: 0, y: 0 }
-                   : { scale: 1.35, x: window.innerWidth * 0.27, y: window.innerHeight * 0.05 };
-      const OPEN = phone ? { scale: 1, x: 0, y: 0 } : { scale: 1.05, x: window.innerWidth * 0.12, y: window.innerHeight * 0.02 };
+      // Closed: a massive box running off the edge of the screen. Open: settled, tipped toward you.
+      const vw = window.innerWidth, vh = window.innerHeight;
+      const CLOSED = phone ? { scale: 1.7, x: vw * 0.12, y: vh * 0.06 }
+                   : tablet ? { scale: 1.9, x: vw * 0.18, y: vh * 0.08 }
+                   : { scale: 2.1, x: vw * 0.32, y: vh * 0.22 };
+      const OPEN = phone ? { scale: 1, x: 0, y: 0 } : { scale: 1.05, x: vw * 0.13, y: vh * 0.02 };
 
       gsap.set(".t-closed", { autoAlpha: 1 });
       const tl = gsap.timeline({
         defaults: { ease: "none" },
         scrollTrigger: {
           trigger: intro, start: "top top",
-          end: phone ? "+=200%" : "+=320%",
-          pin: true, scrub: 1, invalidateOnRefresh: true,
-          snap: { snapTo: [0, 1], directional: true, delay: 0.15, duration: { min: 0.4, max: 1.2 }, ease: "power2.inOut" }
+          end: phone ? "+=130%" : "+=180%",
+          pin: true, scrub: 0.6, invalidateOnRefresh: true,
+          snap: { snapTo: [0, 1], directional: true, delay: 0.1, duration: { min: 0.3, max: 0.8 }, ease: "power2.inOut" }
         }
       });
-      tl.fromTo(".t-closed", { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -30, duration: 0.12 }, 0.02)
-        // the camera: the box settles from huge to its place, tips toward you and turns slowly the whole way
-        .fromTo(stage, { scale: CLOSED.scale, x: CLOSED.x, y: CLOSED.y }, { scale: OPEN.scale, x: OPEN.x, y: OPEN.y, duration: 0.5, ease: "power2.inOut" }, 0)
-        .fromTo(box3d, { "--rx": "-16deg", "--ry": "-30deg" }, { "--rx": "-34deg", "--ry": "-44deg", duration: 0.9, ease: "power1.inOut" }, 0)
-        // 1) the long side flaps swing open; the band splits down the middle
-        .fromTo(box3d, { "--o1": 0 }, { "--o1": 1, duration: 0.24, ease: "power2.inOut" }, 0.18)
-        // 2) then the short flaps
-        .fromTo(box3d, { "--o2": 0 }, { "--o2": 1, duration: 0.2, ease: "power2.inOut" }, 0.38)
+      tl.fromTo(".t-closed", { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -30, duration: 0.1 }, 0)
+        // the camera: the box comes in from huge, tips toward you and turns a little
+        .fromTo(stage, { scale: CLOSED.scale, x: CLOSED.x, y: CLOSED.y }, { scale: OPEN.scale, x: OPEN.x, y: OPEN.y, duration: 0.42, ease: "power2.inOut" }, 0)
+        .fromTo(box3d, { "--rx": "-12deg", "--ry": "-16deg" }, { "--rx": "-36deg", "--ry": "-26deg", duration: 0.6, ease: "power1.inOut" }, 0)
+        // 1) the long front and back flaps swing open; the band splits
+        .fromTo(box3d, { "--o1": 0 }, { "--o1": 1, duration: 0.18, ease: "power2.inOut" }, 0.12)
+        // 2) then the short side flaps
+        .fromTo(box3d, { "--o2": 0 }, { "--o2": 1, duration: 0.15, ease: "power2.inOut" }, 0.26)
         // 3) warm light from inside
-        .fromTo(box3d, { "--glow": 0 }, { "--glow": 1, duration: 0.25 }, 0.44)
-        // 4) the items rise one after another, but stay partly inside
-        .fromTo(items, { "--rise": 0 }, { "--rise": 1, duration: 0.26, stagger: 0.05, ease: "back.out(1.4)" }, 0.5)
-        .fromTo(".t-open", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.14 }, 0.74)
-        .to({}, { duration: 0.25 });   // hold the open box before the page moves on
+        .fromTo(box3d, { "--glow": 0 }, { "--glow": 1, duration: 0.2 }, 0.3)
+        // 4) everything inside lifts out of the paper, but stays in the box
+        .fromTo(items, { "--rise": 0 }, { "--rise": 1, duration: 0.2, stagger: 0.025, ease: "back.out(1.5)" }, 0.34)
+        .fromTo(".t-open", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.12 }, 0.5)
+        .to({}, { duration: 0.12 });   // short hold on the open box
     });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
   }
