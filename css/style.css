@@ -988,3 +988,18 @@ a:hover { color: var(--ink); }
 .faq-plans { max-width: 860px; }
 .promo-price { font: 400 clamp(56px, 6vw, 88px)/1 var(--font-grand); margin: var(--space-2) 0 0; color: var(--ink); }
 .promo-media img { width: 100%; object-fit: cover; }
+
+/* Cities page U.S. map (same as the intro draft) */
+.map-canvas { background: var(--bg); border: 1px solid var(--line); }
+.us-map { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+.us-map .nation { fill: #ece3d1; stroke: #b9a888; stroke-width: calc(1.2px * var(--k, 1)); }
+.us-map .states { fill: none; stroke: #d3c5aa; stroke-width: calc(.8px * var(--k, 1)); }
+.us-map .trip { fill: none; stroke: var(--pop); stroke-width: calc(4px * var(--k, 1)); stroke-linecap: round; }
+.us-map .trip--old { stroke: #cdb27a; stroke-width: calc(2.5px * var(--k, 1)); stroke-dasharray: none !important; opacity: .6; }
+.svg-pin { cursor: pointer; }
+.svg-pin-dot { fill: var(--ink); stroke: #fff; stroke-width: 3; transition: fill 200ms; }
+.svg-pin-ring { fill: rgba(209, 166, 74, .18); stroke: var(--pop); stroke-width: 2; opacity: 0; transition: opacity 200ms; }
+.svg-pin-label { font: 600 15px var(--font-body); fill: var(--ink); paint-order: stroke; stroke: #f6f5f1; stroke-width: 4px; }
+.svg-pin:hover .svg-pin-ring, .svg-pin.is-active .svg-pin-ring { opacity: 1; }
+.svg-pin.is-active .svg-pin-dot { fill: var(--pop); }
+.map-canvas { aspect-ratio: 975 / 610; min-height: 0; }
