@@ -75,25 +75,45 @@ if (grid) {
   applyFilters();
 }
 
-// 6. Cities map: choose a city and the map zooms into it with an info card on top;
-//    "See the full box" goes to the details below; arrows glide between cities; x or Escape zooms out.
-const mapLayer = document.getElementById("mapLayer");
-if (mapLayer) {
-  const CITIES = [   // same order as the pins on the map
+// 6. Cities map (Leaflet, a free map library, with OpenStreetMap data).
+//    Choose a city (pin or button) and the map flies to it with an info card on top;
+//    "See the full box" goes to the details below; arrows move between cities; x or Escape zooms out.
+const mapEl = document.getElementById("leafletMap");
+if (mapEl) {
+  const CITIES = [   // same order as the city buttons under the map
     { name: "Ann Arbor", state: "Michigan", when: "This month" },
     { name: "Seattle", state: "Washington", when: "Coming next" },
     { name: "Portland", state: "Maine", when: "Last month" },
     { name: "Austin", state: "Texas", when: "Earlier box" },
     { name: "Santa Fe", state: "New Mexico", when: "Earlier box" }
   ];
-  const ZOOM = 2.4;
-  // Unsplash photo addresses at a given width
   const unsplash = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=70&w=${w}`;
   const unsplashSet = (id) => [480, 800, 1200, 1800].map((w) => `${unsplash(id, w)} ${w}w`).join(", ");
-  const pins = [...document.querySelectorAll(".map-pin")];
+  const buttons = [...document.querySelectorAll(".city-chips .map-pin")];
+  buttons.forEach((b, i) => { CITIES[i].lat = Number(b.dataset.lat); CITIES[i].lng = Number(b.dataset.lng); });
   const card = document.getElementById("mapCard");
   const panel = document.getElementById("cityPanel");
   let current = -1;   // -1 means zoomed out, showing every city
+  let map = null, markers = [], allBounds = null;
+
+  if (window.L) {
+    mapEl.innerHTML = "";
+    map = L.map(mapEl, { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
+    // Light map style that matches the site (CARTO basemap, OpenStreetMap data)
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+      maxZoom: 18, subdomains: "abcd",
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    }).addTo(map);
+    markers = CITIES.map((c, i) => {
+      const icon = L.divIcon({ className: "lf-pin", html: `<span class="pin-dot"></span><span class="lf-label">${c.name}</span>`, iconSize: null, iconAnchor: [9, 9] });
+      return L.marker([c.lat, c.lng], { icon, title: c.name, keyboard: true }).addTo(map).on("click", () => zoomTo(i));
+    });
+    allBounds = L.latLngBounds(CITIES.map((c) => [c.lat, c.lng])).pad(0.18);
+    map.fitBounds(allBounds);
+    window.addEventListener("resize", () => current < 0 && map.fitBounds(allBounds));
+  } else {
+    mapEl.innerHTML = '<p class="map-note note">The map could not load. Use the city buttons below.</p>';
+  }
 
   // Fill the full-details panel below the map
   function fillPanel(i) {
@@ -101,38 +121,36 @@ if (mapLayer) {
     document.getElementById("cityTag").textContent = c.when;
     document.getElementById("cityName").textContent = c.name + ", " + c.state;
     document.getElementById("cityDesc").textContent = "[Description of " + c.name + ".]";
-    // Swap the big city photo (fade out, change, fade back in)
+    document.getElementById("itemTrack").scrollLeft = 0;
     const photo = document.getElementById("cityPhoto");
-    if (photo && pins[i].dataset.photo) {
+    if (photo && buttons[i].dataset.photo) {
       photo.classList.add("is-swapping");
       setTimeout(() => {
-        photo.srcset = unsplashSet(pins[i].dataset.photo);
-        photo.src = unsplash(pins[i].dataset.photo, 1200);
-        photo.alt = pins[i].dataset.alt;
+        photo.srcset = unsplashSet(buttons[i].dataset.photo);
+        photo.src = unsplash(buttons[i].dataset.photo, 1200);
+        photo.alt = buttons[i].dataset.alt;
         photo.classList.remove("is-swapping");
       }, 200);
     }
-    document.getElementById("itemTrack").scrollLeft = 0;
+  }
+
+  function setActive(i) {
+    buttons.forEach((b, j) => { b.classList.toggle("is-active", j === i); b.setAttribute("aria-pressed", String(j === i)); });
+    markers.forEach((m, j) => m.getElement() && m.getElement().classList.toggle("is-active", j === i));
   }
 
   function zoomTo(i) {
     i = (i + CITIES.length) % CITIES.length;
     current = i;
-    const pin = pins[i];
-    const x = parseFloat(pin.style.left), y = parseFloat(pin.style.top);
-    // Scale up, then shift so the chosen city lands in the middle of the map
-    mapLayer.style.transform = `translate(${50 - x * ZOOM}%, ${50 - y * ZOOM}%) scale(${ZOOM})`;
-    mapLayer.style.setProperty("--pin-scale", String(1 / ZOOM));
-    mapLayer.classList.add("is-zoomed");
-    pins.forEach((p, j) => { p.classList.toggle("is-active", j === i); p.setAttribute("aria-pressed", String(j === i)); });
-
     const c = CITIES[i];
+    if (map) map.flyTo([c.lat, c.lng], 11, { duration: reduceMotion ? 0 : 1.4 });
+    setActive(i);
     document.getElementById("mapTag").textContent = c.when;
     document.getElementById("mapName").textContent = c.name;
-    const mp = document.getElementById("mapPhoto");
-    mp.src = unsplash(pin.dataset.photo, 640);
-    mp.alt = pin.dataset.alt;
     document.getElementById("mapDesc").textContent = "[One-line description of " + c.name + "'s box.]";
+    const mp = document.getElementById("mapPhoto");
+    mp.src = unsplash(buttons[i].dataset.photo, 640);
+    mp.alt = buttons[i].dataset.alt;
     card.hidden = false;
     card.classList.add("is-hidden-anim");
     requestAnimationFrame(() => requestAnimationFrame(() => card.classList.remove("is-hidden-anim")));
@@ -141,14 +159,12 @@ if (mapLayer) {
 
   function zoomOut() {
     current = -1;
-    mapLayer.style.transform = "";
-    mapLayer.style.removeProperty("--pin-scale");
-    mapLayer.classList.remove("is-zoomed");
-    pins.forEach((p) => { p.classList.remove("is-active"); p.setAttribute("aria-pressed", "false"); });
+    if (map) map.flyToBounds(allBounds, { duration: reduceMotion ? 0 : 1.2 });
+    setActive(-1);
     card.hidden = true;
   }
 
-  pins.forEach((p) => p.addEventListener("click", () => zoomTo(Number(p.dataset.cityIndex))));
+  buttons.forEach((b, i) => b.addEventListener("click", () => zoomTo(i)));
   document.getElementById("cityPrev").addEventListener("click", () => zoomTo(current < 0 ? CITIES.length - 1 : current - 1));
   document.getElementById("cityNext").addEventListener("click", () => zoomTo(current < 0 ? 0 : current + 1));
   document.getElementById("mapClose").addEventListener("click", zoomOut);
@@ -157,10 +173,149 @@ if (mapLayer) {
     e.preventDefault();
     panel.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   });
+  fillPanel(0);   // start zoomed out; the panel below shows this month's city
+}
 
-  // Start zoomed out; the panel below shows this month's city
-  pins.forEach((p) => { p.classList.remove("is-active"); p.setAttribute("aria-pressed", "false"); });
-  fillPanel(0);
+// 6a. Homepage city slider: the middle city is full size and the others peek in at the sides.
+//     Swipe, drag with the mouse, use the arrows or tabs; every move glides with an ease.
+const reel = document.getElementById("reelTrack");
+if (reel) {
+  const slides = [...reel.children];
+  const tabs = [...document.querySelectorAll(".reel-tab")];
+  let at = 0, anim = 0;
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);   // slow, fast, slow
+  const targetFor = (i) => slides[i].offsetLeft - (reel.clientWidth - slides[i].offsetWidth) / 2;
+
+  // Glide to a slide (our own animation, smoother than the browser's default)
+  function go(i) {
+    at = (i + slides.length) % slides.length;
+    mark(at);
+    const from = reel.scrollLeft, to = targetFor(at);
+    cancelAnimationFrame(anim);
+    if (reduceMotion) { reel.scrollLeft = to; return; }
+    const dur = 750, t0 = performance.now();
+    reel.classList.add("is-dragging");   // turns snapping off while we glide
+    const step = (now) => {
+      const t = Math.min((now - t0) / dur, 1);
+      reel.scrollLeft = from + (to - from) * ease(t);
+      if (t < 1) anim = requestAnimationFrame(step);
+      else { anim = 0; reel.classList.remove("is-dragging"); }
+    };
+    anim = requestAnimationFrame(step);
+  }
+  function mark(i) {
+    at = i;
+    tabs.forEach((t, j) => { t.classList.toggle("is-active", j === i); t.setAttribute("aria-selected", String(j === i)); });
+  }
+
+  // Side cards shrink and fade a little; the closer to the middle, the bigger
+  let ticking = false;
+  function paint() {
+    ticking = false;
+    const mid = reel.scrollLeft + reel.clientWidth / 2;
+    let best = 0, bestD = Infinity;
+    slides.forEach((s, i) => {
+      const d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid) / s.offsetWidth;   // 0 in the middle, 1 one card away
+      if (d < bestD) { bestD = d; best = i; }
+      const k = Math.min(d, 1);
+      s.style.setProperty("--s", (1 - 0.08 * k).toFixed(3));
+      s.style.setProperty("--o", (1 - 0.45 * k).toFixed(3));
+    });
+    if (best !== at && !reel.classList.contains("is-dragging")) mark(best);
+  }
+  reel.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
+  window.addEventListener("resize", () => { reel.scrollLeft = targetFor(at); paint(); });
+
+  // Mouse drag (touch screens already swipe on their own)
+  let down = false, startX = 0, startLeft = 0, moved = 0;
+  reel.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse") return;
+    down = true; moved = 0; startX = e.clientX; startLeft = reel.scrollLeft;
+    cancelAnimationFrame(anim);
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (!down) return;
+    moved = e.clientX - startX;
+    if (Math.abs(moved) > 4) reel.classList.add("is-dragging");
+    reel.scrollLeft = startLeft - moved;
+  });
+  window.addEventListener("pointerup", () => {
+    if (!down) return;
+    down = false;
+    if (Math.abs(moved) > 4) {
+      // a quick flick moves one city; otherwise settle on the nearest
+      const mid = reel.scrollLeft + reel.clientWidth / 2;
+      let near = 0, nd = Infinity;
+      slides.forEach((s, i) => { const d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid); if (d < nd) { nd = d; near = i; } });
+      if (near === at && Math.abs(moved) > 60) near = at + (moved < 0 ? 1 : -1);
+      go(Math.max(0, Math.min(slides.length - 1, near)));
+    } else reel.classList.remove("is-dragging");
+  });
+  // A drag should not count as a click on the link inside a card
+  reel.addEventListener("click", (e) => { if (Math.abs(moved) > 4) { e.preventDefault(); moved = 0; } }, true);
+
+  tabs.forEach((t, i) => t.addEventListener("click", () => go(i)));
+  document.getElementById("reelPrev").addEventListener("click", () => go(at - 1));
+  document.getElementById("reelNext").addEventListener("click", () => go(at + 1));
+  reel.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); go(at + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(at - 1); }
+  });
+  reel.scrollLeft = targetFor(0);
+  paint();
+}
+
+// 5a. Shop cart: add items, change amounts, remove, see the total. Saved in this browser.
+const cartList = document.getElementById("cartList");
+if (cartList) {
+  const KEY = "marlowby-cart";
+  const money = (n) => "$" + n.toFixed(2);
+  let cart = [];
+  try { cart = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { cart = []; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) { /* still works on the page */ } };
+
+  function render() {
+    cartList.innerHTML = "";
+    let sub = 0, count = 0;
+    cart.forEach((item, i) => {
+      sub += item.price * item.qty; count += item.qty;
+      const li = document.createElement("li");
+      li.className = "cart-item";
+      li.innerHTML = `<div class="cart-item-info"><strong></strong><span></span></div>
+        <div class="qty" role="group"><button type="button" class="qty-btn" aria-label="One fewer">&minus;</button><span class="qty-n"></span><button type="button" class="qty-btn" aria-label="One more">+</button></div>
+        <button type="button" class="cart-remove">Remove</button>`;
+      li.querySelector("strong").textContent = item.name;
+      li.querySelector(".cart-item-info span").textContent = item.city + " · " + money(item.price);
+      li.querySelector(".qty-n").textContent = item.qty;
+      const [minus, plus] = li.querySelectorAll(".qty-btn");
+      minus.addEventListener("click", () => { item.qty--; if (item.qty < 1) cart.splice(i, 1); save(); render(); });
+      plus.addEventListener("click", () => { item.qty = Math.min(item.qty + 1, 20); save(); render(); });
+      li.querySelector(".cart-remove").addEventListener("click", () => { cart.splice(i, 1); save(); render(); });
+      cartList.appendChild(li);
+    });
+    document.getElementById("cartEmpty").hidden = cart.length > 0;
+    document.getElementById("cartTotals").hidden = cart.length === 0;
+    document.getElementById("cartSub").textContent = money(sub);
+    document.getElementById("cartTotal").textContent = money(sub);
+    document.getElementById("checkoutBtn").disabled = cart.length === 0;
+    document.getElementById("cartBtn").textContent = "Cart (" + count + ")";
+  }
+
+  document.querySelectorAll(".product .add-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const p = btn.closest(".product");
+      const found = cart.find((x) => x.name === p.dataset.name && x.city === p.dataset.city);
+      if (found) found.qty = Math.min(found.qty + 1, 20);
+      else cart.push({ name: p.dataset.name, city: p.dataset.city, price: Number(p.dataset.price), qty: 1 });
+      save(); render();
+      btn.textContent = "Added";
+      setTimeout(() => (btn.textContent = "Add to cart"), 1200);
+    });
+  });
+  document.getElementById("checkoutBtn").addEventListener("click", () => {
+    document.getElementById("checkoutMsg").textContent = "This is a student project, so no order is placed. Thanks for trying the shop.";
+  });
+  render();
 }
 
 // 8. Reviews: average rating, plus a form that adds a review to the top of the list.

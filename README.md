@@ -13,9 +13,9 @@ BPA Website Design & Development Team project. Live site (when the repository is
 | File | What it is |
 | --- | --- |
 | `index.html` | Homepage: scroll intro (the box opens as you scroll), then a preview of every part of the site |
-| `cities.html` | Interactive U.S. map; click a city or use the arrows to open it |
+| `cities.html` | Real interactive map (Leaflet + OpenStreetMap); click a pin or city button, or use the arrows |
 | `makers.html` | The independent makers behind each box, filtered by city |
-| `shop.html` | Members-only maker shop: seasonal calendar, filters, products, slide-out cart |
+| `shop.html` | Maker shop, open to everyone: seasonal calendar, filters, products, working slide-out cart |
 | `plans.html` | Plan length selector, three plan cards, full comparison table |
 | `about.html` | Story, mission, team, contact |
 | `subscribe.html` | Step-by-step sign-up form with a live order summary |
@@ -41,6 +41,7 @@ BPA Website Design & Development Team project. Live site (when the repository is
 ## Credits (add to Works Cited)
 
 - Bootstrap 5.3 (MIT License), https://getbootstrap.com
+- Leaflet 1.9.4 map library (BSD-2-Clause), https://leafletjs.com; map data OpenStreetMap contributors (ODbL); map style CARTO basemaps
 - GSAP 3.12 and ScrollTrigger (GreenSock standard license, free), https://gsap.com
 - Fonts: Big Shoulders Display, DM Sans, IBM Plex Mono, from Google Fonts (SIL Open Font License)
 - Photos (check each source and license before submitting, and cite the photographer):

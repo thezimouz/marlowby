@@ -229,9 +229,11 @@
       </div>
     </section>
 
-    <!-- 5. CITIES: one full-screen photo per city. Each one slides up over the last as you scroll. -->
-    <div class="city-stack" aria-label="Where the boxes come from">
-      <section class="bleed band city-panel-full" aria-label="Ann Arbor, Michigan">
+    <!-- 5. CITIES: a big photo slider. Swipe, use the arrows, or pick a city from the tabs. -->
+    <section class="city-reel band" aria-labelledby="reelTitle" aria-roledescription="carousel">
+      <div class="container reel-head reveal"><h2 class="mb-0" id="reelTitle">Where the boxes come from</h2><a class="see-more" href="cities.html">Explore the map</a></div>
+      <div class="reel-track" id="reelTrack" tabindex="0">
+      <div class="bleed reel-slide" id="reel-0" role="group" aria-roledescription="slide" aria-label="1 of 5: Ann Arbor, Michigan">
         <div class="photo-bg"><img src="https://images.unsplash.com/photo-1780104959608-c2a441a9cf0d?auto=format&fit=crop&q=70&w=2400" srcset="https://images.unsplash.com/photo-1780104959608-c2a441a9cf0d?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1780104959608-c2a441a9cf0d?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1780104959608-c2a441a9cf0d?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1780104959608-c2a441a9cf0d?auto=format&fit=crop&q=70&w=1800 1800w" sizes="(max-width: 768px) 100vw, 50vw" alt="" loading="lazy" decoding="async"></div>
         <div class="container bleed-inner">
           <div class="bleed-text">
@@ -241,8 +243,8 @@
             <a class="see-more" href="cities.html">See this city</a>
           </div>
         </div>
-      </section>
-      <section class="bleed band city-panel-full" aria-label="Seattle, Washington">
+      </div>
+      <div class="bleed reel-slide" id="reel-1" role="group" aria-roledescription="slide" aria-label="2 of 5: Seattle, Washington">
         <div class="photo-bg"><img src="https://images.unsplash.com/photo-1502175353174-a7a70e73b362?auto=format&fit=crop&q=70&w=2400" srcset="https://images.unsplash.com/photo-1502175353174-a7a70e73b362?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1502175353174-a7a70e73b362?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1502175353174-a7a70e73b362?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1502175353174-a7a70e73b362?auto=format&fit=crop&q=70&w=1800 1800w" sizes="(max-width: 768px) 100vw, 50vw" alt="" loading="lazy" decoding="async"></div>
         <div class="container bleed-inner">
           <div class="bleed-text">
@@ -252,8 +254,8 @@
             <a class="see-more" href="cities.html">See this city</a>
           </div>
         </div>
-      </section>
-      <section class="bleed band city-panel-full" aria-label="Portland, Maine">
+      </div>
+      <div class="bleed reel-slide" id="reel-2" role="group" aria-roledescription="slide" aria-label="3 of 5: Portland, Maine">
         <div class="photo-bg"><img src="https://images.unsplash.com/photo-1582488719899-a2a54cb479fe?auto=format&fit=crop&q=70&w=2400" srcset="https://images.unsplash.com/photo-1582488719899-a2a54cb479fe?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1582488719899-a2a54cb479fe?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1582488719899-a2a54cb479fe?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1582488719899-a2a54cb479fe?auto=format&fit=crop&q=70&w=1800 1800w" sizes="(max-width: 768px) 100vw, 50vw" alt="" loading="lazy" decoding="async"></div>
         <div class="container bleed-inner">
           <div class="bleed-text">
@@ -263,8 +265,8 @@
             <a class="see-more" href="cities.html">See this city</a>
           </div>
         </div>
-      </section>
-      <section class="bleed band city-panel-full" aria-label="Austin, Texas">
+      </div>
+      <div class="bleed reel-slide" id="reel-3" role="group" aria-roledescription="slide" aria-label="4 of 5: Austin, Texas">
         <div class="photo-bg"><img src="https://images.unsplash.com/photo-1557335200-a65f7f032602?auto=format&fit=crop&q=70&w=2400" srcset="https://images.unsplash.com/photo-1557335200-a65f7f032602?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1557335200-a65f7f032602?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1557335200-a65f7f032602?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1557335200-a65f7f032602?auto=format&fit=crop&q=70&w=1800 1800w" sizes="(max-width: 768px) 100vw, 50vw" alt="" loading="lazy" decoding="async"></div>
         <div class="container bleed-inner">
           <div class="bleed-text">
@@ -274,8 +276,8 @@
             <a class="see-more" href="cities.html">See this city</a>
           </div>
         </div>
-      </section>
-      <section class="bleed band city-panel-full" aria-label="Santa Fe, New Mexico">
+      </div>
+      <div class="bleed reel-slide" id="reel-4" role="group" aria-roledescription="slide" aria-label="5 of 5: Santa Fe, New Mexico">
         <div class="photo-bg"><img src="https://images.unsplash.com/photo-1777931407549-86d4771c9063?auto=format&fit=crop&q=70&w=2400" srcset="https://images.unsplash.com/photo-1777931407549-86d4771c9063?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1777931407549-86d4771c9063?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1777931407549-86d4771c9063?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1777931407549-86d4771c9063?auto=format&fit=crop&q=70&w=1800 1800w" sizes="(max-width: 768px) 100vw, 50vw" alt="" loading="lazy" decoding="async"></div>
         <div class="container bleed-inner">
           <div class="bleed-text">
@@ -285,8 +287,13 @@
             <a class="see-more" href="cities.html">See this city</a>
           </div>
         </div>
-      </section>
-    </div>
+      </div>
+      </div>
+      <div class="reel-controls container">
+        <div class="reel-tabs" role="tablist" aria-label="Cities"><button class="reel-tab is-active" type="button" role="tab" data-reel="0" aria-selected="true"><span>01</span>Ann Arbor</button><button class="reel-tab" type="button" role="tab" data-reel="1" aria-selected="false"><span>02</span>Seattle</button><button class="reel-tab" type="button" role="tab" data-reel="2" aria-selected="false"><span>03</span>Portland</button><button class="reel-tab" type="button" role="tab" data-reel="3" aria-selected="false"><span>04</span>Austin</button><button class="reel-tab" type="button" role="tab" data-reel="4" aria-selected="false"><span>05</span>Santa Fe</button></div>
+        <div class="d-flex gap-2"><button class="icon-btn icon-btn--light" type="button" id="reelPrev" aria-label="Previous city">&larr;</button><button class="icon-btn icon-btn--light" type="button" id="reelNext" aria-label="Next city">&rarr;</button></div>
+      </div>
+    </section>
 
     <!-- 6. HOW IT WORKS: full-screen parcel photo, the three steps on a frosted panel -->
     <section class="bleed band bleed--right" aria-labelledby="howTitle">
@@ -335,7 +342,7 @@
           <div class="col-md-4"><a class="photo-card photo-card--wide h-100" href="makers.html"><img src="https://images.unsplash.com/photo-1497219055242-93359eeed651?auto=format&fit=crop&q=70&w=900" srcset="https://images.unsplash.com/photo-1497219055242-93359eeed651?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1497219055242-93359eeed651?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1497219055242-93359eeed651?auto=format&fit=crop&q=70&w=1200 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="A hand guiding a chisel through a block of wood" loading="lazy" decoding="async"><span class="photo-card-label"><span class="tag">[City]</span><strong>[Maker name]</strong></span></a></div>
           <div class="col-md-4"><a class="photo-card photo-card--wide h-100" href="makers.html"><img src="https://images.unsplash.com/photo-1571091799989-e88304d6aed3?auto=format&fit=crop&q=70&w=900" srcset="https://images.unsplash.com/photo-1571091799989-e88304d6aed3?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1571091799989-e88304d6aed3?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1571091799989-e88304d6aed3?auto=format&fit=crop&q=70&w=1200 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="Squares of dark chocolate beside cocoa powder" loading="lazy" decoding="async"><span class="photo-card-label"><span class="tag">[City]</span><strong>[Maker name]</strong></span></a></div>
           <div class="col-md-4 d-flex flex-column justify-content-center">
-            <p class="tag mb-2">Members only</p>
+            <p class="tag mb-2">Maker shop</p>
             <p class="lede">[One line about the maker shop and the holiday calendar.]</p>
             <a class="z-btn z-btn--pop align-self-start" href="shop.html">Visit the shop</a>
           </div>
