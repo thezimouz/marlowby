@@ -36,45 +36,6 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
 const yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-// 5. Shop: search, filter by city and category, sort by price.
-const grid = document.getElementById("productGrid");
-if (grid) {
-  const search = document.getElementById("fSearch");
-  const city = document.getElementById("fCity");
-  const cat = document.getElementById("fCat");
-  const sort = document.getElementById("fSort");
-  const count = document.getElementById("shopCount");
-  const empty = document.getElementById("shopEmpty");
-  const products = [...grid.querySelectorAll(".product")];
-  products.forEach((el, i) => (el.dataset.order = i));   // remember "Featured" order
-
-  function applyFilters() {
-    const q = search.value.trim().toLowerCase();
-    let shown = 0;
-    products.forEach((el) => {
-      const match = (!city.value || el.dataset.city === city.value) &&
-                    (!cat.value || el.dataset.cat === cat.value) &&
-                    (!q || el.textContent.toLowerCase().includes(q));
-      el.hidden = !match;
-      if (match) { shown++; el.classList.add("is-visible"); }
-    });
-    const by = sort.value;
-    [...products]
-      .sort((a, b) => by === "low" ? a.dataset.price - b.dataset.price
-                    : by === "high" ? b.dataset.price - a.dataset.price
-                    : a.dataset.order - b.dataset.order)
-      .forEach((el) => grid.appendChild(el));
-    count.textContent = shown + (shown === 1 ? " product" : " products");
-    empty.hidden = shown !== 0;
-  }
-  [search, city, cat, sort].forEach((el) => el.addEventListener("input", applyFilters));
-  document.getElementById("shopFilters").addEventListener("submit", (e) => e.preventDefault());
-  document.getElementById("shopClear").addEventListener("click", () => {
-    search.value = ""; city.value = ""; cat.value = ""; sort.value = "featured"; applyFilters();
-  });
-  applyFilters();
-}
-
 // 6. Cities map (Leaflet, a free map library, with OpenStreetMap data).
 //    Choose a city (pin or button) and the map flies to it with an info card on top;
 //    "See the full box" goes to the details below; arrows move between cities; x or Escape zooms out.
@@ -265,57 +226,46 @@ if (reel) {
   paint();
 }
 
-// 5a. Shop cart: add items, change amounts, remove, see the total. Saved in this browser.
-const cartList = document.getElementById("cartList");
-if (cartList) {
-  const KEY = "marlowby-cart";
-  const money = (n) => "$" + n.toFixed(2);
-  let cart = [];
-  try { cart = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { cart = []; }
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) { /* still works on the page */ } };
+// 5. Promotions: copy a deal code with one click.
+document.querySelectorAll(".copy-btn").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(btn.dataset.code); btn.textContent = "Copied"; }
+    catch (e) { btn.textContent = btn.dataset.code; }   // clipboard blocked: show the code to copy by hand
+    setTimeout(() => (btn.textContent = "Copy code"), 1600);
+  });
+});
 
-  function render() {
-    cartList.innerHTML = "";
-    let sub = 0, count = 0;
-    cart.forEach((item, i) => {
-      sub += item.price * item.qty; count += item.qty;
-      const li = document.createElement("li");
-      li.className = "cart-item";
-      li.innerHTML = `<div class="cart-item-info"><strong></strong><span></span></div>
-        <div class="qty" role="group"><button type="button" class="qty-btn" aria-label="One fewer">&minus;</button><span class="qty-n"></span><button type="button" class="qty-btn" aria-label="One more">+</button></div>
-        <button type="button" class="cart-remove">Remove</button>`;
-      li.querySelector("strong").textContent = item.name;
-      li.querySelector(".cart-item-info span").textContent = item.city + " · " + money(item.price);
-      li.querySelector(".qty-n").textContent = item.qty;
-      const [minus, plus] = li.querySelectorAll(".qty-btn");
-      minus.addEventListener("click", () => { item.qty--; if (item.qty < 1) cart.splice(i, 1); save(); render(); });
-      plus.addEventListener("click", () => { item.qty = Math.min(item.qty + 1, 20); save(); render(); });
-      li.querySelector(".cart-remove").addEventListener("click", () => { cart.splice(i, 1); save(); render(); });
-      cartList.appendChild(li);
-    });
-    document.getElementById("cartEmpty").hidden = cart.length > 0;
-    document.getElementById("cartTotals").hidden = cart.length === 0;
-    document.getElementById("cartSub").textContent = money(sub);
-    document.getElementById("cartTotal").textContent = money(sub);
-    document.getElementById("checkoutBtn").disabled = cart.length === 0;
-    document.getElementById("cartBtn").textContent = "Cart (" + count + ")";
-  }
+// 5a. Holiday calendar: 24 doors. In December, a door opens on its own day (Dec 1 = door 1).
+//     The rest of the year it's a preview, so every door can be opened. Opened doors are remembered.
+const calendar = document.getElementById("calendar");
+if (calendar) {
+  const KEY = "marlowby-calendar";
+  const now = new Date();
+  const isDecember = now.getMonth() === 11;
+  const today = isDecember ? now.getDate() : 24;
+  let opened = [];
+  try { opened = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { opened = []; }
+  const note = document.getElementById("calendarNote");
+  const msg = document.getElementById("calendarMsg");
+  note.textContent = isDecember ? "Door " + Math.min(today, 24) + " opens today." : "Preview: in December, one door opens each day.";
 
-  document.querySelectorAll(".product .add-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const p = btn.closest(".product");
-      const found = cart.find((x) => x.name === p.dataset.name && x.city === p.dataset.city);
-      if (found) found.qty = Math.min(found.qty + 1, 20);
-      else cart.push({ name: p.dataset.name, city: p.dataset.city, price: Number(p.dataset.price), qty: 1 });
-      save(); render();
-      btn.textContent = "Added";
-      setTimeout(() => (btn.textContent = "Add to cart"), 1200);
+  calendar.querySelectorAll(".door").forEach((door) => {
+    const day = Number(door.dataset.day);
+    if (day <= today) door.classList.add("is-ready");
+    if (opened.includes(day)) { door.classList.add("is-open"); door.setAttribute("aria-pressed", "true"); }
+    door.addEventListener("click", () => {
+      if (day > today) {
+        msg.textContent = "Door " + day + " opens on December " + day + ".";
+        door.classList.remove("is-shake"); void door.offsetWidth; door.classList.add("is-shake");
+        return;
+      }
+      const open = door.classList.toggle("is-open");
+      door.setAttribute("aria-pressed", String(open));
+      opened = open ? [...new Set([...opened, day])] : opened.filter((d) => d !== day);
+      try { localStorage.setItem(KEY, JSON.stringify(opened)); } catch (e) { /* still works on the page */ }
+      msg.textContent = open ? "Day " + day + ": [treat from a maker]." : "";
     });
   });
-  document.getElementById("checkoutBtn").addEventListener("click", () => {
-    document.getElementById("checkoutMsg").textContent = "This is a student project, so no order is placed. Thanks for trying the shop.";
-  });
-  render();
 }
 
 // 8. Reviews: average rating, plus a form that adds a review to the top of the list.
@@ -414,70 +364,57 @@ if (document.body.classList.contains("nav-overlay")) {
   }
 }
 
-// 4. Homepage intro: the box opens as you scroll (uses the GSAP library, loaded on index.html only).
+// 4. Homepage intro: a huge sealed box. Scrolling opens it in stages:
+//    the two long flaps swing out (the band splits), then the two short flaps,
+//    light comes up from inside, and the items rise until they peek out of the top.
+//    Uses GSAP + ScrollTrigger (loaded on index.html only). Scrolling up closes it again.
 const intro = document.querySelector(".intro");
-const lid = document.getElementById("lid");
-const OPEN_LID_ATTR = "translate(-8 -48) rotate(-9 56 188)";   // finished lid position
+const box3d = document.querySelector(".b3-box");
 
-if (intro && lid) {
+if (intro && box3d) {
+  const stage = document.querySelector(".b3-stage");
+  const items = [...document.querySelectorAll(".b3-item")];
   if (window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
     const mm = gsap.matchMedia();
-
     mm.add({
       motion: "(prefers-reduced-motion: no-preference)",
       phone: "(max-width: 640px)",
       tablet: "(min-width: 641px) and (max-width: 1024px)"
     }, (ctx) => {
       const { motion, phone, tablet } = ctx.conditions;
+      if (!motion) return;   // reduced motion: the CSS already shows the open box, nothing moves
 
-      // Reduced motion: no animation, just the finished open box
-      if (!motion) {
-        lid.setAttribute("transform", OPEN_LID_ATTR);
-        return () => lid.removeAttribute("transform");
-      }
-
-      // Items fly out of the mouth of the box. Measure the wrapper, which never scales.
-      const wrap = intro.querySelector(".box-wrap");
-      const mouth = () => { const r = wrap.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height * 0.35 }; };
-      const delta = (inner, axis) => {
-        const r = inner.parentNode.getBoundingClientRect(), m = mouth();
-        return axis === "x" ? m.x - (r.left + r.width / 2) : m.y - (r.top + r.height / 2);
-      };
-      const navH = () => document.body.classList.contains("nav-overlay") ? 0 : (document.querySelector(".site-nav") || { offsetHeight: 0 }).offsetHeight;
-      const CLOSED_SCALE = phone ? 2.6 : tablet ? 1.5 : 2.1;   // how big the box starts
-      const CLOSED_X = phone || tablet ? 0 : "22vw";             // computers: box starts on the right, beside the text
+      const CLOSED = phone ? { scale: 1.25, x: 0, y: 0 }
+                   : tablet ? { scale: 1.35, x: 0, y: 0 }
+                   : { scale: 1.35, x: window.innerWidth * 0.27, y: window.innerHeight * 0.05 };
+      const OPEN = phone ? { scale: 1, x: 0, y: 0 } : { scale: 1.05, x: window.innerWidth * 0.12, y: window.innerHeight * 0.02 };
 
       gsap.set(".t-closed", { autoAlpha: 1 });
-
-      // Scrolling drives the animation both ways (down opens, up closes).
-      // fromTo is used everywhere so the end states survive page refreshes.
       const tl = gsap.timeline({
         defaults: { ease: "none" },
         scrollTrigger: {
-          trigger: intro, start: () => "top " + navH() + "px",
-          end: phone ? "+=150%" : tablet ? "+=200%" : "+=260%",
-          pin: true, scrub: 0.6, invalidateOnRefresh: true,
-          // When you stop scrolling inside the intro, finish the motion in the direction you were
-          // going, so the box never rests half open
-          snap: { snapTo: [0, 1], directional: true, delay: 0.15, duration: { min: 0.3, max: 0.9 }, ease: "power1.inOut" }
+          trigger: intro, start: "top top",
+          end: phone ? "+=200%" : "+=320%",
+          pin: true, scrub: 1, invalidateOnRefresh: true,
+          snap: { snapTo: [0, 1], directional: true, delay: 0.15, duration: { min: 0.4, max: 1.2 }, ease: "power2.inOut" }
         }
       });
-      tl.fromTo(".t-closed", { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -24, duration: 0.15 }, 0.02)
-        .fromTo(".box", { scale: CLOSED_SCALE, x: CLOSED_X, transformOrigin: "50% 100%" }, { scale: 1, x: 0, duration: 0.3, ease: "power1.inOut" }, 0.04)
-        .fromTo(lid, { x: 0, y: 0, rotation: 0, transformOrigin: "0% 100%" },
-                     { x: -8, y: -48, rotation: -9, transformOrigin: "0% 100%", duration: 0.22, ease: "power2.out" }, 0.22)
-        .fromTo(".intro .item-inner",
-          { x: (i, el) => delta(el, "x"), y: (i, el) => delta(el, "y"), scale: 0.25, rotation: (i) => (i % 2 ? 18 : -18), autoAlpha: 0 },
-          { x: 0, y: 0, scale: 1, rotation: 0, autoAlpha: 1, duration: 0.33, stagger: 0.07, ease: "power2.out" }, 0.36)
-        .fromTo(".t-open", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.14 }, 0.6)
-        .to({}, { duration: 0.3 });   // hold the open state before the page moves on
+      tl.fromTo(".t-closed", { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -30, duration: 0.12 }, 0.02)
+        // the camera: the box settles from huge to its place, tips toward you and turns slowly the whole way
+        .fromTo(stage, { scale: CLOSED.scale, x: CLOSED.x, y: CLOSED.y }, { scale: OPEN.scale, x: OPEN.x, y: OPEN.y, duration: 0.5, ease: "power2.inOut" }, 0)
+        .fromTo(box3d, { "--rx": "-16deg", "--ry": "-30deg" }, { "--rx": "-34deg", "--ry": "-44deg", duration: 0.9, ease: "power1.inOut" }, 0)
+        // 1) the long side flaps swing open; the band splits down the middle
+        .fromTo(box3d, { "--o1": 0 }, { "--o1": 1, duration: 0.24, ease: "power2.inOut" }, 0.18)
+        // 2) then the short flaps
+        .fromTo(box3d, { "--o2": 0 }, { "--o2": 1, duration: 0.2, ease: "power2.inOut" }, 0.38)
+        // 3) warm light from inside
+        .fromTo(box3d, { "--glow": 0 }, { "--glow": 1, duration: 0.25 }, 0.44)
+        // 4) the items rise one after another, but stay partly inside
+        .fromTo(items, { "--rise": 0 }, { "--rise": 1, duration: 0.26, stagger: 0.05, ease: "back.out(1.4)" }, 0.5)
+        .fromTo(".t-open", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.14 }, 0.74)
+        .to({}, { duration: 0.25 });   // hold the open box before the page moves on
     });
-
-    // The headline font changes the layout once it loads, so measure again
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
-  } else {
-    // Library didn't load: show the finished state
-    lid.setAttribute("transform", OPEN_LID_ATTR);
   }
 }

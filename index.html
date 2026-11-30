@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&amp;display=swap" rel="stylesheet">
   <!-- Bootstrap (layout grid, side menu, accordion) -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="icon" href="images/logo-mark.svg" type="image/svg+xml">
@@ -39,7 +40,7 @@
           <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
             <li class="nav-item"><a class="nav-link" href="cities.html">Cities</a></li>
             <li class="nav-item"><a class="nav-link" href="makers.html">Makers</a></li>
-            <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+            <li class="nav-item"><a class="nav-link" href="promotions.html">Promotions</a></li>
             <li class="nav-item"><a class="nav-link" href="plans.html">Plans</a></li>
             <li class="nav-item"><a class="nav-link" href="reviews.html">Reviews</a></li>
             <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
@@ -69,45 +70,18 @@
           </div>
         </div>
 
-      <!-- The box: shaded faces, a lid with a rim, a satin ribbon and a gold seal; the inside shows when the lid lifts -->
-      <div class="box-wrap">
-      <svg class="box" viewBox="40 40 240 245" role="img" aria-label="A Marlowby gift box">
-        <defs>
-          <filter id="blur8" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
-          <linearGradient id="gLeft" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="st-left-a"/><stop offset="1" class="st-left-b"/></linearGradient>
-          <linearGradient id="gRight" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="st-right-a"/><stop offset="1" class="st-right-b"/></linearGradient>
-          <linearGradient id="gTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="st-top-a"/><stop offset="1" class="st-top-b"/></linearGradient>
-          <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d58a"/><stop offset=".45" class="st-pop"/><stop offset="1" stop-color="#8a6420"/></linearGradient>
-          <linearGradient id="gGoldH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3d58a"/><stop offset=".5" class="st-pop"/><stop offset="1" stop-color="#8a6420"/></linearGradient>
-          <radialGradient id="gInside" cx=".5" cy=".3" r=".8"><stop offset="0" class="st-in-a"/><stop offset="1" stop-color="#050608"/></radialGradient>
-        </defs>
-        <path d="M60 246 L162 284 L270 244 L168 206 Z" fill="#000" opacity=".4" filter="url(#blur8)"/>
-        <path d="M58 150 L160 188 L160 274 L58 236 Z" fill="url(#gLeft)"/>
-        <path d="M160 188 L262 150 L262 236 L160 274 Z" fill="url(#gRight)"/>
-        <path d="M58 150 L160 112 L262 150 L160 188 Z" fill="url(#gInside)"/>
-        <path d="M74 150 L160 120 L246 150 L160 180 Z" class="tissue"/>
-        <path d="M96 146 L150 132 M120 160 L196 136 M150 172 L226 148" class="tissue-fold"/>
-        <path d="M104 167 L120 173 L120 259 L104 253 Z" fill="url(#gGold)"/>
-        <path d="M104 167 L104 253" stroke="#fff" stroke-opacity=".35" stroke-width="1"/>
-        <text class="box-brand" transform="matrix(1 -0.3725 0 1 160 188)" x="51" y="50" text-anchor="middle">MARLOWBY</text>
-        <path d="M160 188 L160 274" stroke="#fff" stroke-opacity=".18" stroke-width="1.2"/>
-        <g id="lid">
-          <path d="M56 136 L160 174 L160 188 L56 150 Z" fill="url(#gLeft)"/>
-          <path d="M160 174 L264 136 L264 150 L160 188 Z" fill="url(#gRight)"/>
-          <path d="M56 136 L160 98 L264 136 L160 174 Z" fill="url(#gTop)"/>
-          <path d="M56 136 L160 174 L264 136" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1"/>
-          <path d="M104 153.5 L120 159.4 L120 173.4 L104 167.5 Z" fill="url(#gGold)"/>
-          <path d="M104 153.5 L120 159.4 L224 121.4 L208 115.5 Z" fill="url(#gGoldH)"/>
-          <ellipse cx="161.5" cy="139" rx="19" ry="8" fill="#000" opacity=".25"/>
-          <ellipse cx="160" cy="137" rx="19" ry="8" fill="url(#gGold)"/>
-          <ellipse cx="160" cy="137" rx="14" ry="5.6" fill="none" stroke="#7a5a17" stroke-opacity=".6" stroke-width=".8"/>
-          <text class="seal" x="160" y="144" text-anchor="middle" transform="translate(0 137) scale(1 .5) translate(0 -137)">M</text>
-        </g>
-      </svg>
-      </div>
-
-      <!-- Stand-in products by category; replace with the real items and the graphics person's artwork -->
-      <div class="item i1"><div class="item-inner">
+        <!-- THE BOX (3D, built from flat panels; css "3D box", js/main.js section 4) -->
+        <div class="b3-scene" aria-hidden="true">
+          <svg width="0" height="0" style="position:absolute"><defs>
+            <linearGradient id="sealBrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc96"/><stop offset=".5" stop-color="#d1a64a"/><stop offset="1" stop-color="#8f6620"/></linearGradient>
+          </defs></svg>
+          <div class="b3-stage">
+            <div class="b3-box">
+              <div class="b3-glow"></div>
+              <!-- inside walls and floor (seen once the top opens) -->
+              <div class="b3 in in-back"></div><div class="b3 in in-left"></div><div class="b3 in in-right"></div><div class="b3 in in-front"></div><div class="b3 in in-floor"></div>
+              <!-- items waiting inside -->
+          <div class="b3-item" style="--x:-0.27;--z:0.08;--h:0.55"><div class="b3-rise"><div class="b3-face">
         <svg viewBox="0 0 100 110" aria-hidden="true">
           <defs>
             <linearGradient id="jarG" x1="0" x2="1"><stop offset="0" stop-color="#5e0f1c"/><stop offset=".35" stop-color="#a3273a"/><stop offset=".7" stop-color="#8a1c2e"/><stop offset="1" stop-color="#4a0a15"/></linearGradient>
@@ -123,8 +97,8 @@
           <rect x="27" y="16" width="46" height="14" rx="2" fill="url(#capG)"/>
           <path d="M31 17 V29 M36 17 V29 M41 17 V29 M46 17 V29 M51 17 V29 M56 17 V29 M61 17 V29 M66 17 V29" stroke="#6d5016" stroke-opacity=".35" stroke-width=".8"/>
         </svg>
-        <span class="cat">Food</span><span class="from">Local pantry item</span></div></div>
-      <div class="item i2"><div class="item-inner">
+        <span class="cat">Food</span><span class="from">Local pantry item</span></div></div></div>
+          <div class="b3-item" style="--x:-0.13;--z:-0.15;--h:0.68"><div class="b3-rise"><div class="b3-face">
         <svg viewBox="0 0 100 110" aria-hidden="true">
           <defs><linearGradient id="bagG" x1="0" x2="1"><stop offset="0" stop-color="#9c7448"/><stop offset=".4" stop-color="#cfa979"/><stop offset="1" stop-color="#8a6439"/></linearGradient></defs>
           <ellipse cx="50" cy="103" rx="30" ry="5" opacity=".18"/>
@@ -140,8 +114,8 @@
           <text x="50" y="74" text-anchor="middle" class="lbl-t lbl-dark">ROAST</text>
           <text x="50" y="79.5" text-anchor="middle" class="lbl-s">whole bean</text>
         </svg>
-        <span class="cat">Drink</span><span class="from">Small-batch roast</span></div></div>
-      <div class="item i3"><div class="item-inner">
+        <span class="cat">Drink</span><span class="from">Small-batch roast</span></div></div></div>
+          <div class="b3-item" style="--x:0.01;--z:0.12;--h:0.6"><div class="b3-rise"><div class="b3-face">
         <svg viewBox="0 0 100 110" aria-hidden="true">
           <ellipse cx="50" cy="104" rx="34" ry="5" opacity=".18"/>
           <rect x="14" y="16" width="72" height="86" rx="1.5" fill="#2a2621"/>
@@ -153,8 +127,8 @@
           <path d="M44 56 h2 M44 61 h2 M57 66 h2 M62 60 h2 M33 63 h2" stroke="#fff" stroke-opacity=".7" stroke-width="1.4"/>
           <rect x="14" y="16" width="72" height="86" rx="1.5" fill="none" stroke="#fff" stroke-opacity=".14"/>
         </svg>
-        <span class="cat">Art print</span><span class="from">Local artist</span></div></div>
-      <div class="item i4"><div class="item-inner">
+        <span class="cat">Art print</span><span class="from">Local artist</span></div></div></div>
+          <div class="b3-item" style="--x:0.15;--z:-0.12;--h:0.72"><div class="b3-rise"><div class="b3-face">
         <svg viewBox="0 0 100 110" aria-hidden="true">
           <defs>
             <linearGradient id="mugG" x1="0" x2="1"><stop offset="0" stop-color="#cfc6b6"/><stop offset=".4" stop-color="#f3eee4"/><stop offset="1" stop-color="#b6ab98"/></linearGradient>
@@ -169,8 +143,8 @@
           <ellipse cx="46" cy="30" rx="26" ry="6" fill="none" stroke="url(#glazeG)" stroke-width="2"/>
           <path d="M28 56 Q27 72 29 88" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round" fill="none"/>
         </svg>
-        <span class="cat">Handmade</span><span class="from">Hand-thrown mug</span></div></div>
-      <div class="item i5"><div class="item-inner">
+        <span class="cat">Handmade</span><span class="from">Hand-thrown mug</span></div></div></div>
+          <div class="b3-item" style="--x:0.28;--z:0.14;--h:0.52"><div class="b3-rise"><div class="b3-face">
         <svg viewBox="0 0 100 110" aria-hidden="true">
           <defs>
             <linearGradient id="ambG" x1="0" x2="1"><stop offset="0" stop-color="#6b3a0e"/><stop offset=".4" stop-color="#c47a2c"/><stop offset="1" stop-color="#5e320b"/></linearGradient>
@@ -188,7 +162,35 @@
           <path d="M50 40 V30" stroke="#2a2a2a" stroke-width="1.4"/>
           <path class="flame" d="M50 12 C56 20 55 28 50 30 C45 28 44 20 50 12 Z" fill="url(#flameG)"/>
         </svg>
-        <span class="cat">Home</span><span class="from">Poured candle</span></div></div>
+        <span class="cat">Home</span><span class="from">Poured candle</span></div></div></div>
+              <!-- outside walls -->
+              <div class="b3 wall w-back"></div>
+              <div class="b3 wall w-left"><svg class="side-logo" viewBox="0 0 200 150" aria-hidden="true">
+            <circle cx="100" cy="52" r="34" fill="url(#sealBrass)" stroke="#1a1408" stroke-width="3"/>
+            <circle cx="100" cy="52" r="27" fill="none" stroke="#6b4c12" stroke-width="1.2" stroke-dasharray="2 3"/>
+            <path d="M84 69 V36 L100 56 L116 36 V69" fill="none" stroke="#3d2b08" stroke-width="6" stroke-linejoin="miter"/>
+            <text x="100" y="122" text-anchor="middle" class="side-word">MARLOWBY</text>
+            <text x="100" y="143" text-anchor="middle" class="side-tag">EXPLORE YOUR CITY</text>
+          </svg></div>
+              <div class="b3 wall w-right"><svg class="side-logo" viewBox="0 0 200 150" aria-hidden="true">
+            <circle cx="100" cy="52" r="34" fill="url(#sealBrass)" stroke="#1a1408" stroke-width="3"/>
+            <circle cx="100" cy="52" r="27" fill="none" stroke="#6b4c12" stroke-width="1.2" stroke-dasharray="2 3"/>
+            <path d="M84 69 V36 L100 56 L116 36 V69" fill="none" stroke="#3d2b08" stroke-width="6" stroke-linejoin="miter"/>
+            <text x="100" y="122" text-anchor="middle" class="side-word">MARLOWBY</text>
+            <text x="100" y="143" text-anchor="middle" class="side-tag">EXPLORE YOUR CITY</text>
+          </svg></div>
+              <div class="b3 wall w-front"><span class="tape tape--down"></span></div>
+              <div class="b3 wall w-bottom"></div>
+              <!-- the top: two long flaps meet in the middle under the band; two short flaps sit underneath -->
+              <div class="b3-top">
+                <div class="flap flap-f"></div><div class="flap flap-b"></div>
+                <div class="flap flap-l"><span class="tape tape--half tape--l"></span></div>
+                <div class="flap flap-r"><span class="tape tape--half tape--r"></span></div>
+              </div>
+            </div>
+            <div class="b3-shadow"></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -217,14 +219,14 @@
       <div class="container">
         <div class="section-head reveal">
           <h2>In the Ann Arbor box</h2>
-          <a class="see-more" href="shop.html">Visit the maker shop</a>
+          <a class="see-more" href="cities.html">See the whole box</a>
         </div>
         <!-- 4. PRODUCTS: photo cards, like a shop's best sellers -->
         <div class="row g-4" data-stagger>
-          <div class="col-6 col-lg-3"><a class="product-card" href="shop.html"><span class="product-card-media"><img src="https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&q=70&w=800" srcset="https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&q=70&w=1200 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="A glass jar of golden honey" loading="lazy" decoding="async"><span class="badge-chip">Food</span></span><span class="product-card-row"><strong>[Item name]</strong><span>[Maker]</span></span></a></div>
-          <div class="col-6 col-lg-3"><a class="product-card" href="shop.html"><span class="product-card-media"><img src="https://images.unsplash.com/photo-1524350876685-274059332603?auto=format&fit=crop&q=70&w=800" srcset="https://images.unsplash.com/photo-1524350876685-274059332603?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1524350876685-274059332603?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1524350876685-274059332603?auto=format&fit=crop&q=70&w=1200 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="Roasted coffee beans in a burlap sack" loading="lazy" decoding="async"><span class="badge-chip">Drinks</span></span><span class="product-card-row"><strong>[Item name]</strong><span>[Maker]</span></span></a></div>
-          <div class="col-6 col-lg-3"><a class="product-card" href="shop.html"><span class="product-card-media"><img src="https://images.unsplash.com/photo-1604249180474-3ebaf8747373?auto=format&fit=crop&q=70&w=800" srcset="https://images.unsplash.com/photo-1604249180474-3ebaf8747373?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1604249180474-3ebaf8747373?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1604249180474-3ebaf8747373?auto=format&fit=crop&q=70&w=1200 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="Handmade ceramic bowls on a wooden table" loading="lazy" decoding="async"><span class="badge-chip">Handmade</span></span><span class="product-card-row"><strong>[Item name]</strong><span>[Maker]</span></span></a></div>
-          <div class="col-6 col-lg-3"><a class="product-card" href="shop.html"><span class="product-card-media"><img src="https://images.unsplash.com/photo-1720029106261-0d0396bb270d?auto=format&fit=crop&q=70&w=800" srcset="https://images.unsplash.com/photo-1720029106261-0d0396bb270d?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1720029106261-0d0396bb270d?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1720029106261-0d0396bb270d?auto=format&fit=crop&q=70&w=1200 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="A pile of dark chocolate pieces with nuts" loading="lazy" decoding="async"><span class="badge-chip">Food</span></span><span class="product-card-row"><strong>[Item name]</strong><span>[Maker]</span></span></a></div>
+          <div class="col-6 col-lg-3"><a class="product-card" href="cities.html"><span class="product-card-media"><img src="https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&q=70&w=800" srcset="https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&q=70&w=1200 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="A glass jar of golden honey" loading="lazy" decoding="async"><span class="badge-chip">Food</span></span><span class="product-card-row"><strong>[Item name]</strong><span>[Maker]</span></span></a></div>
+          <div class="col-6 col-lg-3"><a class="product-card" href="cities.html"><span class="product-card-media"><img src="https://images.unsplash.com/photo-1524350876685-274059332603?auto=format&fit=crop&q=70&w=800" srcset="https://images.unsplash.com/photo-1524350876685-274059332603?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1524350876685-274059332603?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1524350876685-274059332603?auto=format&fit=crop&q=70&w=1200 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="Roasted coffee beans in a burlap sack" loading="lazy" decoding="async"><span class="badge-chip">Drinks</span></span><span class="product-card-row"><strong>[Item name]</strong><span>[Maker]</span></span></a></div>
+          <div class="col-6 col-lg-3"><a class="product-card" href="cities.html"><span class="product-card-media"><img src="https://images.unsplash.com/photo-1604249180474-3ebaf8747373?auto=format&fit=crop&q=70&w=800" srcset="https://images.unsplash.com/photo-1604249180474-3ebaf8747373?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1604249180474-3ebaf8747373?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1604249180474-3ebaf8747373?auto=format&fit=crop&q=70&w=1200 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="Handmade ceramic bowls on a wooden table" loading="lazy" decoding="async"><span class="badge-chip">Handmade</span></span><span class="product-card-row"><strong>[Item name]</strong><span>[Maker]</span></span></a></div>
+          <div class="col-6 col-lg-3"><a class="product-card" href="cities.html"><span class="product-card-media"><img src="https://images.unsplash.com/photo-1720029106261-0d0396bb270d?auto=format&fit=crop&q=70&w=800" srcset="https://images.unsplash.com/photo-1720029106261-0d0396bb270d?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1720029106261-0d0396bb270d?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1720029106261-0d0396bb270d?auto=format&fit=crop&q=70&w=1200 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="A pile of dark chocolate pieces with nuts" loading="lazy" decoding="async"><span class="badge-chip">Food</span></span><span class="product-card-row"><strong>[Item name]</strong><span>[Maker]</span></span></a></div>
         </div>
       </div>
     </section>
@@ -323,7 +325,7 @@
       </div>
     </section>
 
-    <!-- 8. MAKERS: full-screen photo of one maker at work, two more beside the shop link -->
+    <!-- 8. MAKERS: full-screen photo of one maker at work, two more beside the promotions link -->
     <section class="bleed band" aria-labelledby="makersTitle">
       <div class="photo-bg"><img src="https://images.unsplash.com/photo-1468322638156-074863f9362e?auto=format&fit=crop&q=70&w=2400" srcset="https://images.unsplash.com/photo-1468322638156-074863f9362e?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1468322638156-074863f9362e?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1468322638156-074863f9362e?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1468322638156-074863f9362e?auto=format&fit=crop&q=70&w=1800 1800w" sizes="(max-width: 768px) 100vw, 50vw" alt="" loading="lazy" decoding="async"></div>
       <div class="container bleed-inner">
@@ -342,9 +344,9 @@
           <div class="col-md-4"><a class="photo-card photo-card--wide h-100" href="makers.html"><img src="https://images.unsplash.com/photo-1497219055242-93359eeed651?auto=format&fit=crop&q=70&w=900" srcset="https://images.unsplash.com/photo-1497219055242-93359eeed651?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1497219055242-93359eeed651?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1497219055242-93359eeed651?auto=format&fit=crop&q=70&w=1200 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="A hand guiding a chisel through a block of wood" loading="lazy" decoding="async"><span class="photo-card-label"><span class="tag">[City]</span><strong>[Maker name]</strong></span></a></div>
           <div class="col-md-4"><a class="photo-card photo-card--wide h-100" href="makers.html"><img src="https://images.unsplash.com/photo-1571091799989-e88304d6aed3?auto=format&fit=crop&q=70&w=900" srcset="https://images.unsplash.com/photo-1571091799989-e88304d6aed3?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1571091799989-e88304d6aed3?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1571091799989-e88304d6aed3?auto=format&fit=crop&q=70&w=1200 1200w" sizes="(max-width: 768px) 100vw, 50vw" alt="Squares of dark chocolate beside cocoa powder" loading="lazy" decoding="async"><span class="photo-card-label"><span class="tag">[City]</span><strong>[Maker name]</strong></span></a></div>
           <div class="col-md-4 d-flex flex-column justify-content-center">
-            <p class="tag mb-2">Maker shop</p>
-            <p class="lede">[One line about the maker shop and the holiday calendar.]</p>
-            <a class="z-btn z-btn--pop align-self-start" href="shop.html">Visit the shop</a>
+            <p class="tag mb-2">Promotions</p>
+            <p class="lede">[One line: the holiday calendar is open, plus buy one, gift one.]</p>
+            <a class="z-btn z-btn--pop align-self-start" href="promotions.html">See the deals</a>
           </div>
         </div>
       </div>
@@ -387,7 +389,7 @@
         </div>
         <div class="col-6 col-lg-2 offset-lg-2">
           <p class="footer-head">Explore</p>
-          <ul class="list-unstyled footer-links mb-0"><li><a href="cities.html">Cities</a></li><li><a href="makers.html">Makers</a></li><li><a href="shop.html">Shop</a></li><li><a href="plans.html">Plans</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="about.html">About</a></li></ul>
+          <ul class="list-unstyled footer-links mb-0"><li><a href="cities.html">Cities</a></li><li><a href="makers.html">Makers</a></li><li><a href="promotions.html">Promotions</a></li><li><a href="plans.html">Plans</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="about.html">About</a></li></ul>
         </div>
         <div class="col-6 col-lg-2">
           <p class="footer-head">Help</p>

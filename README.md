@@ -15,7 +15,7 @@ BPA Website Design & Development Team project. Live site (when the repository is
 | `index.html` | Homepage: scroll intro (the box opens as you scroll), then a preview of every part of the site |
 | `cities.html` | Real interactive map (Leaflet + OpenStreetMap); click a pin or city button, or use the arrows |
 | `makers.html` | The independent makers behind each box, filtered by city |
-| `shop.html` | Maker shop, open to everyone: seasonal calendar, filters, products, working slide-out cart |
+| `promotions.html` | Deals: holiday calendar (24 clickable doors), buy one gift one, Mystery City Week, copyable codes |
 | `plans.html` | Plan length selector, three plan cards, full comparison table |
 | `about.html` | Story, mission, team, contact |
 | `subscribe.html` | Step-by-step sign-up form with a live order summary |

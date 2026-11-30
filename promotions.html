@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Promotions | Marlowby</title>
+  <meta name="description" content="Marlowby deals: the holiday calendar, buy one gift one, and Mystery City Week.">
+  <!-- Fonts: Big Shoulders Display (headings), DM Sans (text), IBM Plex Mono (small labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&amp;display=swap" rel="stylesheet">
+  <!-- Bootstrap (layout grid, side menu, accordion) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="icon" href="images/logo-mark.svg" type="image/svg+xml">
+  <!-- Mark that JavaScript is on before the page draws, so the logo and reveals start in the right state -->
+  <script>document.documentElement.classList.add("js")</script>
+  <!-- Our own styles: always loaded last so they win -->
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#main">Skip to content</a>
+
+  <!-- ===== NAV BAR: identical on every page. Change it on all pages at once. =====
+       Computers: links across the top. Phones and iPads: the menu button opens a side panel. -->
+  <nav class="navbar navbar-expand-lg sticky-top site-nav" aria-label="Main">
+    <div class="container">
+      <!-- LOGO: the seal; the rest of the name expands out of it (js/main.js + css "Logo") -->
+      <a class="navbar-brand brand" href="index.html" aria-label="Marlowby home"><img class="logo-seal" src="images/logo-mark.svg" alt="" width="30" height="30"><span class="brand-word" aria-hidden="true"><span class="brand-m">M</span><span class="brand-rest"><span style="--i:0">A</span><span style="--i:1">R</span><span style="--i:2">L</span><span style="--i:3">O</span><span style="--i:4">W</span><span style="--i:5">B</span><span style="--i:6">Y</span></span></span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#siteMenu" aria-controls="siteMenu" aria-label="Open menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="offcanvas offcanvas-end" tabindex="-1" id="siteMenu" aria-labelledby="siteMenuLabel">
+        <div class="offcanvas-header">
+          <span class="offcanvas-title navbar-brand" id="siteMenuLabel"><img class="logo-seal" src="images/logo-mark.svg" alt="" width="30" height="30">Marlowby</span>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close menu"></button>
+        </div>
+        <div class="offcanvas-body">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+            <li class="nav-item"><a class="nav-link" href="cities.html">Cities</a></li>
+            <li class="nav-item"><a class="nav-link" href="makers.html">Makers</a></li>
+            <li class="nav-item"><a class="nav-link" href="promotions.html">Promotions</a></li>
+            <li class="nav-item"><a class="nav-link" href="plans.html">Plans</a></li>
+            <li class="nav-item"><a class="nav-link" href="reviews.html">Reviews</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+            <li class="nav-item ms-lg-2 mt-3 mt-lg-0"><a class="z-btn z-btn--primary" href="subscribe.html">Subscribe</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header photo-header band">
+    <div class="photo-bg"><img src="https://images.unsplash.com/photo-1609599234553-1c573c30525b?auto=format&fit=crop&q=70&w=1800" srcset="https://images.unsplash.com/photo-1609599234553-1c573c30525b?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1609599234553-1c573c30525b?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1609599234553-1c573c30525b?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1609599234553-1c573c30525b?auto=format&fit=crop&q=70&w=1800 1800w" sizes="(max-width: 768px) 100vw, 50vw" alt="" fetchpriority="high" decoding="async"></div>
+    <div class="container">
+      <h1>Promotions</h1>
+      <p class="lede mb-0">[One line: deals that change with the seasons.]</p>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+
+        <!-- THE DEALS: big photo on one side, the deal on the other; codes copy with one click (js/main.js) -->
+        <div class="promo-list">
+        <article class="promo" id="promo-1">
+          <figure class="promo-media"><img src="https://images.unsplash.com/photo-1766425221306-4d44f4011d4a?auto=format&fit=crop&q=70&w=1400" srcset="https://images.unsplash.com/photo-1766425221306-4d44f4011d4a?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1766425221306-4d44f4011d4a?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1766425221306-4d44f4011d4a?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1766425221306-4d44f4011d4a?auto=format&fit=crop&q=70&w=1800 1800w" sizes="(max-width: 768px) 100vw, 50vw" alt="Brown paper gift boxes tied with red and white string" loading="lazy" decoding="async"></figure>
+          <div class="promo-text">
+            <p class="tag mb-3">December 1 to 24</p>
+            <h2 class="promo-title">Holiday calendar</h2>
+            <p class="lede">[24 doors, one for each day before the holidays. Each door holds a small treat from a different maker. One line on how to get it.]</p>
+            <div class="code-row"><span class="note">Code</span><code class="promo-code">CALENDAR</code><button class="z-btn z-btn--secondary copy-btn" type="button" data-code="CALENDAR">Copy code</button></div>
+            <a class="see-more mt-4" href="#calendar">Open the calendar</a>
+          </div>
+        </article>
+        <article class="promo promo--flip" id="promo-2">
+          <figure class="promo-media"><img src="https://images.unsplash.com/photo-1764764138654-9f29a11eed95?auto=format&fit=crop&q=70&w=1400" srcset="https://images.unsplash.com/photo-1764764138654-9f29a11eed95?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1764764138654-9f29a11eed95?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1764764138654-9f29a11eed95?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1764764138654-9f29a11eed95?auto=format&fit=crop&q=70&w=1800 1800w" sizes="(max-width: 768px) 100vw, 50vw" alt="A brown paper parcel tied with white string and a red wax seal" loading="lazy" decoding="async"></figure>
+          <div class="promo-text">
+            <p class="tag mb-3">All year</p>
+            <h2 class="promo-title">Buy one, gift one</h2>
+            <p class="lede">[Start any plan and we send a second box, same city, to someone you choose, free. First box only.]</p>
+            <div class="code-row"><span class="note">Code</span><code class="promo-code">GIFTONE</code><button class="z-btn z-btn--secondary copy-btn" type="button" data-code="GIFTONE">Copy code</button></div>
+            <a class="see-more mt-4" href="subscribe.html">Subscribe with this deal</a>
+          </div>
+        </article>
+        <article class="promo" id="promo-3">
+          <figure class="promo-media"><img src="https://images.unsplash.com/photo-1459111461138-7dc2df20e792?auto=format&fit=crop&q=70&w=1400" srcset="https://images.unsplash.com/photo-1459111461138-7dc2df20e792?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1459111461138-7dc2df20e792?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1459111461138-7dc2df20e792?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1459111461138-7dc2df20e792?auto=format&fit=crop&q=70&w=1800 1800w" sizes="(max-width: 768px) 100vw, 50vw" alt="A field of bluebonnets under a blue sky in Texas" loading="lazy" decoding="async"></figure>
+          <div class="promo-text">
+            <p class="tag mb-3">One week each season</p>
+            <h2 class="promo-title">Mystery City Week</h2>
+            <p class="lede">[Sign up during Mystery City Week and we keep your first city a secret until the box arrives. $10 off that first box.]</p>
+            <div class="code-row"><span class="note">Code</span><code class="promo-code">MYSTERY10</code><button class="z-btn z-btn--secondary copy-btn" type="button" data-code="MYSTERY10">Copy code</button></div>
+            <a class="see-more mt-4" href="subscribe.html">Subscribe with this deal</a>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band">
+      <div class="container">
+
+        <!-- HOLIDAY CALENDAR (js/main.js): 24 doors. In December a door opens on its day; the rest of the year it's a preview and every door opens. -->
+        <div class="section-head reveal"><h2 id="calendarTitle">Holiday calendar</h2><p class="note mb-0" id="calendarNote"></p></div>
+        <div class="calendar" id="calendar" aria-labelledby="calendarTitle"><button class="door" type="button" data-day="1" aria-label="Day 1"><span class="door-front"><span class="door-n">1</span></span><span class="door-back"><span class="door-day">Day 1</span><span class="door-gift">[Treat from a maker]</span></span></button><button class="door" type="button" data-day="2" aria-label="Day 2"><span class="door-front"><span class="door-n">2</span></span><span class="door-back"><span class="door-day">Day 2</span><span class="door-gift">[Treat from a maker]</span></span></button><button class="door" type="button" data-day="3" aria-label="Day 3"><span class="door-front"><span class="door-n">3</span></span><span class="door-back"><span class="door-day">Day 3</span><span class="door-gift">[Treat from a maker]</span></span></button><button class="door" type="button" data-day="4" aria-label="Day 4"><span class="door-front"><span class="door-n">4</span></span><span class="door-back"><span class="door-day">Day 4</span><span class="door-gift">[Treat from a maker]</span></span></button><button class="door" type="button" data-day="5" aria-label="Day 5"><span class="door-front"><span class="door-n">5</span></span><span class="door-back"><span class="door-day">Day 5</span><span class="door-gift">[Treat from a maker]</span></span></button><button class="door" type="button" data-day="6" aria-label="Day 6"><span class="door-front"><span class="door-n">6</span></span><span class="door-back"><span class="door-day">Day 6</span><span class="door-gift">[Treat from a maker]</span></span></button><button class="door" type="button" data-day="7" aria-label="Day 7"><span class="door-front"><span class="door-n">7</span></span><span class="door-back"><span class="door-day">Day 7</span><span class="door-gift">[Treat from a maker]</span></span></button><button class="door" type="button" data-day="8" aria-label="Day 8"><span class="door-front"><span class="door-n">8</span></span><span class="door-back"><span class="door-day">Day 8</span><span class="door-gift">[Treat from a maker]</span></span></button><button class="door" type="button" data-day="9" aria-label="Day 9"><span class="door-front"><span class="door-n">9</span></span><span class="door-back"><span class="door-day">Day 9</span><span class="door-gift">[Treat from a maker]</span></span></button><button class="door" type="button" data-day="10" aria-label="Day 10"><span class="door-front"><span class="door-n">10</span></span><span class="door-back"><span class="door-day">Day 10</span><span class="door-gift">[Treat from a maker]</span></span></button><button class="door" type="button" data-day="11" aria-label="Day 11"><span class="door-front"><span class="door-n">11</span></span><span class="door-back"><span class="door-day">Day 11</span><span class="door-gift">[Treat from a maker]</span></span></button><button class="door" type="button" data-day="12" aria-label="Day 12"><span class="door-front"><span class="door-n">12</span></span><span class="door-back"><span class="door-day">Day 12</span><span class="door-gift">[Treat from a maker]</span></span></button><button class="door" type="button" data-day="13" aria-label="Day 13"><span class="door-front"><span class="door-n">13</span></span><span class="door-back"><span class="door-day">Day 13</span><span class="door-gift">[Treat from a maker]</span></span></button><button class="door" type="button" data-day="14" aria-label="Day 14"><span class="door-front"><span class="door-n">14</span></span><span class="door-back"><span class="door-day">Day 14</span><span class="door-gift">[Treat from a maker]</span></span></button><button class="door" type="button" data-day="15" aria-label="Day 15"><span class="door-front"><span class="door-n">15</span></span><span class="door-back"><span class="door-day">Day 15</span><span class="door-gift">[Treat from a maker]</span></span></button><button class="door" type="button" data-day="16" aria-label="Day 16"><span class="door-front"><span class="door-n">16</span></span><span class="door-back"><span class="door-day">Day 16</span><span class="door-gift">[Treat from a maker]</span></span></button><button class="door" type="button" data-day="17" aria-label="Day 17"><span class="door-front"><span class="door-n">17</span></span><span class="door-back"><span class="door-day">Day 17</span><span class="door-gift">[Treat from a maker]</span></span></button><button class="door" type="button" data-day="18" aria-label="Day 18"><span class="door-front"><span class="door-n">18</span></span><span class="door-back"><span class="door-day">Day 18</span><span class="door-gift">[Treat from a maker]</span></span></button><button class="door" type="button" data-day="19" aria-label="Day 19"><span class="door-front"><span class="door-n">19</span></span><span class="door-back"><span class="door-day">Day 19</span><span class="door-gift">[Treat from a maker]</span></span></button><button class="door" type="button" data-day="20" aria-label="Day 20"><span class="door-front"><span class="door-n">20</span></span><span class="door-back"><span class="door-day">Day 20</span><span class="door-gift">[Treat from a maker]</span></span></button><button class="door" type="button" data-day="21" aria-label="Day 21"><span class="door-front"><span class="door-n">21</span></span><span class="door-back"><span class="door-day">Day 21</span><span class="door-gift">[Treat from a maker]</span></span></button><button class="door" type="button" data-day="22" aria-label="Day 22"><span class="door-front"><span class="door-n">22</span></span><span class="door-back"><span class="door-day">Day 22</span><span class="door-gift">[Treat from a maker]</span></span></button><button class="door" type="button" data-day="23" aria-label="Day 23"><span class="door-front"><span class="door-n">23</span></span><span class="door-back"><span class="door-day">Day 23</span><span class="door-gift">[Treat from a maker]</span></span></button><button class="door" type="button" data-day="24" aria-label="Day 24"><span class="door-front"><span class="door-n">24</span></span><span class="door-back"><span class="door-day">Day 24</span><span class="door-gift">[Treat from a maker]</span></span></button></div>
+        <p class="form-success mt-3 mb-0" id="calendarMsg" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER: identical on every page ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <p class="footer-brand mb-3"><img class="logo-seal" src="images/logo-mark.svg" alt="" width="40" height="40">Marlowby</p>
+          <p class="mb-3">Explore your city, one box at a time.</p>
+          <!-- Email and social links: add real ones once the accounts exist -->
+          <p class="footer-pending mb-1">Email address (to add)</p>
+          <p class="footer-pending mb-0">Instagram &middot; LinkedIn (link only if the accounts exist)</p>
+        </div>
+        <div class="col-6 col-lg-2 offset-lg-2">
+          <p class="footer-head">Explore</p>
+          <ul class="list-unstyled footer-links mb-0"><li><a href="cities.html">Cities</a></li><li><a href="makers.html">Makers</a></li><li><a href="promotions.html">Promotions</a></li><li><a href="plans.html">Plans</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="about.html">About</a></li></ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <p class="footer-head">Help</p>
+          <ul class="list-unstyled footer-links mb-0"><li><a href="policies.html#faq">FAQ</a></li><li><a href="policies.html#shipping">Shipping and returns</a></li><li><a href="about.html#contact">Contact</a></li></ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <p class="footer-head">Legal</p>
+          <ul class="list-unstyled footer-links mb-0"><li><a href="policies.html#privacy">Privacy policy</a></li><li><a href="policies.html#terms">Terms of service</a></li><li><a href="policies.html#credits">Credits</a></li></ul>
+        </div>
+      </div>
+      <p class="footer-small mb-0">&copy; <span id="year">2026</span> Marlowby &middot; A BPA Website Design &amp; Development Team project</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
