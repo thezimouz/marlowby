@@ -60,13 +60,8 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 //    x or Escape zooms back out. Uses GSAP (loaded on this page) to move the map's view.
 const usMap = document.getElementById("usMap");
 if (usMap) {
-  const CITIES = [   // same order as the city buttons under the map
-    { name: "Ann Arbor", state: "Michigan", when: "This month" },
-    { name: "Seattle", state: "Washington", when: "Next month" },
-    { name: "Portland", state: "Maine", when: "In two months" },
-    { name: "Austin", state: "Texas", when: "Two months ago" },
-    { name: "Santa Fe", state: "New Mexico", when: "Last month" }
-  ];
+  // the city list comes from the buttons under the map (built from the one list in the generator)
+  const CITIES = [...document.querySelectorAll(".city-chips .map-pin")].map((b) => ({ name: b.dataset.name, state: b.dataset.state, when: b.dataset.when }));
   const FULL = { x: 0, y: 0, w: 975, h: 610 }, ZOOM = 4.6;
   const unsplash = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=70&w=${w}`;
   const unsplashSet = (id) => [480, 800, 1200, 1800].map((w) => `${unsplash(id, w)} ${w}w`).join(", ");
@@ -180,7 +175,8 @@ if (reel) {
 
   function mark(i) {
     at = i;
-    tabs.forEach((t) => { const on = Number(t.dataset.reel) === i; t.classList.toggle("is-active", on); t.setAttribute("aria-selected", String(on)); });
+    tabs.forEach((t) => { const on = Number(t.dataset.reel) === i; t.classList.toggle("is-active", on); t.setAttribute("aria-selected", String(on));
+      if (on) t.parentElement.scrollTo({ left: t.offsetLeft - t.parentElement.clientWidth / 2 + t.offsetWidth / 2, behavior: "smooth" }); });   // keep the active tab in view
   }
   function go(i) {
     at = clamp(i); mark(at);

@@ -1024,3 +1024,15 @@ a:hover { color: var(--ink); }
 .map-card { width: min(440px, calc(100% - 140px)); padding: var(--space-8); }
 .map-card-photo { aspect-ratio: 16 / 10; }
 .map-card-title { font-size: clamp(38px, 4.4vw, 60px); }
+
+/* Next city: a secret. Blurred photo, big question marks. */
+.reel-mystery .photo-bg img { filter: blur(18px) saturate(.6) brightness(.8); transform: scale(1.15); }
+.reel-mystery .bleed-title { letter-spacing: .08em; }
+/* smaller landmark icons so the Midwest cities fit at full view */
+.svg-pin-icon { transform: translate(-9px, -40px) scale(.75); }
+.svg-pin:hover .svg-pin-icon, .svg-pin.is-active .svg-pin-icon { transform: translate(-12px, -50px) scale(1); }
+.svg-pin-label { font-size: 13px; }
+.reel-end .see-more { color: var(--pop-ink); }
+.reel-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: calc(100% - 120px); }
+.reel-tabs::-webkit-scrollbar { display: none; }
+.reel-tab { flex: none; }
