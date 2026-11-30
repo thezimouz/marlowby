@@ -321,7 +321,7 @@ if (nearby) {
     if (!window.L) return;
     if (!map) {
       map = L.map("nearbyMap", { scrollWheelZoom: false });
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", { maxZoom: 18, subdomains: "abcd",
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", { maxZoom: 18, subdomains: "abcd",
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>' }).addTo(map);
     }
     if (layer) layer.remove();
@@ -519,15 +519,15 @@ if (intro && box3d) {
       const vw = window.innerWidth, vh = window.innerHeight;
       const CLOSED = phone ? { scale: 1.7, x: vw * 0.12, y: vh * 0.06 }
                    : tablet ? { scale: 1.9, x: vw * 0.18, y: vh * 0.08 }
-                   : { scale: 2.1, x: vw * 0.32, y: vh * 0.22 };
-      const OPEN = phone ? { scale: 1, x: 0, y: 0 } : { scale: 1.05, x: vw * 0.13, y: vh * 0.02 };
+                   : { scale: 2.0, x: vw * 0.32, y: vh * 0.3 };
+      const OPEN = phone ? { scale: 1, x: 0, y: 0 } : { scale: 1, x: vw * 0.17, y: vh * 0.06 };
 
       gsap.set(".t-closed", { autoAlpha: 1 });
       const tl = gsap.timeline({
         defaults: { ease: "none" },
         scrollTrigger: {
           trigger: intro, start: "top top",
-          end: phone ? "+=130%" : "+=180%",
+          end: phone ? "+=90%" : "+=110%",
           pin: true, scrub: 0.6, invalidateOnRefresh: true,
           snap: { snapTo: [0, 1], directional: true, delay: 0.1, duration: { min: 0.3, max: 0.8 }, ease: "power2.inOut" }
         }

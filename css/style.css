@@ -740,9 +740,9 @@ a:hover { color: var(--ink); }
 .flap-b { left: 0; top: 0; width: 100%; height: 50%; transform-origin: 50% 0; background-color: #ddc9a8; transform: translateZ(1px) rotateX(calc(var(--o1) * 205deg)); }
 .flap-l { left: 0; top: 0; width: 38%; height: 100%; transform-origin: 0 50%; background-color: #d9c4a2; transform: rotateY(calc(var(--o2) * -200deg)); }
 .flap-r { right: 0; top: 0; width: 38%; height: 100%; transform-origin: 100% 50%; background-color: #d2bb97; transform: rotateY(calc(var(--o2) * 200deg)); }
-/* crinkle paper (rendered in Blender) fills the box up to just under the rim */
+/* tissue paper fills the box up to just under the rim; items stand in it */
 .b3-fill { position: absolute; left: 2px; top: calc((var(--H) - var(--D)) / 2); width: calc(var(--W) - 4px); height: var(--D);
-  background: #6b5236 url("../images/items/crinkle.webp") center / cover; transform: rotateX(90deg) translateZ(calc(var(--H) * .5 - var(--H) * .2)); }
+  background: #efe3cc; transform: rotateX(90deg) translateZ(calc(var(--H) * .5 - var(--H) * .2)); }
 /* warm light from inside once it opens */
 .b3-glow { position: absolute; left: 50%; top: 0; width: calc(var(--W) * 1.5); height: calc(var(--W) * 1.1); margin-left: calc(var(--W) * -.75); margin-top: calc(var(--W) * -.7);
   background: radial-gradient(closest-side, rgba(255, 214, 128, .7), rgba(255, 196, 90, .22) 45%, transparent 72%);
@@ -916,3 +916,33 @@ a:hover { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { .js .soft { opacity: 1; transform: none; transition: none; } }
 .b3-fill, .b3-item, .b3-glow, .in { opacity: clamp(0, calc(var(--o1) * 12), 1); }   /* nothing inside shows through until the flaps start to open */
 .b3-glow { opacity: calc(var(--glow) * clamp(0, calc(var(--o1) * 12), 1)); }
+
+/* "What's near you" on the Cities page, in the site's own light style */
+.nearby { --brass: var(--pop-ink); background: var(--bg); color: var(--ink); border-top: 1px solid var(--line); }
+.nearby-kicker { color: var(--pop-ink); }
+.nearby-title, .nearby-sub, .n-body strong { color: var(--ink); }
+.nearby-lede { color: var(--muted); }
+.nearby-icon { background: var(--surface); border-color: var(--line); color: var(--pop-ink); }
+.nearby-note, .nearby-privacy, .n-meta, .nearby-empty, .nearby-credit { color: var(--muted); }
+.nearby-btn { background: var(--primary); border-color: var(--primary); color: var(--on-primary); border-radius: var(--radius-md); font-family: var(--font-body); }
+.nearby-btn:hover { background: var(--pop); border-color: var(--pop); color: var(--on-pop); }
+.nearby-btn--ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+.nearby-btn--ghost:hover { background: var(--ink); color: var(--bg); }
+.nearby-form .form-control { background: var(--surface); border-color: var(--line-strong); color: var(--ink); }
+.nearby-form .form-control::placeholder { color: var(--faint); }
+.nearby-status { color: var(--pop-ink); }
+.nearby-tab { border-color: var(--line-strong); color: var(--muted); }
+.nearby-tab.is-active { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.nearby-list { border-top-color: var(--line); }
+.nearby-list button { border-bottom-color: var(--line); }
+.nearby-list button:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+.n-num { background: var(--primary); color: var(--on-primary); }
+.n-story { background: var(--pop); color: var(--on-pop); }
+.nearby-map { background: var(--surface); border: 1px solid var(--line); }
+.n-pin { background: var(--primary); color: var(--on-primary); border-color: #fff; }
+.nearby-credit a { color: var(--pop-ink); }
+
+/* Box: bigger, and no shredded paper; soft cream tissue paper fills the top instead */
+.b3-box { --U: min(48vh, 37vw); }
+.b3-fill { background: radial-gradient(ellipse at 30% 40%, #fffaf0, #efe3cc 55%, #dccbab) !important; }
+@media (max-width: 640px) { .b3-box { --U: min(56vw, 32vh); } }

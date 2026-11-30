@@ -218,39 +218,6 @@
       </div>
     </section>
 
-    <!-- 5b. NEAR YOU (js/main.js): finds historic sites, restaurants and hotels within 40 miles,
-         using the visitor's location (or a city they type) and free OpenStreetMap data -->
-    <section class="nearby" id="nearby" aria-labelledby="nearbyTitle">
-      <div class="container">
-        <div class="nearby-head">
-          <p class="nearby-kicker">Discover your city</p>
-          <h2 class="nearby-title" id="nearbyTitle">What's near you right now</h2>
-          <p class="nearby-lede">Marlowby celebrates the stories cities carry. See the historic sites, restaurants and hotels within 40 miles, with special attention to the places that shaped where you are.</p>
-        </div>
-        <div class="nearby-start" id="nearbyStart">
-          <span class="nearby-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 3 3 10.5l7.5 3 3 7.5L21 3z"/></svg></span>
-          <h3 class="nearby-sub">Uncover your local history</h3>
-          <p class="nearby-note">We'll search within 40 miles for historic sites, landmarks, restaurants and hotels, and highlight every place that has a story to tell.</p>
-          <button class="nearby-btn" type="button" id="nearbyGo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Show me what's nearby</button>
-          <form class="nearby-form" id="nearbyForm"><label class="visually-hidden" for="nearbyPlace">City or ZIP code</label><input class="form-control" id="nearbyPlace" placeholder="Or type a city or ZIP code" autocomplete="postal-code"><button class="nearby-btn nearby-btn--ghost" type="submit">Search</button></form>
-          <p class="nearby-privacy">Your location is rounded to about 1 km and sent only to OpenStreetMap's free search service. Marlowby doesn't save it.</p>
-        </div>
-        <p class="nearby-status" id="nearbyStatus" role="status" aria-live="polite"></p>
-        <div class="nearby-results" id="nearbyResults" hidden>
-          <div class="nearby-tabs" role="tablist" aria-label="Kinds of places">
-            <button class="nearby-tab is-active" type="button" role="tab" aria-selected="true" data-kind="history">Historic sites <span></span></button>
-            <button class="nearby-tab" type="button" role="tab" aria-selected="false" data-kind="food">Restaurants <span></span></button>
-            <button class="nearby-tab" type="button" role="tab" aria-selected="false" data-kind="stay">Hotels <span></span></button>
-          </div>
-          <div class="nearby-grid">
-            <ol class="nearby-list" id="nearbyList"></ol>
-            <div class="nearby-map" id="nearbyMap"></div>
-          </div>
-          <p class="nearby-credit">Places from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
-        </div>
-      </div>
-    </section>
-
     <!-- 6. HOW IT WORKS: full-screen parcel photo, the three steps on a frosted panel -->
     <section class="bleed band bleed--right" aria-labelledby="howTitle">
       <div class="photo-bg"><img src="https://images.unsplash.com/photo-1764764138654-9f29a11eed95?auto=format&fit=crop&q=70&w=2400" srcset="https://images.unsplash.com/photo-1764764138654-9f29a11eed95?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1764764138654-9f29a11eed95?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1764764138654-9f29a11eed95?auto=format&fit=crop&q=70&w=1200 1200w, https://images.unsplash.com/photo-1764764138654-9f29a11eed95?auto=format&fit=crop&q=70&w=1800 1800w" sizes="(max-width: 768px) 100vw, 50vw" alt="" loading="lazy" decoding="async"></div>
