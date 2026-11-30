@@ -1007,3 +1007,20 @@ a:hover { color: var(--ink); }
 .plan .plan-price { font-size: clamp(84px, 8.5vw, 140px); line-height: .9; margin-top: var(--space-2); }
 .plan .plan-price small { display: block; font-size: 16px; margin-top: 6px; }
 .plan h3 { margin-top: var(--space-4); }
+
+/* Cities map decoration: sea with waves, raised paper land, ocean labels, compass, title plate, landmark icons */
+.us-map .sea { fill: #dfe7e3; }
+.us-map .nation { fill: #efe5cf; }
+.us-map .nation-paper { fill: #fff; }
+.sea-label { font: italic 500 13px var(--font-mono); letter-spacing: .32em; text-transform: uppercase; fill: #7f9894; }
+.land-label { font: 500 11px var(--font-mono); letter-spacing: .4em; text-transform: uppercase; fill: #a8977a; }
+.compass text { font: 700 12px var(--font-mono); fill: #13213f; }
+.cartouche rect { fill: #13213f; } .cartouche .cartouche-in { fill: none; stroke: #d1a64a; stroke-width: 1; }
+.cartouche-title { font: 400 17px var(--font-grand); letter-spacing: .08em; fill: #f3efe6; }
+.cartouche-sub { font: 500 7.5px var(--font-mono); letter-spacing: .18em; fill: #d1a64a; }
+.svg-pin-icon { transition: transform 250ms; }
+.svg-pin:hover .svg-pin-icon, .svg-pin.is-active .svg-pin-icon { transform: translate(-12px, -52px) scale(1.12); }
+/* bigger city card on the map */
+.map-card { width: min(440px, calc(100% - 140px)); padding: var(--space-8); }
+.map-card-photo { aspect-ratio: 16 / 10; }
+.map-card-title { font-size: clamp(38px, 4.4vw, 60px); }

@@ -67,7 +67,7 @@ if (usMap) {
     { name: "Austin", state: "Texas", when: "Two months ago" },
     { name: "Santa Fe", state: "New Mexico", when: "Last month" }
   ];
-  const FULL = { x: 0, y: 0, w: 975, h: 610 }, ZOOM = 3.2;
+  const FULL = { x: 0, y: 0, w: 975, h: 610 }, ZOOM = 4.6;
   const unsplash = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=70&w=${w}`;
   const unsplashSet = (id) => [480, 800, 1200, 1800].map((w) => `${unsplash(id, w)} ${w}w`).join(", ");
   const buttons = [...document.querySelectorAll(".city-chips .map-pin")];
@@ -85,7 +85,7 @@ if (usMap) {
     pins.forEach((g, i) => g.setAttribute("transform", `translate(${CITIES[i].x},${CITIES[i].y}) scale(${k})`));
     usMap.style.setProperty("--k", k);
   }
-  const viewFor = (c) => { const w = FULL.w / ZOOM, h = FULL.h / ZOOM; return { x: c.x - w / 2, y: c.y - h / 2, w, h }; };
+  const viewFor = (c) => { const w = FULL.w / ZOOM, h = FULL.h / ZOOM; return { x: c.x - w * 0.3, y: c.y - h / 2, w, h }; };   // city sits left of center, clear of the card
   // A gentle arc between two cities
   const arc = (a, b) => { const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, d = Math.hypot(b.x - a.x, b.y - a.y); return `M${a.x},${a.y} Q${mx},${my - d * 0.28} ${b.x},${b.y}`; };
 
