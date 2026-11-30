@@ -946,3 +946,45 @@ a:hover { color: var(--ink); }
 .b3-box { --U: min(48vh, 37vw); }
 .b3-fill { background: radial-gradient(ellipse at 30% 40%, #fffaf0, #efe3cc 55%, #dccbab) !important; }
 @media (max-width: 640px) { .b3-box { --U: min(56vw, 32vh); } }
+
+/* Bird's-eye box: seen from above; every flap folds all the way down outside;
+   MARLOWBY on the front flap and the seal on the back flap, so it reads from above */
+.b3-box { --rx: -70deg; --ry: -10deg; }
+.flap-f { transform: translateZ(1px) rotateX(calc(var(--o1) * -200deg)); }
+.top-word { position: absolute; left: 10%; width: 80%; bottom: 14%; height: auto; }
+.top-seal { position: absolute; left: 50%; top: 18%; width: 26%; height: auto; transform: translateX(-50%); }
+.b3-scene { perspective: 3200px; perspective-origin: 50% 10%; }
+.js .b3-box:not(.is-opening) :is(.b3-item, .in, .b3-fill, .b3-glow) { display: none; }   /* closed: nothing inside is drawn at all */
+.b3, .flap { will-change: transform; }   /* each panel gets its own layer, so big panels are never drawn partly missing */
+.flap-f, .flap-b { --lift: 2px; } .flap-l, .flap-r { --lift: -1px; }
+.flap-f { transform: translateZ(var(--lift)) rotateX(calc(var(--o1) * -200deg)); }
+.flap-b { transform: translateZ(var(--lift)) rotateX(calc(var(--o1) * 200deg)); }
+.flap-l { transform: translateZ(var(--lift)) rotateY(calc(var(--o2) * -200deg)); }
+.flap-r { transform: translateZ(var(--lift)) rotateY(calc(var(--o2) * 200deg)); }
+.nav-overlay .intro { height: 100vh; height: 100svh; }   /* the homepage nav floats over the intro, so the intro fills the whole screen */
+
+/* Subscribe: steps, live order summary */
+.steps { grid-template-columns: repeat(4, 1fr); }
+.steps li.is-done { border-color: var(--ink); color: var(--ink); }
+.choice .price small, .os-price small { font: 400 14px var(--font-body); color: var(--muted); }
+.gift-toggle { display: flex; align-items: center; gap: var(--space-3); font-weight: 600; cursor: pointer; }
+.gift-toggle .form-check-input { margin: 0; width: 20px; height: 20px; }
+.form-control.is-bad { border-color: var(--danger); }
+.order-summary { border: 1px solid var(--line-strong); border-radius: var(--radius-lg); padding: var(--space-6); background: var(--surface); }
+.os-plan { font: 400 40px/1 var(--font-grand); text-transform: uppercase; margin: 0 0 var(--space-2); }
+.os-price { font: 400 64px/1 var(--font-grand); margin: 0 0 var(--space-4); }
+.os-lines { margin: 0; display: grid; gap: var(--space-2); }
+.os-lines div { display: flex; justify-content: space-between; } .os-lines dt { font-weight: 400; color: var(--muted); } .os-lines dd { margin: 0; font-weight: 600; }
+.os-lines [hidden] { display: none; }
+.os-total { border-top: 1px solid var(--line); padding-top: var(--space-2); font-size: 18px; }
+.review-list { margin: 0; display: grid; border-top: 1px solid var(--line); }
+.review-list div { display: grid; grid-template-columns: 160px 1fr; gap: var(--space-4); padding-block: 12px; border-bottom: 1px solid var(--line); }
+.review-list dt { font-weight: 400; color: var(--muted); } .review-list dd { margin: 0; font-weight: 600; }
+.sub-done h2 { font-family: var(--font-grand); font-weight: 400; font-size: clamp(56px, 7vw, 100px); }
+.plan-save { min-height: 2.6em; margin: 0; font-size: 15px !important; color: var(--pop-ink) !important; font-weight: 600; }
+.plan--featured .plan-save { color: #f3cf78 !important; }
+.plan-price.is-bump { animation: price-bump 420ms cubic-bezier(.2, .7, .2, 1); }
+@keyframes price-bump { from { opacity: .3; transform: translateY(8px); } }
+.faq-plans { max-width: 860px; }
+.promo-price { font: 400 clamp(56px, 6vw, 88px)/1 var(--font-grand); margin: var(--space-2) 0 0; color: var(--ink); }
+.promo-media img { width: 100%; object-fit: cover; }

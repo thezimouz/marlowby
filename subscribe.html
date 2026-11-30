@@ -62,26 +62,75 @@
   <main id="main">
     <section class="section--tight">
       <div class="container">
-
-        <!-- STEP-BY-STEP FORM (JavaScript later). No payment fields. -->
-        <ol class="steps mb-5" aria-label="Sign-up steps"><li class="is-current">1. Plan</li><li>2. Length</li><li>3. Customize</li><li>4. Details</li><li>5. Review</li></ol>
+        <!-- STEP-BY-STEP SIGN-UP (js/main.js section 9). No payment: this is a student project. -->
+        <form id="subForm" novalidate data-prices='{"Explorer": [35, 33, 31, 29], "Local": [55, 52, 49, 46], "Insider": [79, 75, 71, 67]}'>
+        <ol class="steps mb-5" aria-label="Sign-up steps"><li data-step="0" class="is-current">1. Plan</li><li data-step="1">2. Length</li><li data-step="2">3. Details</li><li data-step="3">4. Review</li></ol>
         <div class="row g-5">
           <div class="col-lg-8">
-            <h2 class="mb-4">Choose your plan</h2>
-            <fieldset>
-              <legend class="visually-hidden">Plan</legend>
-              <label class="choice"><input class="form-check-input" type="radio" name="plan" id="ch0"><span><strong>Explorer</strong><br><span>About 4 items, worth $45+</span></span><span class="price">$35</span></label>
-              <label class="choice"><input class="form-check-input" type="radio" name="plan" id="ch1" checked><span><strong>Local</strong><br><span>About 7 items, worth $75+</span></span><span class="price">$55</span></label>
-              <label class="choice"><input class="form-check-input" type="radio" name="plan" id="ch2"><span><strong>Insider</strong><br><span>About 11 items, worth $120+</span></span><span class="price">$79</span></label>
-            </fieldset>
-            <p class="note mt-3">[Later steps: length and gift option &middot; focus and delivery date (Local, Insider) &middot; name, email, ZIP code &middot; review and confirm, then a welcome screen that signs you in for the Shop.]</p>
-            <div class="d-flex justify-content-between mt-4"><button class="z-btn z-btn--secondary" type="button" disabled>Back</button><button class="z-btn z-btn--primary" type="button">Continue</button></div>
+            <div class="sub-step" data-step="0">
+              <h2 class="mb-4">Choose your plan</h2>
+              <fieldset><legend class="visually-hidden">Plan</legend>
+              <label class="choice"><input class="form-check-input" type="radio" name="plan" value="Explorer"><span><strong>Explorer</strong><br><span>About 4 items, worth $45+</span></span><span class="price">$35<small>/mo</small></span></label>
+              <label class="choice"><input class="form-check-input" type="radio" name="plan" value="Local" checked><span><strong>Local</strong><br><span>About 7 items, worth $75+</span></span><span class="price">$55<small>/mo</small></span></label>
+              <label class="choice"><input class="form-check-input" type="radio" name="plan" value="Insider"><span><strong>Insider</strong><br><span>About 11 items, worth $120+</span></span><span class="price">$79<small>/mo</small></span></label>
+              </fieldset>
+            </div>
+            <div class="sub-step" data-step="1" hidden>
+              <h2 class="mb-4">How long?</h2>
+              <fieldset><legend class="visually-hidden">Plan length</legend>
+              <label class="choice"><input class="form-check-input" type="radio" name="months" value="1" checked><span><strong>Monthly</strong><br><span class="len-note" data-months="1">Skip or cancel anytime</span></span><span class="price len-price" data-months="1"></span></label>
+              <label class="choice"><input class="form-check-input" type="radio" name="months" value="3"><span><strong>3 months</strong><br><span class="len-note" data-months="3">Paid up front</span></span><span class="price len-price" data-months="3"></span></label>
+              <label class="choice"><input class="form-check-input" type="radio" name="months" value="6"><span><strong>6 months</strong><br><span class="len-note" data-months="6">Paid up front</span></span><span class="price len-price" data-months="6"></span></label>
+              <label class="choice"><input class="form-check-input" type="radio" name="months" value="12"><span><strong>12 months</strong><br><span class="len-note" data-months="12">Paid up front</span></span><span class="price len-price" data-months="12"></span></label>
+              </fieldset>
+              <label class="gift-toggle mt-4"><input class="form-check-input" type="checkbox" id="isGift"> <span>This is a gift</span></label>
+              <div class="gift-fields row g-3 mt-1" id="giftFields" hidden>
+                <div class="col-md-6"><label class="form-label" for="gName">Their name</label><input class="form-control" id="gName" autocomplete="off"><div class="field-error" id="gNameErr"></div></div>
+                <div class="col-md-6"><label class="form-label" for="gEmail">Their email (we send a gift note)</label><input class="form-control" id="gEmail" type="email" autocomplete="off"><div class="field-error" id="gEmailErr"></div></div>
+                <div class="col-12"><label class="form-label" for="gMsg">Gift message (optional)</label><textarea class="form-control" id="gMsg" rows="2" maxlength="200"></textarea></div>
+              </div>
+            </div>
+            <div class="sub-step" data-step="2" hidden>
+              <h2 class="mb-4">Your details</h2>
+              <div class="row g-3">
+                <div class="col-md-6"><label class="form-label" for="sName">Full name</label><input class="form-control" id="sName" autocomplete="name"><div class="field-error" id="sNameErr"></div></div>
+                <div class="col-md-6"><label class="form-label" for="sEmail">Email</label><input class="form-control" id="sEmail" type="email" autocomplete="email"><div class="field-error" id="sEmailErr"></div></div>
+                <div class="col-md-6"><label class="form-label" for="sZip">Shipping ZIP code</label><input class="form-control" id="sZip" inputmode="numeric" maxlength="5" autocomplete="postal-code"><div class="field-error" id="sZipErr"></div></div>
+                <div class="col-md-6"><label class="form-label" for="sStart">First box</label><select class="form-select" id="sStart"><option value="Ann Arbor">Ann Arbor (this month)</option><option value="Seattle">Seattle (next month)</option></select></div>
+              </div>
+            </div>
+            <div class="sub-step" data-step="3" hidden>
+              <h2 class="mb-4">Check everything</h2>
+              <dl class="review-list" id="subReview"></dl>
+              <label class="gift-toggle mt-3"><input class="form-check-input" type="checkbox" id="sAgree"> <span>I agree to the <a href="policies.html#terms">terms</a></span></label>
+              <div class="field-error" id="sAgreeErr"></div>
+            </div>
+            <div class="sub-step sub-done" data-step="4" hidden>
+              <h2 class="mb-3">You're in.</h2>
+              <p class="lede" id="doneMsg"></p>
+              <p class="note">This is a student project, so no payment is taken and nothing ships.</p>
+              <a class="z-btn z-btn--primary mt-3" href="cities.html">Explore your first city</a>
+            </div>
+            <div class="d-flex justify-content-between mt-5" id="subNav"><button class="z-btn z-btn--secondary" type="button" id="subBack" disabled>Back</button><button class="z-btn z-btn--primary" type="submit" id="subNext">Continue</button></div>
           </div>
           <div class="col-lg-4">
-            <div class="sticky-side"><div class="slot ph-lg"><strong>Order summary</strong>Plan, length, price per month, total. Updates as you choose.</div></div>
+            <aside class="sticky-side order-summary" aria-live="polite">
+              <p class="tag mb-3">Your order</p>
+              <p class="os-plan" id="osPlan"></p>
+              <p class="os-price" id="osPrice"></p>
+              <dl class="os-lines">
+                <div><dt>Length</dt><dd id="osLen"></dd></div>
+                <div><dt>Shipping</dt><dd>Free</dd></div>
+                <div id="osSaveRow"><dt>You save</dt><dd id="osSave"></dd></div>
+                <div class="os-total"><dt id="osTotalLabel">Due today</dt><dd id="osTotal"></dd></div>
+              </dl>
+              <p class="note mb-0" id="osGift" hidden>Sent as a gift</p>
+            </aside>
           </div>
         </div>
+        </form>
         <div class="info-line mt-5"><span>Free shipping</span><span>Monthly plans: skip or cancel anytime</span><span>Guaranteed value in every box</span></div>
+
       </div>
     </section>
   </main>

@@ -356,46 +356,62 @@ if (nearby) {
   });
 }
 
-// 5. Promotions: copy a deal code with one click.
-document.querySelectorAll(".copy-btn").forEach((btn) => {
-  btn.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(btn.dataset.code); btn.textContent = "Copied"; }
-    catch (e) { btn.textContent = btn.dataset.code; }   // clipboard blocked: show the code to copy by hand
-    setTimeout(() => (btn.textContent = "Copy code"), 1600);
-  });
-});
+// 5. Promotions cart: "Add to cart" puts a deal in the cart that slides in from the right.
+//    Change amounts, remove items, send the order as a gift, see the total. Saved in this browser.
+const cartList = document.getElementById("cartList");
+if (cartList) {
+  const KEY = "marlowby-cart";
+  const money = (n) => "$" + n.toLocaleString("en-US");
+  const $ = (id) => document.getElementById(id);
+  let cart = [];
+  try { cart = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { cart = []; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) { /* still works on the page */ } };
 
-// 5a. Holiday calendar: 24 doors. In December, a door opens on its own day (Dec 1 = door 1).
-//     The rest of the year it's a preview, so every door can be opened. Opened doors are remembered.
-const calendar = document.getElementById("calendar");
-if (calendar) {
-  const KEY = "marlowby-calendar";
-  const now = new Date();
-  const isDecember = now.getMonth() === 11;
-  const today = isDecember ? now.getDate() : 24;
-  let opened = [];
-  try { opened = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { opened = []; }
-  const note = document.getElementById("calendarNote");
-  const msg = document.getElementById("calendarMsg");
-  note.textContent = isDecember ? "Door " + Math.min(today, 24) + " opens today." : "Preview: in December, one door opens each day.";
+  function render() {
+    cartList.innerHTML = "";
+    let total = 0, count = 0;
+    cart.forEach((item, i) => {
+      total += item.price * item.qty; count += item.qty;
+      const li = document.createElement("li");
+      li.className = "cart-item";
+      li.innerHTML = `<div class="cart-item-info"><strong></strong><span></span></div>
+        <div class="qty" role="group"><button type="button" class="qty-btn" aria-label="One fewer">&minus;</button><span class="qty-n"></span><button type="button" class="qty-btn" aria-label="One more">+</button></div>
+        <button type="button" class="cart-remove">Remove</button>`;
+      li.querySelector("strong").textContent = item.name;
+      li.querySelector(".cart-item-info span").textContent = money(item.price) + (item.id === "bogo" ? " · includes a free box for a friend" : "");
+      li.querySelector(".qty-n").textContent = item.qty;
+      const [minus, plus] = li.querySelectorAll(".qty-btn");
+      minus.addEventListener("click", () => { item.qty--; if (item.qty < 1) cart.splice(i, 1); save(); render(); });
+      plus.addEventListener("click", () => { item.qty = Math.min(item.qty + 1, 10); save(); render(); });
+      li.querySelector(".cart-remove").addEventListener("click", () => { cart.splice(i, 1); save(); render(); });
+      cartList.appendChild(li);
+    });
+    $("cartEmpty").hidden = cart.length > 0;
+    $("cartTotals").hidden = $("cartGiftBox").hidden = cart.length === 0;
+    $("cartSub").textContent = $("cartTotal").textContent = money(total);
+    $("checkoutBtn").disabled = cart.length === 0;
+    $("cartBtn").textContent = "Cart (" + count + ")";
+  }
 
-  calendar.querySelectorAll(".door").forEach((door) => {
-    const day = Number(door.dataset.day);
-    if (day <= today) door.classList.add("is-ready");
-    if (opened.includes(day)) { door.classList.add("is-open"); door.setAttribute("aria-pressed", "true"); }
-    door.addEventListener("click", () => {
-      if (day > today) {
-        msg.textContent = "Door " + day + " opens on December " + day + ".";
-        door.classList.remove("is-shake"); void door.offsetWidth; door.classList.add("is-shake");
-        return;
-      }
-      const open = door.classList.toggle("is-open");
-      door.setAttribute("aria-pressed", String(open));
-      opened = open ? [...new Set([...opened, day])] : opened.filter((d) => d !== day);
-      try { localStorage.setItem(KEY, JSON.stringify(opened)); } catch (e) { /* still works on the page */ }
-      msg.textContent = open ? "Day " + day + ": [treat from a maker]." : "";
+  const cartPanel = window.bootstrap ? bootstrap.Offcanvas.getOrCreateInstance($("cart")) : null;
+  document.querySelectorAll(".promo .add-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const found = cart.find((x) => x.id === btn.dataset.id);
+      if (found) found.qty = Math.min(found.qty + 1, 10);
+      else cart.push({ id: btn.dataset.id, name: btn.dataset.name, price: Number(btn.dataset.price), qty: 1 });
+      save(); render();
+      $("checkoutMsg").textContent = "";
+      if (cartPanel) cartPanel.show();
     });
   });
+  $("cartGift").addEventListener("change", () => ($("cartGiftFields").hidden = !$("cartGift").checked));
+  $("checkoutBtn").addEventListener("click", () => {
+    if ($("cartGift").checked && !$("cartGiftName").value.trim()) { $("checkoutMsg").textContent = "Add the name of the person you're sending it to."; return; }
+    const who = $("cartGift").checked ? " It will go to " + $("cartGiftName").value.trim() + " as a gift." : "";
+    $("checkoutMsg").textContent = "Order placed (this is a student project, so nothing is charged or shipped)." + who;
+    cart = []; save(); render();
+  });
+  render();
 }
 
 // 8. Reviews: average rating, plus a form that adds a review to the top of the list.
@@ -504,6 +520,7 @@ const box3d = document.querySelector(".b3-box");
 if (intro && box3d) {
   const stage = document.querySelector(".b3-stage");
   const items = [...document.querySelectorAll(".b3-item")];
+  if (!(window.gsap && window.ScrollTrigger)) box3d.classList.add("is-opening");   // no animation library: show the open box
   if (window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
     const mm = gsap.matchMedia();
@@ -513,14 +530,14 @@ if (intro && box3d) {
       tablet: "(min-width: 641px) and (max-width: 1024px)"
     }, (ctx) => {
       const { motion, phone, tablet } = ctx.conditions;
-      if (!motion) return;   // reduced motion: the CSS already shows the open box, nothing moves
+      if (!motion) { box3d.classList.add("is-opening"); return; }   // reduced motion: the open box, nothing moves
 
       // Closed: a massive box running off the edge of the screen. Open: settled, tipped toward you.
       const vw = window.innerWidth, vh = window.innerHeight;
       const CLOSED = phone ? { scale: 1.7, x: vw * 0.12, y: vh * 0.06 }
                    : tablet ? { scale: 1.9, x: vw * 0.18, y: vh * 0.08 }
-                   : { scale: 2.0, x: vw * 0.32, y: vh * 0.3 };
-      const OPEN = phone ? { scale: 1, x: 0, y: 0 } : { scale: 1, x: vw * 0.17, y: vh * 0.06 };
+                   : { scale: 1.45, x: vw * 0.26, y: vh * 0.24 };
+      const OPEN = phone ? { scale: 1, x: 0, y: 0 } : { scale: 1, x: vw * 0.17, y: vh * 0.12 };
 
       gsap.set(".t-closed", { autoAlpha: 1 });
       const tl = gsap.timeline({
@@ -532,10 +549,11 @@ if (intro && box3d) {
           snap: { snapTo: [0, 1], directional: true, delay: 0.1, duration: { min: 0.3, max: 0.8 }, ease: "power2.inOut" }
         }
       });
+      tl.eventCallback("onUpdate", () => box3d.classList.toggle("is-opening", tl.progress() > 0.1));
       tl.fromTo(".t-closed", { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -30, duration: 0.1 }, 0)
         // the camera: the box comes in from huge, tips toward you and turns a little
         .fromTo(stage, { scale: CLOSED.scale, x: CLOSED.x, y: CLOSED.y }, { scale: OPEN.scale, x: OPEN.x, y: OPEN.y, duration: 0.42, ease: "power2.inOut" }, 0)
-        .fromTo(box3d, { "--rx": "-12deg", "--ry": "-16deg" }, { "--rx": "-36deg", "--ry": "-26deg", duration: 0.6, ease: "power1.inOut" }, 0)
+        .fromTo(box3d, { "--rx": "-50deg", "--ry": "-6deg" }, { "--rx": "-70deg", "--ry": "-10deg", duration: 0.6, ease: "power1.inOut" }, 0)
         // 1) the long front and back flaps swing open; the band splits
         .fromTo(box3d, { "--o1": 0 }, { "--o1": 1, duration: 0.18, ease: "power2.inOut" }, 0.12)
         // 2) then the short side flaps
@@ -549,4 +567,130 @@ if (intro && box3d) {
     });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
   }
+}
+
+// 9. Subscribe: four steps (plan, length, details, review) with a live order summary.
+//    Longer plans cost less per month. Nothing is charged: this is a student project.
+const subForm = document.getElementById("subForm");
+if (subForm) {
+  const PRICES = JSON.parse(subForm.dataset.prices);   // plan -> [monthly, 3-month, 6-month, 12-month] price per month
+  const LEN = { "1": 0, "3": 1, "6": 2, "12": 3 };
+  const money = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  const stepsEls = [...subForm.querySelectorAll(".sub-step")];
+  const marks = [...subForm.querySelectorAll(".steps li")];
+  const back = document.getElementById("subBack"), next = document.getElementById("subNext");
+  const $ = (id) => document.getElementById(id);
+  let step = 0;
+
+  // A plan picked on the Plans page comes in the address: subscribe.html?plan=Insider&months=6
+  const params = new URLSearchParams(location.search);
+  const presetPlan = subForm.querySelector(`input[name=plan][value="${params.get("plan")}"]`);
+  if (presetPlan) presetPlan.checked = true;
+  const presetLen = subForm.querySelector(`input[name=months][value="${params.get("months")}"]`);
+  if (presetLen) presetLen.checked = true;
+
+  const plan = () => subForm.querySelector("input[name=plan]:checked").value;
+  const months = () => subForm.querySelector("input[name=months]:checked").value;
+
+  function summary() {
+    const p = plan(), m = Number(months()), per = PRICES[p][LEN[m]], monthly = PRICES[p][0];
+    $("osPlan").textContent = p;
+    $("osPrice").innerHTML = money(per) + "<small> /month</small>";
+    $("osLen").textContent = m === 1 ? "Monthly" : m + " months";
+    const save = (monthly - per) * m;
+    $("osSaveRow").hidden = save === 0;
+    $("osSave").textContent = money(save);
+    $("osTotalLabel").textContent = m === 1 ? "Due each month" : "Due today";
+    $("osTotal").textContent = money(per * m);
+    $("osGift").hidden = !$("isGift").checked;
+    // length step: price per month and savings for this plan
+    subForm.querySelectorAll(".len-price").forEach((el) => {
+      const mm = Number(el.dataset.months), pp = PRICES[p][LEN[mm]];
+      el.innerHTML = money(pp) + "<small>/mo</small>";
+    });
+    subForm.querySelectorAll(".len-note").forEach((el) => {
+      const mm = Number(el.dataset.months), pp = PRICES[p][LEN[mm]];
+      el.textContent = mm === 1 ? "Skip or cancel anytime" : money(pp * mm) + " up front · save " + money((monthly - pp) * mm);
+    });
+  }
+
+  function show(i) {
+    step = i;
+    stepsEls.forEach((el) => (el.hidden = Number(el.dataset.step) !== i));
+    marks.forEach((li) => { const n = Number(li.dataset.step); li.classList.toggle("is-current", n === i); li.classList.toggle("is-done", n < i); });
+    back.disabled = i === 0;
+    next.textContent = i === 3 ? "Confirm subscription" : "Continue";
+    $("subNav").hidden = i === 4;
+    if (i === 3) review();
+    const top = subForm.getBoundingClientRect().top + scrollY - 100;
+    if (scrollY > top) window.scrollTo({ top, behavior: reduceMotion ? "auto" : "smooth" });
+    const h = stepsEls[i].querySelector("h2"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  }
+
+  function err(id, msg) { $(id + "Err").textContent = msg; $(id).classList.toggle("is-bad", !!msg); return !msg; }
+  const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+
+  function valid(i) {
+    if (i === 1 && $("isGift").checked) {
+      const a = err("gName", $("gName").value.trim() ? "" : "Enter their name.");
+      const b = err("gEmail", emailOk($("gEmail").value.trim()) ? "" : "Enter a valid email.");
+      return a && b;
+    }
+    if (i === 2) {
+      const a = err("sName", $("sName").value.trim() ? "" : "Enter your name.");
+      const b = err("sEmail", emailOk($("sEmail").value.trim()) ? "" : "Enter a valid email.");
+      const c = err("sZip", /^\d{5}$/.test($("sZip").value.trim()) ? "" : "Enter a 5-digit ZIP code.");
+      return a && b && c;
+    }
+    if (i === 3) { $("sAgreeErr").textContent = $("sAgree").checked ? "" : "Please agree to the terms."; return $("sAgree").checked; }
+    return true;
+  }
+
+  function review() {
+    const p = plan(), m = Number(months()), per = PRICES[p][LEN[m]];
+    const rows = [["Plan", p], ["Length", m === 1 ? "Monthly, skip or cancel anytime" : m + " months"], ["Price", money(per) + " a month"],
+      [m === 1 ? "Due each month" : "Due today", money(per * m)], ["First box", $("sStart").value], ["Name", $("sName").value.trim()],
+      ["Email", $("sEmail").value.trim()], ["Ships to ZIP", $("sZip").value.trim()]];
+    if ($("isGift").checked) rows.push(["Gift for", $("gName").value.trim() + " (" + $("gEmail").value.trim() + ")"]);
+    const dl = $("subReview"); dl.innerHTML = "";
+    rows.forEach(([k, v]) => { const d = document.createElement("div"); const dt = document.createElement("dt"); const dd = document.createElement("dd"); dt.textContent = k; dd.textContent = v; d.append(dt, dd); dl.appendChild(d); });
+  }
+
+  subForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!valid(step)) return;
+    if (step < 3) { show(step + 1); return; }
+    const order = { id: "MB-" + Math.random().toString(36).slice(2, 8).toUpperCase(), plan: plan(), months: months(), name: $("sName").value.trim(), date: new Date().toISOString() };
+    try { localStorage.setItem("marlowby-subscription", JSON.stringify(order)); } catch (er) { /* fine */ }
+    $("doneMsg").textContent = ($("isGift").checked ? "Your gift of " : "Your ") + order.plan + " plan is set, " + order.name.split(" ")[0] + ". Order " + order.id + ". Your first box is " + $("sStart").value + ".";
+    show(4);
+  });
+  back.addEventListener("click", () => show(Math.max(0, step - 1)));
+  $("isGift").addEventListener("change", () => { $("giftFields").hidden = !$("isGift").checked; summary(); });
+  subForm.addEventListener("change", summary);
+  summary();
+}
+
+// 9a. Plans page: picking a length changes every plan's price per month, shows the savings,
+//     and makes each "Choose" button carry the plan and length to the sign-up page.
+const planCards = document.getElementById("planCards");
+if (planCards) {
+  const PRICES = JSON.parse(planCards.dataset.prices);
+  const LEN = { "1": 0, "3": 1, "6": 2, "12": 3 };
+  const money = (n) => "$" + n.toLocaleString("en-US");
+  function update() {
+    const m = document.querySelector("input[name=planLength]:checked").value;
+    planCards.querySelectorAll(".plan-price").forEach((el) => {
+      const p = el.dataset.plan, per = PRICES[p][LEN[m]];
+      el.innerHTML = money(per) + "<small> /month</small>";
+      el.classList.remove("is-bump"); void el.offsetWidth; el.classList.add("is-bump");
+    });
+    planCards.querySelectorAll(".plan-save").forEach((el) => {
+      const p = el.dataset.plan, per = PRICES[p][LEN[m]], save = (PRICES[p][0] - per) * Number(m);
+      el.textContent = m === "1" ? "Billed monthly" : money(per * Number(m)) + " every " + m + " months · save " + money(save) + " vs. monthly";
+    });
+    planCards.querySelectorAll(".plan-choose").forEach((a) => (a.href = "subscribe.html?plan=" + a.dataset.plan + "&months=" + m));
+  }
+  document.querySelectorAll("input[name=planLength]").forEach((r) => r.addEventListener("change", update));
+  update();
 }
