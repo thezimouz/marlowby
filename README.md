@@ -12,6 +12,7 @@ BPA Website Design & Development Team project. Live site (when the repository is
 
 | File | What it is |
 | --- | --- |
+| `box-intro.html` | Saved copy of the homepage with the 3D box intro (not linked; swap back in later) |
 | `index.html` | Homepage: scroll intro (the box opens as you scroll), then a preview of every part of the site |
 | `cities.html` | Real interactive map (Leaflet + OpenStreetMap); click a pin or city button, or use the arrows |
 | `makers.html` | The independent makers behind each box, filtered by city |
@@ -25,7 +26,7 @@ BPA Website Design & Development Team project. Live site (when the repository is
 
 ## Look
 
-- Light base with navy text, navy bands, brass accents; colors are tokens at the top of `css/style.css`.
+- Cream base with deep blue-teal text, pastel cyan-blue bands and footer, orange accents; colors are tokens at the top of `css/style.css`.
 - Photo-led layout: split sections with edge-to-edge photos, photo cards with frosted labels, a city ticker, full-width photo bands.
 - Headings: Big Shoulders Display, uppercase. Text: DM Sans. Small labels: IBM Plex Mono.
 - Sharp corners (1–3px), signage-style uppercase buttons, no shadows except the box illustration.

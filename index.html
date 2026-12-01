@@ -19,7 +19,7 @@
   <!-- Our own styles: always loaded last so they win -->
   <link href="css/style.css" rel="stylesheet">
 </head>
-<body class="nav-overlay">
+<body>
   <a class="visually-hidden-focusable" href="#main">Skip to content</a>
 
   <!-- ===== NAV BAR: identical on every page. Change it on all pages at once. =====
@@ -52,70 +52,13 @@
   </nav>
 
   <main id="main">
-    <!-- 1. INTRO: a huge closed box; scrolling opens it and the items rise out (js/main.js) -->
-    <section class="intro" aria-label="Marlowby introduction">
+    <!-- 1. HERO: the headline on a faded travel photo. (The 3D box intro is saved in box-intro.html.) -->
+    <section class="hero" aria-labelledby="heroTitle">
       <picture class="intro-bg"><source srcset="images/photos/map-flatlay-wide.webp" type="image/webp"><img src="images/photos/map-flatlay-wide.jpg" alt="" width="2000" height="1333" fetchpriority="high"></picture>
-      <div class="stage container-fluid">
-        <div class="texts container">
-          <div class="t-closed">
-            <p class="intro-title" aria-hidden="true">Marlowby</p>
-            <p class="intro-lede">Each month, Marlowby sends you a box of food, handmade goods and stories from the small businesses of one American city.</p>
-            <p class="intro-facts">Plans from $35 a month &middot; Free shipping &middot; Skip or cancel monthly plans anytime</p>
-            <div class="row-btns"><a class="z-btn z-btn--primary" href="plans.html">See plans</a><a class="z-btn z-btn--secondary" href="cities.html">Browse cities</a></div>
-          </div>
-          <div class="t-open">
-            <h1 class="intro-headline">Explore your city, <em>one box</em> at a time.</h1>
-            <div class="row-btns"><a class="z-btn z-btn--primary" href="plans.html">See plans</a><a class="z-btn z-btn--secondary" href="cities.html">Browse cities</a></div>
-          </div>
-        </div>
-
-        <!-- THE BOX (3D, built from flat panels; css "3D box", js/main.js section 4) -->
-        <div class="b3-scene" aria-hidden="true">
-          <svg width="0" height="0" style="position:absolute"><defs>
-            <linearGradient id="sealBrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc96"/><stop offset=".5" stop-color="#d1a64a"/><stop offset="1" stop-color="#8f6620"/></linearGradient>
-          </defs></svg>
-          <div class="b3-stage">
-            <div class="b3-box">
-              <div class="b3-glow"></div>
-              <!-- inside walls -->
-              <div class="b3 in in-back"></div><div class="b3 in in-left"></div><div class="b3 in in-right"></div><div class="b3 in in-front"></div>
-              <!-- crinkle paper filling the box; the items stand in it -->
-              <div class="b3-fill"></div>
-              <div class="b3-item" style="--x:-0.38;--z:-0.31;--ih:0.78"><img class="b3-face" src="images/items/sauce.webp" alt="" width="400" height="500" decoding="async"></div>
-              <div class="b3-item" style="--x:-0.19;--z:-0.31;--ih:0.74"><img class="b3-face" src="images/items/coffee.webp" alt="" width="400" height="500" decoding="async"></div>
-              <div class="b3-item" style="--x:0.0;--z:-0.31;--ih:0.66"><img class="b3-face" src="images/items/vase.webp" alt="" width="400" height="500" decoding="async"></div>
-              <div class="b3-item" style="--x:0.19000000000000006;--z:-0.31;--ih:0.56"><img class="b3-face" src="images/items/honey.webp" alt="" width="400" height="500" decoding="async"></div>
-              <div class="b3-item" style="--x:0.38;--z:-0.31;--ih:0.5"><img class="b3-face" src="images/items/candle.webp" alt="" width="400" height="500" decoding="async"></div>
-              <div class="b3-item" style="--x:-0.34;--z:0.0;--ih:0.5"><img class="b3-face" src="images/items/mug.webp" alt="" width="400" height="500" decoding="async"></div>
-              <div class="b3-item" style="--x:-0.15;--z:0.0;--ih:0.44"><img class="b3-face" src="images/items/postcard.webp" alt="" width="400" height="500" decoding="async"></div>
-              <div class="b3-item" style="--x:0.04;--z:0.0;--ih:0.42"><img class="b3-face" src="images/items/chocolate.webp" alt="" width="400" height="500" decoding="async"></div>
-              <div class="b3-item" style="--x:0.23000000000000007;--z:0.0;--ih:0.46"><img class="b3-face" src="images/items/scroll.webp" alt="" width="400" height="500" decoding="async"></div>
-              <div class="b3-item" style="--x:0.42;--z:0.0;--ih:0.56"><img class="b3-face" src="images/items/honey.webp" alt="" width="400" height="500" decoding="async"></div>
-              <div class="b3-item" style="--x:-0.38;--z:0.31;--ih:0.5"><img class="b3-face" src="images/items/candle.webp" alt="" width="400" height="500" decoding="async"></div>
-              <div class="b3-item" style="--x:-0.19;--z:0.31;--ih:0.56"><img class="b3-face" src="images/items/honey.webp" alt="" width="400" height="500" decoding="async"></div>
-              <div class="b3-item" style="--x:0.0;--z:0.31;--ih:0.5"><img class="b3-face" src="images/items/mug.webp" alt="" width="400" height="500" decoding="async"></div>
-              <div class="b3-item" style="--x:0.19000000000000006;--z:0.31;--ih:0.74"><img class="b3-face" src="images/items/coffee.webp" alt="" width="400" height="500" decoding="async"></div>
-              <div class="b3-item" style="--x:0.38;--z:0.31;--ih:0.66"><img class="b3-face" src="images/items/vase.webp" alt="" width="400" height="500" decoding="async"></div>
-              <!-- outside walls -->
-              <div class="b3 wall w-back"></div>
-              <div class="b3 wall w-left"><span class="tape tape--down"></span></div>
-              <div class="b3 wall w-right"><span class="tape tape--down"></span></div>
-              <div class="b3 wall w-front"><svg class="front-logo" viewBox="0 0 400 170" aria-hidden="true">
-            <circle cx="200" cy="52" r="40" fill="url(#sealBrass)" stroke="#1a1408" stroke-width="3.5"/>
-            <circle cx="200" cy="52" r="32" fill="none" stroke="#6b4c12" stroke-width="1.4" stroke-dasharray="2 3"/>
-            <path d="M181 72 V33 L200 56 L219 33 V72" fill="none" stroke="#3d2b08" stroke-width="7" stroke-linejoin="miter"/>
-            <text x="200" y="160" text-anchor="middle" class="side-word">MARLOWBY</text>
-          </svg></div>
-              <div class="b3 wall w-bottom"></div>
-              <!-- the top: the long front and back flaps meet under the band; the short side flaps sit underneath -->
-              <div class="b3-top">
-                <div class="flap flap-l"></div><div class="flap flap-r"></div>
-                <div class="flap flap-f"><span class="tape tape--half tape--f"></span></div>
-                <div class="flap flap-b"><span class="tape tape--half tape--b"></span><svg class="top-seal" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="url(#sealBrass)" stroke="#1a1408" stroke-width="4"/><path d="M29 72 V28 L50 54 L71 28 V72" fill="none" stroke="#3d2b08" stroke-width="8"/></svg></div>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="container hero-inner">
+        <h1 class="hero-title" id="heroTitle">Explore your city,<br><em>one box</em> at a time.</h1>
+        <p class="intro-lede">Each month, Marlowby sends you a box of food, handmade goods and stories from the small businesses of one American city.</p>
+        <div class="row-btns"><a class="z-btn z-btn--primary" href="plans.html">See plans</a><a class="z-btn z-btn--secondary" href="cities.html">Browse cities</a></div>
       </div>
     </section>
 
@@ -394,9 +337,6 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <!-- GSAP animation library (homepage intro) -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
