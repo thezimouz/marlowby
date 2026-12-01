@@ -70,7 +70,7 @@ if (mapEl && window.L) {
   const map = L.map(mapEl, { zoomControl: true, scrollWheelZoom: false, attributionControl: true, zoomSnap: 0.25 });
   // OpenStreetMap's own map tiles: free, no API key needed
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 19,
+    maxZoom: 19, keepBuffer: 6, updateWhenZooming: false,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(map);
   map.fitBounds(US, { padding: [20, 20] });
@@ -80,23 +80,53 @@ if (mapEl && window.L) {
     m.on("click", () => zoomTo(i));
     return m;
   });
-  const trips = L.layerGroup().addTo(map);
+  // The gold paths are drawn on their own canvas laid over the map and redrawn on every frame of a
+  // zoom or pan, so the line keeps the same thickness and dash size at every zoom level.
+  const tripCanvas = document.createElement("canvas");
+  tripCanvas.className = "trip-canvas";
+  mapEl.appendChild(tripCanvas);
+  const trips = [];   // { pts, shown } where shown is how much of the path is drawn (0 to 1)
   let current = -1, busy = 0;
+  function renderTrips() {
+    const w = mapEl.clientWidth, h = mapEl.clientHeight, dpr = window.devicePixelRatio || 1;
+    if (tripCanvas.width !== Math.round(w * dpr) || tripCanvas.height !== Math.round(h * dpr)) {
+      tripCanvas.width = Math.round(w * dpr); tripCanvas.height = Math.round(h * dpr);
+    }
+    const ctx = tripCanvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    trips.forEach((t, k) => {
+      const latest = k === trips.length - 1;
+      const n = Math.max(2, Math.round(t.shown * (t.pts.length - 1)) + 1);
+      ctx.beginPath();
+      t.pts.slice(0, n).forEach((ll, j) => {
+        const p = map.latLngToContainerPoint(ll);
+        j ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y);
+      });
+      ctx.strokeStyle = latest ? "rgba(222, 181, 84, 1)" : "rgba(222, 181, 84, .4)";
+      ctx.lineWidth = latest ? 4 : 3;
+      ctx.lineCap = "round";
+      ctx.setLineDash([8, 9]);
+      ctx.stroke();
+    });
+  }
+  map.on("move zoom resize viewreset", renderTrips);
 
   // a gentle curve between two places, as a list of points (drawn bit by bit)
-  function curve(a, b, n = 60) {
+  function curve(a, b, n = 80) {
     const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], d = Math.hypot(b[0] - a[0], b[1] - a[1]);
     const ctrl = [mid[0] + d * 0.25, mid[1]];
     return Array.from({ length: n + 1 }, (_, k) => { const t = k / n, u = 1 - t; return [u * u * a[0] + 2 * u * t * ctrl[0] + t * t * b[0], u * u * a[1] + 2 * u * t * ctrl[1] + t * t * b[1]]; });
   }
   function drawLine(pts, ms, done) {
-    trips.eachLayer((l) => l.setStyle({ opacity: 0.35, weight: 3 }));
-    const line = L.polyline([pts[0]], { color: "#deb554", weight: 4, opacity: 1, dashArray: "8 8", lineCap: "round" }).addTo(trips);
-    if (reduceMotion) { line.setLatLngs(pts); done(); return; }
+    const trip = { pts, shown: reduceMotion ? 1 : 0 };
+    trips.push(trip);
+    if (reduceMotion) { renderTrips(); done(); return; }
     const start = performance.now();
     (function step(now) {
       const t = Math.min(1, (now - start) / ms);
-      line.setLatLngs(pts.slice(0, Math.max(2, Math.round(t * (pts.length - 1)) + 1)));
+      trip.shown = 1 - Math.pow(1 - t, 3);   // ease out
+      renderTrips();
       if (t < 1) requestAnimationFrame(step); else done();
     })(start);
   }
@@ -145,25 +175,19 @@ if (mapEl && window.L) {
     const c = CITIES[i];
     if (reduceMotion) { map.setView(centerFor(c.ll, CITY_ZOOM), CITY_ZOOM); showCard(i); return; }
     if (from < 0) {
-      map.flyTo(centerFor(c.ll, CITY_ZOOM), CITY_ZOOM, { duration: 1.6 });
+      map.flyTo(centerFor(c.ll, CITY_ZOOM), CITY_ZOOM, { duration: 2.2, easeLinearity: 0.15 });
       map.once("moveend", () => run === busy && showCard(i));
       return;
     }
-    // 1) zoom out to show both cities  2) draw the path  3) fly in to the new one
-    const both = L.latLngBounds([CITIES[from].ll, c.ll]).pad(0.35);
-    map.flyToBounds(both, { duration: 1.1, maxZoom: 7 });
-    map.once("moveend", () => {
-      if (run !== busy) return;
-      drawLine(curve(CITIES[from].ll, c.ll), 1000, () => {
-        if (run !== busy) return;
-        map.flyTo(centerFor(c.ll, CITY_ZOOM), CITY_ZOOM, { duration: 1.6 });
-        map.once("moveend", () => run === busy && showCard(i));
-      });
-    });
+    // One smooth flight: Leaflet's flyTo pulls back and swoops in on the new city,
+    // while the gold path draws itself from the last city at the same time.
+    drawLine(curve(CITIES[from].ll, c.ll), 1700, () => {});
+    map.flyTo(centerFor(c.ll, CITY_ZOOM), CITY_ZOOM, { duration: 2.6, easeLinearity: 0.15 });
+    map.once("moveend", () => run === busy && showCard(i));
   }
   function zoomOut() {
     current = -1; busy++; setActive(-1); card.hidden = true;
-    map.flyToBounds(US, { duration: reduceMotion ? 0 : 1.2, padding: [20, 20] });
+    map.flyToBounds(US, { duration: reduceMotion ? 0 : 1.8, easeLinearity: 0.15, padding: [20, 20] });
   }
 
   buttons.forEach((b, i) => b.addEventListener("click", () => zoomTo(i)));

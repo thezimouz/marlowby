@@ -1219,3 +1219,4 @@ a:hover { color: var(--ink); }
 .contact-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); max-width: 560px; }
 .contact-list li { display: flex; justify-content: space-between; gap: 16px; padding-block: 16px; border-bottom: 1px solid var(--line); font-size: 18px; }
 .contact-list span { font: 500 12px/1.6 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.trip-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 450; pointer-events: none; }
