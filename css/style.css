@@ -1220,3 +1220,16 @@ a:hover { color: var(--ink); }
 .contact-list li { display: flex; justify-content: space-between; gap: 16px; padding-block: 16px; border-bottom: 1px solid var(--line); font-size: 18px; }
 .contact-list span { font: 500 12px/1.6 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .trip-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 450; pointer-events: none; }
+
+/* Review spotlight: one good review at a time, fading to the next */
+.review-spotlight { margin: 0; padding: clamp(28px, 4vw, 48px); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); max-width: 880px; transition: opacity 350ms ease; }
+.review-spotlight.is-fading { opacity: 0; }
+.review-spotlight .stars { color: var(--gold-400); font-size: 22px; letter-spacing: .1em; margin-bottom: 14px; }
+.review-spotlight blockquote { margin: 0 0 18px; }
+.review-spotlight blockquote p { font-size: clamp(20px, 2.2vw, 28px); line-height: 1.4; color: var(--ink); margin: 0; }
+.review-spotlight figcaption { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; color: var(--muted); }
+.review-spotlight figcaption strong { color: var(--ink); }
+.spot-dots { display: flex; gap: 8px; margin-top: 20px; }
+.spot-dots button { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 0; background: var(--blue-200); cursor: pointer; }
+.spot-dots button[aria-current="true"] { background: var(--blue-600); }
+@media (prefers-reduced-motion: reduce) { .review-spotlight { transition: none; } }

@@ -63,27 +63,11 @@
     <section class="section--tight">
       <div class="container">
 
+        <!-- SPOTLIGHT (js/main.js): cycles through the approved 4- and 5-star reviews -->
+        <figure class="review-spotlight mb-5" data-review-spotlight hidden></figure>
         <p class="review-summary mb-5" id="reviewSummary" aria-live="polite"></p>
-        <!-- REAL REVIEWS: one <li> per review. Quote exactly what the person said, with their permission.
-             Everyone quoted needs a signed BPA Release Form. Add data-rating="1" to "5" on the <li>
-             and fill the stars, e.g. &#9733;&#9733;&#9733;&#9733;&#9734; for 4 stars. -->
-        <ol class="review-list" id="reviewList" data-stagger>
-          <li class="review">
-            <p class="stars" aria-hidden="true">&#9734;&#9734;&#9734;&#9734;&#9734;</p>
-            <blockquote class="mb-3"><p class="mb-0">[Their review, word for word.]</p></blockquote>
-            <p class="who mb-0"><strong>[First name, last initial]</strong><span>[Plan] &middot; [City box] &middot; [Month, year]</span></p>
-          </li>
-          <li class="review">
-            <p class="stars" aria-hidden="true">&#9734;&#9734;&#9734;&#9734;&#9734;</p>
-            <blockquote class="mb-3"><p class="mb-0">[Their review, word for word.]</p></blockquote>
-            <p class="who mb-0"><strong>[First name, last initial]</strong><span>[Plan] &middot; [City box] &middot; [Month, year]</span></p>
-          </li>
-          <li class="review">
-            <p class="stars" aria-hidden="true">&#9734;&#9734;&#9734;&#9734;&#9734;</p>
-            <blockquote class="mb-3"><p class="mb-0">[Their review, word for word.]</p></blockquote>
-            <p class="who mb-0"><strong>[First name, last initial]</strong><span>[Plan] &middot; [City box] &middot; [Month, year]</span></p>
-          </li>
-        </ol>
+        <!-- REVIEWS (js/main.js): loaded from the team's Google Sheet; only rows marked Approved show here -->
+        <ol class="review-list" id="reviewList"></ol>
       </div>
     </section>
 
@@ -97,7 +81,7 @@
         <form class="row g-4 review-form" id="reviewForm" novalidate>
           <div class="col-md-6"><label class="form-label" for="rvName">Name</label><input class="form-control" id="rvName" autocomplete="given-name" maxlength="40" required><div class="field-error" id="rvNameErr"></div></div>
           <div class="col-md-3"><label class="form-label" for="rvPlan">Plan</label><select class="form-select" id="rvPlan"><option>Explorer</option><option selected>Local</option><option>Insider</option></select></div>
-          <div class="col-md-3"><label class="form-label" for="rvCity">Box</label><select class="form-select" id="rvCity"><option>Ann Arbor</option><option>Portland</option><option>Austin</option><option>Santa Fe</option></select></div>
+          <div class="col-md-3"><label class="form-label" for="rvCity">Box</label><select class="form-select" id="rvCity"><option>Ann Arbor</option><option>Champaign</option><option>Chicago</option><option>Madison</option><option>Seattle</option><option>Portland</option><option>Asheville</option><option>Savannah</option><option>Austin</option><option>Santa Fe</option></select></div>
           <div class="col-12">
             <fieldset><legend class="form-label">Rating</legend><div class="star-input"><input type="radio" class="visually-hidden" name="rating" id="r5" value="5"><label for="r5" title="5 stars">&#9733;<span class="visually-hidden">5 stars</span></label><input type="radio" class="visually-hidden" name="rating" id="r4" value="4"><label for="r4" title="4 stars">&#9733;<span class="visually-hidden">4 stars</span></label><input type="radio" class="visually-hidden" name="rating" id="r3" value="3"><label for="r3" title="3 stars">&#9733;<span class="visually-hidden">3 stars</span></label><input type="radio" class="visually-hidden" name="rating" id="r2" value="2"><label for="r2" title="2 stars">&#9733;<span class="visually-hidden">2 stars</span></label><input type="radio" class="visually-hidden" name="rating" id="r1" value="1"><label for="r1" title="1 star">&#9733;<span class="visually-hidden">1 star</span></label></div></fieldset>
             <div class="field-error" id="rvRatingErr"></div>
@@ -106,7 +90,7 @@
             <div class="d-flex justify-content-between"><div class="field-error" id="rvTextErr"></div><span class="note" id="rvCount">0 / 500</span></div></div>
           <div class="col-12 d-flex flex-wrap align-items-center gap-3">
             <button class="z-btn z-btn--primary" type="submit">Post review</button>
-            <span class="note">Reviews you post are saved in this browser only. This is a student project, so nothing is sent anywhere.</span>
+            <span class="note" id="rvNote">Reviews show up for everyone once our team approves them.</span>
           </div>
         </form>
         <p class="form-success mt-3 mb-0" id="rvDone" role="status"></p>

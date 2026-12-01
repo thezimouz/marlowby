@@ -461,51 +461,135 @@ if (cartList) {
   render();
 }
 
-// 8. Reviews: average rating, plus a form that adds a review to the top of the list.
+// 8. Reviews, shared online through the team's Google Form and Google Sheet.
+//    Posting sends the review to the Google Form. The page reads the form's Sheet (published as CSV)
+//    and shows only rows the team has marked "Yes" in its Approved column, so spam never appears.
+//    Fill in REVIEWS_SETUP once the form and sheet exist; until then reviews stay in this browser only.
+const REVIEWS_SETUP = {
+  form: "",        // the form's address ending in /formResponse
+  fields: { name: "", plan: "", city: "", rating: "", text: "" },   // each question's "entry.123456789" id
+  sheetCsv: ""     // the sheet's "Publish to web" CSV link
+};
 const reviewList = document.getElementById("reviewList");
-if (reviewList) {
-  const KEY = "marlowby-reviews";
-  const stars = (n) => "★".repeat(n) + "☆".repeat(5 - n);
+const spotlights = [...document.querySelectorAll("[data-review-spotlight]")];
+const online = !!(REVIEWS_SETUP.form && REVIEWS_SETUP.sheetCsv);
+const stars = (n) => "★".repeat(n) + "☆".repeat(5 - n);
 
-  function addReview(r, isNew) {
-    const li = document.createElement("li");
-    li.className = "review is-visible" + (isNew ? " is-new" : "");
-    li.dataset.rating = r.rating;
-    const st = document.createElement("p"); st.className = "stars"; st.textContent = stars(r.rating);
-    st.setAttribute("aria-label", r.rating + " out of 5 stars");
-    const bq = document.createElement("blockquote"); bq.className = "mb-3";
-    const q = document.createElement("p"); q.className = "mb-0"; q.textContent = r.text; bq.appendChild(q);
-    const who = document.createElement("p"); who.className = "who mb-0";
-    const nm = document.createElement("strong"); nm.textContent = r.name;
-    const meta = document.createElement("span"); meta.textContent = r.plan + " · " + r.city + " box · " + r.date;
-    who.append(nm, meta);
-    li.append(st, bq, who);
-    reviewList.prepend(li);
+function reviewItem(r, isNew) {
+  const li = document.createElement("li");
+  li.className = "review is-visible" + (isNew ? " is-new" : "");
+  li.dataset.rating = r.rating;
+  const st = document.createElement("p"); st.className = "stars"; st.textContent = stars(r.rating);
+  st.setAttribute("aria-label", r.rating + " out of 5 stars");
+  const bq = document.createElement("blockquote"); bq.className = "mb-3";
+  const q = document.createElement("p"); q.className = "mb-0"; q.textContent = r.text; bq.appendChild(q);
+  const who = document.createElement("p"); who.className = "who mb-0";
+  const nm = document.createElement("strong"); nm.textContent = r.name;
+  const meta = document.createElement("span"); meta.textContent = [r.plan, r.city && r.city + " box", r.date].filter(Boolean).join(" · ");
+  who.append(nm, meta);
+  li.append(st, bq, who);
+  return li;
+}
+
+// a small CSV reader (handles quotes, commas and line breaks inside a review)
+function parseCsv(text) {
+  const rows = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (ch === '"') q = false; else cell += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ",") { row.push(cell); cell = ""; }
+    else if (ch === "\n" || ch === "\r") { if (ch === "\r" && text[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
+    else cell += ch;
   }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+function rowsToReviews(rows) {
+  const head = (rows.shift() || []).map((h) => h.toLowerCase());
+  const col = (...words) => head.findIndex((h) => words.some((w) => h.includes(w)));
+  const c = { time: col("timestamp"), name: col("name"), plan: col("plan"), city: col("box", "city"), rating: col("rating", "star"), text: col("review"), ok: col("approved") };
+  return rows.filter((r) => c.ok >= 0 && /^(yes|y|true|approved|x)$/i.test((r[c.ok] || "").trim()))
+    .map((r) => {
+      const when = new Date(r[c.time]);
+      return {
+        name: (r[c.name] || "").trim(), plan: (r[c.plan] || "").trim(), city: (r[c.city] || "").trim(),
+        rating: Math.max(1, Math.min(5, parseInt(r[c.rating], 10) || 5)), text: (r[c.text] || "").trim(),
+        when: isNaN(when) ? 0 : when.getTime(),
+        date: isNaN(when) ? "" : when.toLocaleDateString("en-US", { month: "long", year: "numeric" })
+      };
+    })
+    .filter((r) => r.name && r.text)
+    .sort((x, y) => y.when - x.when);
+}
 
-  function updateSummary() {
-    const rated = [...reviewList.querySelectorAll("[data-rating]")].map((li) => Number(li.dataset.rating));
-    const out = document.getElementById("reviewSummary");
-    if (!rated.length) { out.textContent = "No reviews yet. Be the first."; return; }
-    const avg = rated.reduce((a, b) => a + b, 0) / rated.length;
-    out.innerHTML = "";
-    const st = document.createElement("span"); st.className = "stars-inline"; st.textContent = stars(Math.round(avg)) + " ";
-    out.append(st, document.createTextNode(avg.toFixed(1) + " out of 5 from " + rated.length + (rated.length === 1 ? " review" : " reviews")));
+// SPOTLIGHT: one good review at a time (4 or 5 stars), fading to the next every 7 seconds
+function startSpotlight(all) {
+  const good = all.filter((r) => r.rating >= 4);
+  spotlights.forEach((el) => {
+    const section = el.closest(".review-home");
+    if (!good.length) { el.hidden = true; if (section) section.hidden = true; return; }
+    el.hidden = false; if (section) section.hidden = false;
+    el.innerHTML = '<p class="stars" aria-hidden="true"></p><blockquote><p></p></blockquote><figcaption><strong></strong><span></span></figcaption><div class="spot-dots" role="group" aria-label="Choose a review"></div>';
+    const [st, q, nm, meta, dots] = ["p.stars", "blockquote p", "figcaption strong", "figcaption span", ".spot-dots"].map((sel) => el.querySelector(sel));
+    let i = 0, timer = null;
+    function show(k) {
+      i = (k + good.length) % good.length; const r = good[i];
+      el.classList.add("is-fading");
+      setTimeout(() => {
+        st.textContent = stars(r.rating); q.textContent = "“" + r.text + "”"; nm.textContent = r.name;
+        meta.textContent = [r.plan, r.city && r.city + " box"].filter(Boolean).join(" · ");
+        [...dots.children].forEach((d, j) => d.setAttribute("aria-current", String(j === i)));
+        el.classList.remove("is-fading");
+      }, reduceMotion ? 0 : 350);
+    }
+    if (good.length > 1) good.forEach((_, j) => {
+      const d = document.createElement("button"); d.type = "button"; d.setAttribute("aria-label", "Review " + (j + 1));
+      d.addEventListener("click", () => { show(j); restart(); }); dots.appendChild(d);
+    });
+    const restart = () => { clearInterval(timer); if (good.length > 1 && !reduceMotion) timer = setInterval(() => show(i + 1), 7000); };
+    el.addEventListener("mouseenter", () => clearInterval(timer)); el.addEventListener("mouseleave", restart);
+    show(0); restart();
+  });
+}
+
+function updateSummary(all) {
+  const out = document.getElementById("reviewSummary");
+  if (!out) return;
+  if (!all.length) { out.textContent = "No reviews yet. Be the first."; return; }
+  const avg = all.reduce((a, r) => a + r.rating, 0) / all.length;
+  out.innerHTML = "";
+  const st = document.createElement("span"); st.className = "stars-inline"; st.textContent = stars(Math.round(avg)) + " ";
+  out.append(st, document.createTextNode(avg.toFixed(1) + " out of 5 from " + all.length + (all.length === 1 ? " review" : " reviews")));
+}
+
+const LOCAL_KEY = "marlowby-reviews";
+function localReviews() { try { return JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]"); } catch (e) { return []; } }
+let allReviews = [];
+function showAll(list) {
+  allReviews = list;
+  if (reviewList) { reviewList.innerHTML = ""; list.forEach((r) => reviewList.appendChild(reviewItem(r, false))); updateSummary(list); }
+  startSpotlight(list);
+}
+if (reviewList || spotlights.length) {
+  if (online) {
+    fetch(REVIEWS_SETUP.sheetCsv, { cache: "no-store" })
+      .then((res) => res.text()).then((t) => showAll(rowsToReviews(parseCsv(t))))
+      .catch(() => { const out = document.getElementById("reviewSummary"); if (out) out.textContent = "Reviews couldn't load right now. Try again in a minute."; startSpotlight([]); });
+  } else {
+    showAll(localReviews());
   }
+}
 
-  let saved = [];
-  try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { saved = []; }
-  saved.forEach((r) => addReview(r, false));
-  updateSummary();
-
-  const form = document.getElementById("reviewForm");
+const reviewForm = document.getElementById("reviewForm");
+if (reviewForm) {
   const name = document.getElementById("rvName"), text = document.getElementById("rvText");
   const count = document.getElementById("rvCount");
+  if (!online) document.getElementById("rvNote").textContent = "Reviews are saved in this browser until the team's review sheet is connected.";
   text.addEventListener("input", () => (count.textContent = text.value.length + " / 500"));
-
-  form.addEventListener("submit", (e) => {
+  reviewForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    const rating = form.querySelector("input[name=rating]:checked");
+    const rating = reviewForm.querySelector("input[name=rating]:checked");
     const errs = {
       rvNameErr: name.value.trim() ? "" : "Enter your name.",
       rvRatingErr: rating ? "" : "Choose a star rating.",
@@ -515,19 +599,29 @@ if (reviewList) {
     name.classList.toggle("is-bad", !!errs.rvNameErr);
     text.classList.toggle("is-bad", !!errs.rvTextErr);
     if (Object.values(errs).some(Boolean)) return;
-
     const r = {
       name: name.value.trim(), rating: Number(rating.value), text: text.value.trim(),
       plan: document.getElementById("rvPlan").value, city: document.getElementById("rvCity").value,
       date: new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" })
     };
-    addReview(r, true);
-    saved.unshift(r);
-    try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (err) { /* still shown on the page */ }
-    updateSummary();
-    form.reset(); count.textContent = "0 / 500";
-    document.getElementById("rvDone").textContent = "Thanks. Your review is at the top of the list.";
-    reviewList.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    const done = document.getElementById("rvDone");
+    const finish = (msg) => { reviewForm.reset(); count.textContent = "0 / 500"; done.textContent = msg; };
+    if (online) {
+      const f = REVIEWS_SETUP.fields, body = new FormData();
+      body.append(f.name, r.name); body.append(f.plan, r.plan); body.append(f.city, r.city);
+      body.append(f.rating, String(r.rating)); body.append(f.text, r.text);
+      done.textContent = "Sending…";
+      // Google Forms doesn't answer cross-site requests, so the reply can't be read; a network error still lands in catch
+      fetch(REVIEWS_SETUP.form, { method: "POST", mode: "no-cors", body })
+        .then(() => finish("Thanks! Your review will show up for everyone once our team approves it."))
+        .catch(() => { done.textContent = "That didn't send. Check your connection and try again."; });
+    } else {
+      const saved = localReviews(); saved.unshift(r);
+      try { localStorage.setItem(LOCAL_KEY, JSON.stringify(saved)); } catch (err) { /* still shown below */ }
+      showAll(saved);
+      finish("Thanks. Your review is at the top of the list.");
+      reviewList.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    }
   });
 }
 
