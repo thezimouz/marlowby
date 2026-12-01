@@ -1234,3 +1234,35 @@ a:hover { color: var(--ink); }
 .spot-dots button[aria-current="true"] { background: var(--blue-600); }
 @media (prefers-reduced-motion: reduce) { .review-spotlight { transition: none; } }
 .makers-intro { max-width: 22em; }
+
+/* ---------- Narrower screens (tablets, small laptops, split windows) ---------- */
+/* Photo cards fill their column instead of growing past it */
+.photo-card--wide { width: 100%; }
+/* "/month" under the big plan prices: larger, so it doesn't look lost */
+.plan .plan-price small, .plan-price small { font-size: clamp(20px, 1.8vw, 24px); font-weight: 600; margin-top: 10px; letter-spacing: .01em; }
+/* Text over photos: a stronger shade behind it when the screen is narrower, so it stays readable */
+@media (max-width: 1199.98px) {
+  .bleed::after { background: linear-gradient(0deg, rgba(20, 34, 54, .82) 0%, rgba(20, 34, 54, .62) 55%, rgba(20, 34, 54, .35) 100%); }
+  .photo-header::after { background: rgba(20, 34, 54, .45); }
+}
+/* Phones: the map fills the screen width (it was sized by its height and spilled off the side) */
+@media (max-width: 767.98px) {
+  .map-canvas { width: 100%; aspect-ratio: auto; height: 480px; }
+}
+/* The plan comparison table scrolls sideways inside its box on small phones instead of widening the page */
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+@media (max-width: 575.98px) {
+  .compare { table-layout: fixed; width: 100%; }
+  .compare th, .compare td { padding: 10px 4px; font-size: 13px; overflow-wrap: break-word; }
+  .compare thead th { font-size: 12px; letter-spacing: 0; }
+  .compare tbody th { width: 34%; padding-left: 0; }
+}
+/* Page titles over photos: shrink with the screen so long words like "Subscription" and "Promotions" fit on phones */
+.photo-header h1 { font-size: clamp(36px, 10.5vw, 128px); overflow-wrap: break-word; hyphens: manual; }
+@media (max-width: 420px) { .photo-header h1 { font-size: clamp(32px, 9.6vw, 44px); } }
+/* Phones: big headings shrink so long words ("Everything", "Subscription") never run off the screen */
+h1, h2, .split-title, .bleed-title { overflow-wrap: break-word; }
+@media (max-width: 480px) {
+  h2, .section-head h2 { font-size: clamp(28px, 8.4vw, 40px); }
+  .split-title, .bleed-title { font-size: clamp(36px, 11vw, 52px); }
+}
