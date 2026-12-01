@@ -1097,7 +1097,7 @@ a:hover { color: var(--ink); }
 .hero-title em { color: #deb554; }
 .hero-title { color: #2c4260; }
 /* Headline all one soft black, no yellow words */
-.hero-title, .hero-title em { color: #1b2840; }
+.hero-title, .hero-title em { color: #182f49; }
 
 /* ===================================================================
    A family of blues and golds (same two hues, different lightness)
@@ -1190,3 +1190,10 @@ a:hover { color: var(--ink); }
 .to-top:hover::after { opacity: 1; }
 .mystery-seal { display: block; height: 72px; width: auto; margin-bottom: 18px; padding: 12px 14px; background: rgba(255, 255, 255, .92); border-radius: 50%; aspect-ratio: 1; object-fit: contain; box-shadow: 0 6px 20px rgba(0, 0, 0, .2); }
 .footer-m { height: 22px; width: auto; vertical-align: -5px; margin-right: 10px; }
+
+/* Promotions: "more coming each season" note under the deal */
+.promo-soon { display: flex; gap: 28px; align-items: center; margin-top: clamp(56px, 8vw, 96px); padding: clamp(28px, 4vw, 44px); background: var(--gold-50); border: 1px solid var(--gold-200); border-radius: var(--radius-lg); }
+.promo-soon img { flex: none; height: 64px; width: auto; }
+.promo-soon-title { font-size: clamp(28px, 3.4vw, 44px); margin-bottom: 10px; }
+@media (max-width: 575.98px) { .promo-soon { flex-direction: column; align-items: flex-start; } }
+.promo .add-btn { position: static; opacity: 1; transform: none; width: auto; left: auto; right: auto; bottom: auto; }
