@@ -1209,3 +1209,8 @@ a:hover { color: var(--ink); }
 .logo-head { height: 46px; width: auto; } @media (max-width: 575.98px) { .logo-head { height: 36px; } }
 .bleed .plans-lede { color: #fbf6ec; max-width: 44em; margin-top: -12px; text-shadow: 0 2px 14px rgba(20,30,45,.5); }
 .reel-mystery .bleed-title { font-size: clamp(96px, 12vw, 180px); line-height: .95; }
+/* Logo M a touch taller than "arlowby" */
+.logo-head { height: 50px; }
+.offcanvas-title .logo-word { height: 42px; }
+.footer-brand .logo-word { height: 60px; }
+@media (max-width: 575.98px) { .logo-head { height: 40px; } }
