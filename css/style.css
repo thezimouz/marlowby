@@ -1132,3 +1132,14 @@ a:hover { color: var(--ink); }
 .plan-badge--pop { background: var(--gold-300); color: var(--blue-800); }
 .plan-badge--outline { border-color: var(--gold-400); color: var(--gold-800); }
 .plan .z-btn--secondary { background: #fff; }
+
+/* Logo: full "Marlowby" at the top of the page; once you scroll, it tucks down to just the M.
+   Phones always show just the M. The menu and footer always show the full logo. */
+.site-nav .navbar-brand { gap: 0; }
+.logo-mark-only { display: block; height: 38px; width: auto; flex: none; }
+.brand-text { display: block; overflow: hidden; max-width: 150px; margin-left: 4px; transition: max-width 450ms cubic-bezier(.2, .7, .2, 1), opacity 300ms ease-out; }
+.brand-text img { display: block; height: 38px; width: auto; max-width: none; }
+.js body:not(.logo-open) .brand-text { max-width: 0; opacity: 0; }
+.js body:not(.logo-open) .brand:hover .brand-text, .js body:not(.logo-open) .brand:focus-visible .brand-text { max-width: 150px; opacity: 1; }
+@media (max-width: 575.98px) { .brand-text { display: none; } }
+@media (prefers-reduced-motion: reduce) { .brand-text { transition: none; } }
