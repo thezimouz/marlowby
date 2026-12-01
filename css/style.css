@@ -6,9 +6,9 @@
 
 :root {
   /* Light base: warm off-white page, navy text. Navy bands (.band) and the footer flip to dark. */
-  --bg: #faf5ea;          /* page background */
+  --bg: #fcf9f3;          /* page background */
   --surface: #fffdf7;     /* raised areas, cards, inputs */
-  --line: #e8e0d0;        /* dividers */
+  --line: #ece6da;        /* dividers */
   --line-strong: #93a6bd; /* borders of things you click or type in */
   --ink: #1f3550;         /* main text (deep blue-teal) */
   --muted: #4c6078;       /* secondary text */
@@ -17,7 +17,7 @@
   --primary: #3d74b0;     /* primary buttons (cyan blue) */
   --on-primary: #ffffff;
   --dark: #1f3550;        /* footer */
-  --box: #8fb5e0;         /* the gift box and illustrations */
+  --box: #b6cfec;         /* the gift box and illustrations */
   --danger: #b42318;      /* form errors */
 
   /* Pop color: brass (about 5-10% of a page) */
@@ -51,7 +51,7 @@
 /* Navy sections: the same tokens, flipped. Everything inside follows automatically. */
 .band, .site-footer {
   /* bands and the footer: pastel cyan blue with dark text */
-  --bg: #dbe8f5; --surface: #eaf2fa; --line: #bfd3e8; --line-strong: #86a3c2;
+  --bg: #e9f1fa; --surface: #f3f7fc; --line: #d3e1f0; --line-strong: #86a3c2;
   --ink: #1f3550; --muted: #46607d; --faint: #5f7690;
   --primary: #3d74b0; --on-primary: #ffffff; --pop-ink: #8a5a08; --danger: #b42318;
   background: var(--bg); color: var(--ink);
@@ -1000,7 +1000,7 @@ a:hover { color: var(--ink); }
 .svg-pin { cursor: pointer; }
 .svg-pin-dot { fill: var(--ink); stroke: #fff; stroke-width: 3; transition: fill 200ms; }
 .svg-pin-ring { fill: rgba(255, 199, 102, .18); stroke: var(--pop); stroke-width: 2; opacity: 0; transition: opacity 200ms; }
-.svg-pin-label { font: 600 15px var(--font-body); fill: var(--ink); paint-order: stroke; stroke: #faf5ea; stroke-width: 4px; }
+.svg-pin-label { font: 600 15px var(--font-body); fill: var(--ink); paint-order: stroke; stroke: #fcf9f3; stroke-width: 4px; }
 .svg-pin:hover .svg-pin-ring, .svg-pin.is-active .svg-pin-ring { opacity: 1; }
 .svg-pin.is-active .svg-pin-dot { fill: var(--pop); }
 .map-canvas { aspect-ratio: 975 / 610; min-height: 0; }
@@ -1010,7 +1010,7 @@ a:hover { color: var(--ink); }
 .plan h3 { margin-top: var(--space-4); }
 
 /* Cities map decoration: sea with waves, raised paper land, ocean labels, compass, title plate, landmark icons */
-.us-map .sea { fill: #dfe9f4; }
+.us-map .sea { fill: #eaf1f8; }
 .us-map .nation { fill: #efe5cf; }
 .us-map .nation-paper { fill: #fff; }
 .sea-label { font: italic 500 13px var(--font-mono); letter-spacing: .32em; text-transform: uppercase; fill: #7f93ad; }
@@ -1059,11 +1059,20 @@ a:hover { color: var(--ink); }
 
 /* Lighter, more pastel touches */
 .hero-title em { color: #d9962a; }
-.plan--featured { background: #cfe0f3; border-color: #9fbde3; }
+.plan--featured { background: #e3edf9; border-color: #c3d7ee; }
 .plan--featured h3, .plan--featured .plan-price { color: var(--ink); }
 .plan--featured p, .plan--featured .plan-price small, .plan--featured ul { color: var(--muted); }
-.plan--featured li { border-color: #b3cbe8; }
+.plan--featured li { border-color: #cddcee; }
 .plan--featured .plan-save { color: var(--pop-ink) !important; }
 .plan--featured .z-btn--primary { background: var(--primary); color: var(--on-primary); }
 .plan--featured .z-btn--primary:hover { background: var(--pop); color: var(--on-pop); }
 .z-btn--pop:hover { background: #f5b443; color: var(--on-pop); }
+
+/* Even lighter: pastel blue buttons with dark text, softer tints over photos */
+:root { --primary: #b9d3f0; --on-primary: #1f3550; }
+.band, .site-footer { --primary: #a9c8ec; --on-primary: #1f3550; }
+.z-btn--primary:hover { background: var(--pop); color: var(--on-pop); }
+.photo-header::after { background: linear-gradient(90deg, rgba(27, 46, 71, .62) 0%, rgba(27, 46, 71, .4) 45%, rgba(27, 46, 71, .08) 100%); }
+.bleed::after { background: linear-gradient(0deg, rgba(27, 46, 71, .62) 0%, rgba(27, 46, 71, .2) 45%, transparent 75%); }
+.bleed--plans::after { background: rgba(27, 46, 71, .42); }
+.photo-header h1, .photo-header .lede, .bleed-title, .bleed .lede, .bleed .big-sentence { text-shadow: 0 2px 18px rgba(20, 30, 45, .45); }
