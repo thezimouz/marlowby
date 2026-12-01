@@ -88,8 +88,11 @@ if (usMap) {
     const c = CITIES[i];
     document.getElementById("cityTag").textContent = c.when;
     document.getElementById("cityName").textContent = c.name + ", " + c.state;
-    document.getElementById("cityDesc").textContent = "[Description of " + c.name + ".]";
+    if (c.name !== "Ann Arbor") document.getElementById("cityDesc").textContent = "[Description of " + c.name + ".]";
+    else document.getElementById("cityDesc").textContent = document.getElementById("cityDesc").dataset.aa || document.getElementById("cityDesc").textContent;
     document.getElementById("itemTrack").scrollLeft = 0;
+    // show only this city's items in the "In the box" row
+    document.querySelectorAll("#itemTrack .track-item").forEach((t) => { t.hidden = t.dataset.city !== c.name; });
     const photo = document.getElementById("cityPhoto");
     if (photo && buttons[i].dataset.photo) {
       photo.classList.add("is-swapping");
@@ -699,4 +702,14 @@ if (planCards) {
   }
   document.querySelectorAll("input[name=planLength]").forEach((r) => r.addEventListener("change", update));
   update();
+}
+
+// 10. Makers page: filter the makers by city (the tray of city buttons above the grid)
+const makerFilter = document.querySelector(".maker-filter");
+if (makerFilter) {
+  const cards = [...document.querySelectorAll("#makerGrid .maker-col, .maker-feature")];
+  makerFilter.addEventListener("change", (e) => {
+    const city = e.target.value;
+    cards.forEach((c) => { c.hidden = city !== "All" && c.dataset.city !== city; });
+  });
 }
