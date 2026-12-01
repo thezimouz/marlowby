@@ -43,7 +43,6 @@ BPA Website Design & Development Team project. Live site (when the repository is
 
 - `images/items/`: box items and crinkle paper modeled and rendered by our team in Blender 4.2 (script: generator folder, `blender/items.py`)
 - Anton font (Google Fonts, SIL Open Font License)
-- Place search: OpenStreetMap data via the Overpass API and Nominatim (ODbL)
 
 - Bootstrap 5.3 (MIT License), https://getbootstrap.com
 - Leaflet 1.9.4 map library (BSD-2-Clause), https://leafletjs.com; map data OpenStreetMap contributors (ODbL); map style CARTO basemaps

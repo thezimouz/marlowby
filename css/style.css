@@ -1163,3 +1163,30 @@ a:hover { color: var(--ink); }
 .maker-item span { display: block; font: 500 11px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--gold-800); margin-bottom: 6px; }
 .maker-feature .maker-item { border-top: 0; padding-top: 0; }
 .maker-filter { flex-wrap: wrap; }
+
+/* Cities page: the real map */
+.real-map { position: absolute; inset: 0; z-index: 1; background: #e8eef2; }
+.real-map .leaflet-control-attribution { font-size: 10px; }
+.city-pin { background: none; border: 0; }
+.city-pin-dot { display: block; width: 18px; height: 18px; border-radius: 50%; background: var(--blue-400); border: 3px solid #fff; box-shadow: 0 2px 6px rgba(27, 40, 64, .35); transition: transform 200ms, background 200ms; }
+.city-pin-name { position: absolute; left: 22px; top: -2px; white-space: nowrap; font: 600 13px/1 var(--font-body); color: var(--ink); background: rgba(255, 255, 255, .9); padding: 4px 7px; border-radius: 4px; box-shadow: 0 1px 3px rgba(27, 40, 64, .2); }
+.city-pin:hover .city-pin-dot, .city-pin.is-active .city-pin-dot { transform: scale(1.25); background: var(--gold-400); }
+.city-pin.is-active .city-pin-name { background: var(--ink); color: #fff; }
+.real-map .leaflet-control-zoom { margin-top: 70px; }
+
+/* Logo: always the full logo in the header, a bit bigger. The single M is used on its own for
+   the browser tab icon, the back-to-top button, the mystery "next city" card and the footer's last line. */
+.logo-mark-only, .brand-text img { height: 46px; }
+.brand-text, .js body:not(.logo-open) .brand-text { max-width: 200px; opacity: 1; margin-left: 5px; }
+.offcanvas-title .logo-word { height: 40px; }
+.footer-brand .logo-word { height: 56px; }
+@media (max-width: 575.98px) { .brand-text { display: block; } .logo-mark-only, .brand-text img { height: 36px; } }
+.to-top { position: fixed; right: 22px; bottom: 22px; z-index: 1030; width: 64px; height: 64px; border-radius: 50%; border: 1px solid var(--blue-200); background: #fff;
+  display: grid; place-items: center; box-shadow: 0 6px 18px rgba(27, 40, 64, .18); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 250ms, transform 250ms; }
+.to-top img { height: 34px; width: auto; transition: transform 250ms; }
+.to-top.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover img { transform: translateY(-3px); }
+.to-top::after { content: "Top"; position: absolute; bottom: -20px; font: 500 10px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); opacity: 0; transition: opacity 200ms; }
+.to-top:hover::after { opacity: 1; }
+.mystery-seal { display: block; height: 72px; width: auto; margin-bottom: 18px; padding: 12px 14px; background: rgba(255, 255, 255, .92); border-radius: 50%; aspect-ratio: 1; object-fit: contain; box-shadow: 0 6px 20px rgba(0, 0, 0, .2); }
+.footer-m { height: 22px; width: auto; vertical-align: -5px; margin-right: 10px; }

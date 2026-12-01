@@ -127,8 +127,6 @@
               <p>The subscribe form asks for your name, email, ZIP code and plan, plus a name, email and message if the box is a gift. The review form asks for a name, a rating and a review. The cart remembers what you added.</p>
               <h3 class="h5 mt-4">Where it goes</h3>
               <p>Nowhere. Your subscription, cart and any reviews you post are saved only in your own browser (local storage), so you'll still see them if you come back on the same device. Clearing your browser data removes them. We have no server, database, accounts, cookies or analytics.</p>
-              <h3 class="h5 mt-4">"What's near you"</h3>
-              <p>If you press the button on the Cities page, your browser asks for your location. We round it to about 1 km, use it once to look up nearby places with OpenStreetMap's free services (Nominatim and Overpass), and don't save it. Saying no is fine: you can type a city instead.</p>
               <h3 class="h5 mt-4">Other websites this site loads from</h3>
               <p>Fonts come from Google Fonts, code libraries from jsDelivr and cdnjs, photos from Unsplash, and map tiles from CARTO. Like any website, those services can see your IP address when your browser loads from them.</p>
               <h3 class="h5 mt-4">Questions</h3>
@@ -153,8 +151,7 @@
               <ul class="credit-list">
                 <li><a href="https://getbootstrap.com">Bootstrap 5.3</a> (MIT License): layout grid, menu, accordions</li>
                 <li><a href="https://gsap.com">GSAP 3.12</a> with ScrollTrigger (GreenSock standard license, free): animations</li>
-                <li><a href="https://leafletjs.com">Leaflet 1.9</a> (BSD-2-Clause License): the "What's near you" map</li>
-                <li><a href="https://github.com/topojson/us-atlas">us-atlas</a>, <a href="https://github.com/topojson/topojson-client">topojson-client</a> and <a href="https://d3js.org/d3-geo">d3-geo</a> (ISC License): the shapes of the U.S. map on the Cities page</li>
+                <li><a href="https://leafletjs.com">Leaflet 1.9</a> (BSD-2-Clause License): the map on the Cities page</li>
               </ul>
               <h3 class="mt-4 mb-3">Fonts</h3>
               <ul class="credit-list">
@@ -162,7 +159,7 @@
                 <li>Poppins (SIL Open Font License), used to draw the Marlowby wordmark</li>
               </ul>
               <h3 class="mt-4 mb-3">Map data</h3>
-              <p>Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors; map style &copy; <a href="https://carto.com/attributions">CARTO</a>. Nearby places from the Overpass API and Nominatim (OpenStreetMap). U.S. state shapes from the U.S. Census Bureau via us-atlas.</p>
+              <p>Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors; map tiles (Voyager style) &copy; <a href="https://carto.com/attributions">CARTO</a>.</p>
               <h3 class="mt-4 mb-3">Made by our team</h3>
               <p>The logo, the 3D item pictures (made in <a href="https://www.blender.org">Blender</a>), the page designs and all written text.</p>
               <h3 class="mt-4 mb-3">AI tools</h3>
@@ -193,9 +190,11 @@
           <ul class="list-unstyled footer-links mb-0"><li><a href="policies.html#privacy">Privacy policy</a></li><li><a href="policies.html#terms">Terms of service</a></li><li><a href="policies.html#credits">Credits</a></li></ul>
         </div>
       </div>
-      <p class="footer-small mb-0">&copy; <span id="year">2026</span> Marlowby &middot; A BPA Website Design &amp; Development Team project</p>
+      <p class="footer-small mb-0"><img class="footer-m" src="images/logo-m.svg" alt="" width="18" height="26">&copy; <span id="year">2026</span> Marlowby &middot; A BPA Website Design &amp; Development Team project</p>
     </div>
   </footer>
+  <!-- Back to top: the Marlowby M, shows up once you scroll down (js/main.js) -->
+  <button class="to-top" type="button" id="toTop" aria-label="Back to top"><img src="images/logo-m.svg" alt="" width="30" height="44"></button>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/main.js"></script>

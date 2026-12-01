@@ -55,43 +55,58 @@ if (!reduceMotion && !("startViewTransition" in document)) {
 const yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-// 6. Cities map: the same U.S. map as the homepage drafts. Choosing a city (pin, button or arrows)
-//    zooms out, draws a gold path from the last city to the new one, and zooms in on it, with an info card.
-//    x or Escape zooms back out. Uses GSAP (loaded on this page) to move the map's view.
-const usMap = document.getElementById("usMap");
-if (usMap) {
-  // the city list comes from the buttons under the map (built from the one list in the generator)
-  const CITIES = [...document.querySelectorAll(".city-chips .map-pin")].map((b) => ({ name: b.dataset.name, state: b.dataset.state, when: b.dataset.when }));
-  const FULL = { x: 0, y: 0, w: 975, h: 610 }, ZOOM = 4.6;
+// 6. Cities map: a real, zoomable map (Leaflet with CARTO's Voyager map tiles, from OpenStreetMap data).
+//    Choosing a city (pin, button or arrows) zooms out, draws a path from the last city to the new one,
+//    then flies in on it and shows its card. x or Escape zooms back out to the whole country.
+const mapEl = document.getElementById("realMap");
+if (mapEl && window.L) {
+  const buttons = [...document.querySelectorAll(".city-chips .map-pin")];
+  const CITIES = buttons.map((b) => ({ name: b.dataset.name, state: b.dataset.state, when: b.dataset.when, ll: [+b.dataset.lat, +b.dataset.lng] }));
   const unsplash = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=70&w=${w}`;
   const unsplashSet = (id) => [480, 800, 1200, 1800].map((w) => `${unsplash(id, w)} ${w}w`).join(", ");
-  const buttons = [...document.querySelectorAll(".city-chips .map-pin")];
-  const pins = [...usMap.querySelectorAll(".svg-pin")];
-  pins.forEach((g, i) => { const m = g.getAttribute("transform").match(/translate\(([\d.]+),([\d.]+)\)/); CITIES[i].x = +m[1]; CITIES[i].y = +m[2]; });
-  const trip = document.getElementById("trip"), done = document.getElementById("tripsDone");
   const card = document.getElementById("mapCard"), panel = document.getElementById("cityPanel");
-  const view = { ...FULL };
-  let current = -1, tl = null;
+  const US = L.latLngBounds([[25, -124], [49, -67]]);
+  const CITY_ZOOM = 11;
+  const map = L.map(mapEl, { zoomControl: true, scrollWheelZoom: false, attributionControl: true, zoomSnap: 0.25 });
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+    subdomains: "abcd", maxZoom: 18,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+  }).addTo(map);
+  map.fitBounds(US, { padding: [20, 20] });
+  // one round pin per city, with its name beside it
+  const pins = CITIES.map((c, i) => {
+    const m = L.marker(c.ll, { icon: L.divIcon({ className: "city-pin", html: `<span class="city-pin-dot"></span><span class="city-pin-name">${c.name}</span>`, iconSize: [18, 18], iconAnchor: [9, 9] }), keyboard: true, title: c.name }).addTo(map);
+    m.on("click", () => zoomTo(i));
+    return m;
+  });
+  const trips = L.layerGroup().addTo(map);
+  let current = -1, busy = 0;
 
-  // Draw the view and keep pins and lines the same size on screen at every zoom
-  function paintView() {
-    usMap.setAttribute("viewBox", `${view.x} ${view.y} ${view.w} ${view.h}`);
-    const k = view.w / FULL.w;
-    pins.forEach((g, i) => g.setAttribute("transform", `translate(${CITIES[i].x},${CITIES[i].y}) scale(${k})`));
-    usMap.style.setProperty("--k", k);
+  // a gentle curve between two places, as a list of points (drawn bit by bit)
+  function curve(a, b, n = 60) {
+    const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], d = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const ctrl = [mid[0] + d * 0.25, mid[1]];
+    return Array.from({ length: n + 1 }, (_, k) => { const t = k / n, u = 1 - t; return [u * u * a[0] + 2 * u * t * ctrl[0] + t * t * b[0], u * u * a[1] + 2 * u * t * ctrl[1] + t * t * b[1]]; });
   }
-  const viewFor = (c) => { const w = FULL.w / ZOOM, h = FULL.h / ZOOM; return { x: c.x - w * 0.3, y: c.y - h / 2, w, h }; };   // city sits left of center, clear of the card
-  // A gentle arc between two cities
-  const arc = (a, b) => { const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, d = Math.hypot(b.x - a.x, b.y - a.y); return `M${a.x},${a.y} Q${mx},${my - d * 0.28} ${b.x},${b.y}`; };
+  function drawLine(pts, ms, done) {
+    trips.eachLayer((l) => l.setStyle({ opacity: 0.35, weight: 3 }));
+    const line = L.polyline([pts[0]], { color: "#deb554", weight: 4, opacity: 1, dashArray: "8 8", lineCap: "round" }).addTo(trips);
+    if (reduceMotion) { line.setLatLngs(pts); done(); return; }
+    const start = performance.now();
+    (function step(now) {
+      const t = Math.min(1, (now - start) / ms);
+      line.setLatLngs(pts.slice(0, Math.max(2, Math.round(t * (pts.length - 1)) + 1)));
+      if (t < 1) requestAnimationFrame(step); else done();
+    })(start);
+  }
 
   function fillPanel(i) {
     const c = CITIES[i];
     document.getElementById("cityTag").textContent = c.when;
     document.getElementById("cityName").textContent = c.name + ", " + c.state;
-    if (c.name !== "Ann Arbor") document.getElementById("cityDesc").textContent = "[Description of " + c.name + ".]";
-    else document.getElementById("cityDesc").textContent = document.getElementById("cityDesc").dataset.aa || document.getElementById("cityDesc").textContent;
+    const desc = document.getElementById("cityDesc");
+    desc.textContent = c.name === "Ann Arbor" ? desc.dataset.aa : "[Description of " + c.name + ".]";
     document.getElementById("itemTrack").scrollLeft = 0;
-    // show only this city's items in the "In the box" row
     document.querySelectorAll("#itemTrack .track-item").forEach((t) => { t.hidden = t.dataset.city !== c.name; });
     const photo = document.getElementById("cityPhoto");
     if (photo && buttons[i].dataset.photo) {
@@ -106,50 +121,50 @@ if (usMap) {
   }
   function setActive(i) {
     buttons.forEach((b, j) => { b.classList.toggle("is-active", j === i); b.setAttribute("aria-pressed", String(j === i)); });
-    pins.forEach((g, j) => g.classList.toggle("is-active", j === i));
+    pins.forEach((m, j) => m.getElement() && m.getElement().classList.toggle("is-active", j === i));
   }
   function showCard(i) {
     const c = CITIES[i];
     document.getElementById("mapTag").textContent = c.when;
     document.getElementById("mapName").textContent = c.name;
-    document.getElementById("mapDesc").textContent = "[One-line description of " + c.name + "'s box.]";
+    document.getElementById("mapDesc").textContent = c.name === "Ann Arbor" ? "Bread, cherries, coffee, pottery, yarn, books and a T-shirt from seven local businesses." : "[One-line description of " + c.name + "'s box.]";
     const mp = document.getElementById("mapPhoto");
     mp.src = unsplash(buttons[i].dataset.photo, 640); mp.alt = buttons[i].dataset.alt;
     card.hidden = false; card.classList.add("is-hidden-anim");
     requestAnimationFrame(() => requestAnimationFrame(() => card.classList.remove("is-hidden-anim")));
   }
+  // the city sits a little left of center so the card on the right doesn't cover it
+  const centerFor = (ll, z) => { const p = map.project(ll, z).add([map.getSize().x * 0.18, 0]); return map.unproject(p, z); };
 
   function zoomTo(i) {
     i = (i + CITIES.length) % CITIES.length;
     if (i === current) return;
-    const from = current; current = i;
-    setActive(i); fillPanel(i);
-    card.hidden = true;
-    if (tl) tl.progress(1).kill();
-    const target = viewFor(CITIES[i]);
-    if (!window.gsap || reduceMotion) { Object.assign(view, target); paintView(); showCard(i); return; }
-    tl = gsap.timeline({ onUpdate: paintView, onComplete: () => showCard(i) });
-    if (from >= 0) {
-      // keep the last trip as a faint line
-      if (trip.getAttribute("d")) { const old = trip.cloneNode(); old.removeAttribute("id"); old.classList.add("trip--old"); done.appendChild(old); }
-      trip.setAttribute("d", arc(CITIES[from], CITIES[i]));
-      const len = trip.getTotalLength();
-      trip.style.strokeDasharray = len; trip.style.strokeDashoffset = len;
-      tl.to(view, { ...FULL, duration: 0.7, ease: "power2.inOut" })                                  // 1) zoom out
-        .to(trip, { strokeDashoffset: 0, duration: 1.4, ease: "power1.inOut" }, 0.25)              // 2) draw the path...
-        .to(view, { ...target, duration: 0.9, ease: "power2.inOut" }, 0.75);                     // 3) ...while zooming in on the new city
-    } else {
-      tl.to(view, { ...target, duration: 1, ease: "power2.inOut" });
+    const from = current; current = i; const run = ++busy;
+    setActive(i); fillPanel(i); card.hidden = true;
+    const c = CITIES[i];
+    if (reduceMotion) { map.setView(centerFor(c.ll, CITY_ZOOM), CITY_ZOOM); showCard(i); return; }
+    if (from < 0) {
+      map.flyTo(centerFor(c.ll, CITY_ZOOM), CITY_ZOOM, { duration: 1.6 });
+      map.once("moveend", () => run === busy && showCard(i));
+      return;
     }
+    // 1) zoom out to show both cities  2) draw the path  3) fly in to the new one
+    const both = L.latLngBounds([CITIES[from].ll, c.ll]).pad(0.35);
+    map.flyToBounds(both, { duration: 1.1, maxZoom: 7 });
+    map.once("moveend", () => {
+      if (run !== busy) return;
+      drawLine(curve(CITIES[from].ll, c.ll), 1000, () => {
+        if (run !== busy) return;
+        map.flyTo(centerFor(c.ll, CITY_ZOOM), CITY_ZOOM, { duration: 1.6 });
+        map.once("moveend", () => run === busy && showCard(i));
+      });
+    });
   }
   function zoomOut() {
-    current = -1; setActive(-1); card.hidden = true;
-    if (tl) tl.progress(1).kill();
-    if (!window.gsap || reduceMotion) { Object.assign(view, FULL); paintView(); return; }
-    tl = gsap.timeline({ onUpdate: paintView }).to(view, { ...FULL, duration: 0.8, ease: "power2.inOut" });
+    current = -1; busy++; setActive(-1); card.hidden = true;
+    map.flyToBounds(US, { duration: reduceMotion ? 0 : 1.2, padding: [20, 20] });
   }
 
-  pins.forEach((g, i) => { g.addEventListener("click", () => zoomTo(i)); });
   buttons.forEach((b, i) => b.addEventListener("click", () => zoomTo(i)));
   document.getElementById("cityPrev").addEventListener("click", () => zoomTo(current < 0 ? CITIES.length - 1 : current - 1));
   document.getElementById("cityNext").addEventListener("click", () => zoomTo(current < 0 ? 0 : current + 1));
@@ -159,8 +174,7 @@ if (usMap) {
     e.preventDefault();
     panel.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   });
-  paintView();
-  fillPanel(0);   // start zoomed out; the panel below shows this month's city
+  fillPanel(0);   // start zoomed out on the whole country; the panel below shows this month's city
 }
 
 // 6a. Homepage city slider: this month's city starts in the middle; earlier cities sit to the left,
@@ -502,7 +516,12 @@ document.querySelectorAll("[data-track]").forEach((btn) => {
 
 // 3a. Logo: the name expands out of the seal once the page has drawn, tucks away after
 //     you scroll 120px down, and comes back near the top (hover or focus also opens it).
-function setLogo() { document.body.classList.toggle("logo-open", window.scrollY < 120); }
+function setLogo() {
+  document.body.classList.add("logo-open");   // the full logo always shows in the header
+  const up = document.getElementById("toTop");
+  if (up) up.classList.toggle("is-shown", window.scrollY > 600);
+}
+document.getElementById("toTop")?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }));
 requestAnimationFrame(() => requestAnimationFrame(setLogo));   // wait one frame so the expand plays
 window.addEventListener("scroll", setLogo, { passive: true });
 
