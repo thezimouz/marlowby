@@ -331,7 +331,7 @@ if (nearby) {
     }
     if (layer) layer.remove();
     layer = L.layerGroup().addTo(map);
-    L.circleMarker([here.lat, here.lon], { radius: 7, color: "#fff", weight: 2, fillColor: "#e8823a", fillOpacity: 1 }).addTo(layer).bindTooltip("You");
+    L.circleMarker([here.lat, here.lon], { radius: 7, color: "#fff", weight: 2, fillColor: "#f2a33a", fillOpacity: 1 }).addTo(layer).bindTooltip("You");
     items.forEach((p, i) => L.marker([p.lat, p.lon], { icon: L.divIcon({ className: "n-pin", html: String(i + 1), iconSize: [26, 26] }) }).addTo(layer).bindTooltip(p.name));
     const pts = items.map((p) => [p.lat, p.lon]).concat([[here.lat, here.lon]]);
     map.fitBounds(L.latLngBounds(pts).pad(0.15));
