@@ -1233,3 +1233,4 @@ a:hover { color: var(--ink); }
 .spot-dots button { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 0; background: var(--blue-200); cursor: pointer; }
 .spot-dots button[aria-current="true"] { background: var(--blue-600); }
 @media (prefers-reduced-motion: reduce) { .review-spotlight { transition: none; } }
+.makers-intro { max-width: 22em; }
