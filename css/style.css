@@ -1066,3 +1066,4 @@ a:hover { color: var(--ink); }
 .plan--featured .plan-save { color: var(--pop-ink) !important; }
 .plan--featured .z-btn--primary { background: var(--primary); color: var(--on-primary); }
 .plan--featured .z-btn--primary:hover { background: var(--pop); color: var(--on-pop); }
+.z-btn--pop:hover { background: #f5b443; color: var(--on-pop); }
