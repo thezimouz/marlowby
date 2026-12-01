@@ -1076,3 +1076,14 @@ a:hover { color: var(--ink); }
 .bleed::after { background: linear-gradient(0deg, rgba(27, 46, 71, .62) 0%, rgba(27, 46, 71, .2) 45%, transparent 75%); }
 .bleed--plans::after { background: rgba(27, 46, 71, .42); }
 .photo-header h1, .photo-header .lede, .bleed-title, .bleed .lede, .bleed .big-sentence { text-shadow: 0 2px 18px rgba(20, 30, 45, .45); }
+
+/* New logo (M gift + "arlowby") and a deeper blue: the pastel blue was too light */
+.logo-word { display: block; width: auto; height: 38px; }
+.offcanvas-title .logo-word { height: 34px; }
+.footer-brand .logo-word { height: 48px; }
+:root { --primary: #2b5d9c; --on-primary: #ffffff; --pop: #ffcd5c; }
+.band, .site-footer { --bg: #dbe7f5; --surface: #eaf1fa; --line: #c3d5ea; --primary: #2b5d9c; --on-primary: #ffffff; }
+.plan--featured { background: #d3e3f5; border-color: #a9c4e6; }
+.plan--featured li { border-color: #b9cfe9; }
+.z-btn--primary:hover { background: var(--pop); color: var(--ink); }
+.z-btn--pop:hover { background: #f7bd3f; }
