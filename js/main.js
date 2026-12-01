@@ -175,19 +175,19 @@ if (mapEl && window.L) {
     const c = CITIES[i];
     if (reduceMotion) { map.setView(centerFor(c.ll, CITY_ZOOM), CITY_ZOOM); showCard(i); return; }
     if (from < 0) {
-      map.flyTo(centerFor(c.ll, CITY_ZOOM), CITY_ZOOM, { duration: 2.2, easeLinearity: 0.15 });
+      map.flyTo(centerFor(c.ll, CITY_ZOOM), CITY_ZOOM, { duration: 1.3, easeLinearity: 0.2 });
       map.once("moveend", () => run === busy && showCard(i));
       return;
     }
     // One smooth flight: Leaflet's flyTo pulls back and swoops in on the new city,
     // while the gold path draws itself from the last city at the same time.
-    drawLine(curve(CITIES[from].ll, c.ll), 1700, () => {});
-    map.flyTo(centerFor(c.ll, CITY_ZOOM), CITY_ZOOM, { duration: 2.6, easeLinearity: 0.15 });
+    drawLine(curve(CITIES[from].ll, c.ll), 1000, () => {});
+    map.flyTo(centerFor(c.ll, CITY_ZOOM), CITY_ZOOM, { duration: 1.5, easeLinearity: 0.2 });
     map.once("moveend", () => run === busy && showCard(i));
   }
   function zoomOut() {
     current = -1; busy++; setActive(-1); card.hidden = true;
-    map.flyToBounds(US, { duration: reduceMotion ? 0 : 1.8, easeLinearity: 0.15, padding: [20, 20] });
+    map.flyToBounds(US, { duration: reduceMotion ? 0 : 1.1, easeLinearity: 0.2, padding: [20, 20] });
   }
 
   buttons.forEach((b, i) => b.addEventListener("click", () => zoomTo(i)));
