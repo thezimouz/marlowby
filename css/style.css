@@ -1143,3 +1143,8 @@ a:hover { color: var(--ink); }
 .js body:not(.logo-open) .brand:hover .brand-text, .js body:not(.logo-open) .brand:focus-visible .brand-text { max-width: 150px; opacity: 1; }
 @media (max-width: 575.98px) { .brand-text { display: none; } }
 @media (prefers-reduced-motion: reduce) { .brand-text { transition: none; } }
+
+/* Policies page */
+.policy-note { background: var(--gold-50); border-left: 4px solid var(--gold-300); padding: 14px 18px; border-radius: var(--radius-md); color: var(--ink); }
+.policy-section h3.h5 { font-family: var(--font-body); font-weight: 700; text-transform: none; letter-spacing: 0; font-size: 18px; margin-bottom: 6px; }
+.policy-section p { max-width: 68ch; }
