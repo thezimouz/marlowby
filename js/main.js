@@ -466,9 +466,10 @@ if (cartList) {
 //    and shows only rows the team has marked "Yes" in its Approved column, so spam never appears.
 //    Fill in REVIEWS_SETUP once the form and sheet exist; until then reviews stay in this browser only.
 const REVIEWS_SETUP = {
-  form: "",        // the form's address ending in /formResponse
-  fields: { name: "", plan: "", city: "", rating: "", text: "" },   // each question's "entry.123456789" id
-  sheetCsv: ""     // the sheet's "Publish to web" CSV link
+  form: "https://docs.google.com/forms/d/e/1FAIpQLSdX9o8m8pbTSuoyNDUS52ydD06e6kdkfWQXfEPFWwtxd17aYA/formResponse",
+  fields: { name: "entry.2058578363", plan: "entry.152799344", city: "entry.1115089893", rating: "entry.1173052804", text: "entry.539551948" },
+  // the team Sheet, readable by anyone with the link; only rows marked "yes" in Approved appear
+  sheetCsv: "https://docs.google.com/spreadsheets/d/1mAwuPc206xM3dPd9nSvCGMwCJlJRzjVLZMQkyCCzsqE/gviz/tq?tqx=out:csv&headers=1&gid=1075383197"
 };
 const reviewList = document.getElementById("reviewList");
 const spotlights = [...document.querySelectorAll("[data-review-spotlight]")];
@@ -607,7 +608,7 @@ if (reviewForm) {
     const done = document.getElementById("rvDone");
     const finish = (msg) => { reviewForm.reset(); count.textContent = "0 / 500"; done.textContent = msg; };
     if (online) {
-      const f = REVIEWS_SETUP.fields, body = new FormData();
+      const f = REVIEWS_SETUP.fields, body = new URLSearchParams();
       body.append(f.name, r.name); body.append(f.plan, r.plan); body.append(f.city, r.city);
       body.append(f.rating, String(r.rating)); body.append(f.text, r.text);
       done.textContent = "Sending…";
