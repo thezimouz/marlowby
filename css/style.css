@@ -1197,3 +1197,5 @@ a:hover { color: var(--ink); }
 .promo-soon-title { font-size: clamp(28px, 3.4vw, 44px); margin-bottom: 10px; }
 @media (max-width: 575.98px) { .promo-soon { flex-direction: column; align-items: flex-start; } }
 .promo .add-btn { position: static; opacity: 1; transform: none; width: auto; left: auto; right: auto; bottom: auto; }
+/* Headline: smaller so it doesn't take over the screen */
+.hero-title { font-size: clamp(52px, 7.6vw, 132px); line-height: 1; }
