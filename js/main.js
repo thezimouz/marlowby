@@ -55,7 +55,7 @@ if (!reduceMotion && !("startViewTransition" in document)) {
 const yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-// 6. Cities map: a real, zoomable map (Leaflet with CARTO's Voyager map tiles, from OpenStreetMap data).
+// 6. Cities map: a real, zoomable map (Leaflet with OpenStreetMap's map tiles; no API key needed).
 //    Choosing a city (pin, button or arrows) zooms out, draws a path from the last city to the new one,
 //    then flies in on it and shows its card. x or Escape zooms back out to the whole country.
 const mapEl = document.getElementById("realMap");
@@ -68,9 +68,10 @@ if (mapEl && window.L) {
   const US = L.latLngBounds([[25, -124], [49, -67]]);
   const CITY_ZOOM = 11;
   const map = L.map(mapEl, { zoomControl: true, scrollWheelZoom: false, attributionControl: true, zoomSnap: 0.25 });
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-    subdomains: "abcd", maxZoom: 18,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+  // OpenStreetMap's own map tiles: free, no API key needed
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(map);
   map.fitBounds(US, { padding: [20, 20] });
   // one round pin per city, with its name beside it
@@ -127,7 +128,7 @@ if (mapEl && window.L) {
     const c = CITIES[i];
     document.getElementById("mapTag").textContent = c.when;
     document.getElementById("mapName").textContent = c.name;
-    document.getElementById("mapDesc").textContent = c.name === "Ann Arbor" ? "Bread, cherries, coffee, pottery, yarn, books and a T-shirt from seven local businesses." : "[One-line description of " + c.name + "'s box.]";
+    document.getElementById("mapDesc").textContent = c.name === "Ann Arbor" ? "Bread, cherry soda, coffee, pottery, yarn, books and a T-shirt from seven local businesses." : "[One-line description of " + c.name + "'s box.]";
     const mp = document.getElementById("mapPhoto");
     mp.src = unsplash(buttons[i].dataset.photo, 640); mp.alt = buttons[i].dataset.alt;
     card.hidden = false; card.classList.add("is-hidden-anim");

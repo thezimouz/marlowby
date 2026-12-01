@@ -1199,3 +1199,12 @@ a:hover { color: var(--ink); }
 .promo .add-btn { position: static; opacity: 1; transform: none; width: auto; left: auto; right: auto; bottom: auto; }
 /* Headline: smaller so it doesn't take over the screen */
 .hero-title { font-size: clamp(52px, 7.6vw, 132px); line-height: 1; }
+
+/* Plan cards that sit on top of a photo: the cards are pale now, so their text goes back to dark blue */
+.bleed .plan, .plan--glass { --ink: #182f49; --muted: #46607d; --faint: #5f7690; --line: var(--blue-200); color: var(--ink); text-shadow: none; }
+.bleed .plan h3, .bleed .plan .plan-price, .plan--glass h3, .plan--glass .plan-price { color: #182f49; text-shadow: none; }
+.bleed .plan p, .bleed .plan .plan-price small, .plan--glass p, .plan--glass .plan-price small { color: #46607d; text-shadow: none; }
+.bleed .plan .plan-badge--outline { color: var(--gold-800); }
+.hero-title { font-size: clamp(60px, 9.4vw, 164px); }
+.logo-head { height: 46px; width: auto; } @media (max-width: 575.98px) { .logo-head { height: 36px; } }
+.bleed .plans-lede { color: #fbf6ec; max-width: 44em; margin-top: -12px; text-shadow: 0 2px 14px rgba(20,30,45,.5); }
