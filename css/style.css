@@ -14,7 +14,7 @@
   --muted: #4c6078;       /* secondary text */
   --faint: #6d7f94;       /* captions, notes */
 
-  --primary: #4f86c6;     /* primary buttons (cyan blue) */
+  --primary: #6a9bd3;     /* primary buttons (cyan blue) */
   --on-primary: #ffffff;
   --dark: #1f3550;        /* footer */
   --box: #b6cfec;         /* the gift box and illustrations */
@@ -53,7 +53,7 @@
   /* bands and the footer: pastel cyan blue with dark text */
   --bg: #e9f1fa; --surface: #f3f7fc; --line: #d3e1f0; --line-strong: #86a3c2;
   --ink: #1f3550; --muted: #46607d; --faint: #5f7690;
-  --primary: #4f86c6; --on-primary: #ffffff; --pop-ink: #a07308; --danger: #b42318;
+  --primary: #6a9bd3; --on-primary: #ffffff; --pop-ink: #a07308; --danger: #b42318;
   background: var(--bg); color: var(--ink);
 }
 
@@ -1069,8 +1069,8 @@ a:hover { color: var(--ink); }
 .z-btn--pop:hover { background: #ffd77a; color: var(--on-pop); }
 
 /* Even lighter: pastel blue buttons with dark text, softer tints over photos */
-:root { --primary: #4f86c6; --on-primary: #1f3550; }
-.band, .site-footer { --primary: #4f86c6; --on-primary: #1f3550; }
+:root { --primary: #6a9bd3; --on-primary: #1f3550; }
+.band, .site-footer { --primary: #6a9bd3; --on-primary: #1f3550; }
 .z-btn--primary:hover { background: var(--pop); color: var(--on-pop); }
 .photo-header::after { background: linear-gradient(90deg, rgba(27, 46, 71, .62) 0%, rgba(27, 46, 71, .4) 45%, rgba(27, 46, 71, .08) 100%); }
 .bleed::after { background: linear-gradient(0deg, rgba(27, 46, 71, .62) 0%, rgba(27, 46, 71, .2) 45%, transparent 75%); }
@@ -1081,8 +1081,8 @@ a:hover { color: var(--ink); }
 .logo-word { display: block; width: auto; height: 38px; }
 .offcanvas-title .logo-word { height: 34px; }
 .footer-brand .logo-word { height: 48px; }
-:root { --primary: #4f86c6; --on-primary: #ffffff; --pop: #ffd77a; }
-.band, .site-footer { --bg: #dbe7f5; --surface: #eaf1fa; --line: #c3d5ea; --primary: #4f86c6; --on-primary: #ffffff; }
+:root { --primary: #6a9bd3; --on-primary: #ffffff; --pop: #ffd77a; }
+.band, .site-footer { --bg: #dbe7f5; --surface: #eaf1fa; --line: #c3d5ea; --primary: #6a9bd3; --on-primary: #ffffff; }
 .plan--featured { background: #d3e3f5; border-color: #a9c4e6; }
 .plan--featured li { border-color: #b9cfe9; }
 .z-btn--primary:hover { background: var(--pop); color: var(--ink); }
