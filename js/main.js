@@ -106,7 +106,7 @@ if (mapEl && window.L) {
     document.getElementById("cityTag").textContent = c.when;
     document.getElementById("cityName").textContent = c.name + ", " + c.state;
     const desc = document.getElementById("cityDesc");
-    desc.textContent = c.name === "Ann Arbor" ? desc.dataset.aa : "[Description of " + c.name + ".]";
+    desc.textContent = buttons[i].dataset.desc;
     document.getElementById("itemTrack").scrollLeft = 0;
     document.querySelectorAll("#itemTrack .track-item").forEach((t) => { t.hidden = t.dataset.city !== c.name; });
     const photo = document.getElementById("cityPhoto");
@@ -128,7 +128,7 @@ if (mapEl && window.L) {
     const c = CITIES[i];
     document.getElementById("mapTag").textContent = c.when;
     document.getElementById("mapName").textContent = c.name;
-    document.getElementById("mapDesc").textContent = c.name === "Ann Arbor" ? "Bread, cherry soda, coffee, pottery, yarn, books and a T-shirt from seven local businesses." : "[One-line description of " + c.name + "'s box.]";
+    document.getElementById("mapDesc").textContent = buttons[i].dataset.short;
     const mp = document.getElementById("mapPhoto");
     mp.src = unsplash(buttons[i].dataset.photo, 640); mp.alt = buttons[i].dataset.alt;
     card.hidden = false; card.classList.add("is-hidden-anim");
