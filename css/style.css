@@ -1208,3 +1208,4 @@ a:hover { color: var(--ink); }
 .hero-title { font-size: clamp(60px, 9.4vw, 164px); }
 .logo-head { height: 46px; width: auto; } @media (max-width: 575.98px) { .logo-head { height: 36px; } }
 .bleed .plans-lede { color: #fbf6ec; max-width: 44em; margin-top: -12px; text-shadow: 0 2px 14px rgba(20,30,45,.5); }
+.reel-mystery .bleed-title { font-size: clamp(96px, 12vw, 180px); line-height: .95; }
