@@ -1098,3 +1098,37 @@ a:hover { color: var(--ink); }
 .hero-title { color: #2c4260; }
 /* Headline all one soft black, no yellow words */
 .hero-title, .hero-title em { color: #1b2840; }
+
+/* ===================================================================
+   A family of blues and golds (same two hues, different lightness)
+   =================================================================== */
+:root {
+  --blue-50: #f1f6fb; --blue-100: #deeaf7; --blue-200: #c0d4ed; --blue-300: #9abadf;
+  --blue-400: #6a9bd3; --blue-600: #396eac; --blue-800: #294565;
+  --gold-50: #fff9eb; --gold-100: #fff1d1; --gold-200: #ffe7ad; --gold-300: #ffd77a;
+  --gold-400: #deb554; --gold-600: #b88f2e; --gold-800: #a07308;
+}
+/* sections on inner pages: pale blue, with the odd pale gold one */
+.band { --bg: var(--blue-50); --surface: #fff; --line: var(--blue-200); }
+.section--tight.band { --bg: var(--gold-50); --line: var(--gold-200); }
+.site-footer { --bg: var(--blue-100); --line: var(--blue-200); border-top-color: var(--gold-300); }
+/* city strip: soft gold with blue-black names */
+.ticker { background: var(--gold-200); color: var(--blue-800); border-block: 1px solid var(--gold-300); }
+.ticker-track .dot { color: var(--gold-600); opacity: 1; }
+/* small labels and step numbers */
+.tag { color: var(--blue-600); }
+.photo-header .tag, .bleed .tag { color: var(--gold-300); }
+.step-num { color: var(--gold-400); }
+/* buttons */
+.z-btn--primary:hover { background: var(--blue-600); color: #fff; }
+.z-btn--secondary:hover { background: var(--blue-50); }
+.z-btn--pop { background: var(--gold-300); color: var(--blue-800); }
+.z-btn--pop:hover { background: var(--gold-400); color: var(--blue-800); }
+.z-tray .btn-check:checked + label { background: var(--blue-600); color: #fff; }
+/* plan cards: pale blue, blue, pale gold */
+.plan { background: var(--blue-50); border-color: var(--blue-200); }
+.plan--featured { background: var(--blue-100); border-color: var(--blue-300); }
+.col-md-4:last-child .plan, .plan-col:last-child .plan { background: var(--gold-50); border-color: var(--gold-200); }
+.plan-badge--pop { background: var(--gold-300); color: var(--blue-800); }
+.plan-badge--outline { border-color: var(--gold-400); color: var(--gold-800); }
+.plan .z-btn--secondary { background: #fff; }
